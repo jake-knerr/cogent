@@ -84,10 +84,6 @@ export class Application extends Component {
 
     fe(
       document.body,
-
-      // default focus is <body> even though it cannot be focused
-      // programmatically without a tabIndex; this makes it a safe blur target
-      { tabIndex: -1 },
       (this.#staticLayerDOM = fe("div")),
       (this.#popupLayerDOM = fe("div")),
     );
