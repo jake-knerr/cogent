@@ -9,7 +9,6 @@
   position: fixed;
   text-align: center;
   user-select: none;
-  z-index: 2;
 
   > div:first-child {
     background: var(--bg);

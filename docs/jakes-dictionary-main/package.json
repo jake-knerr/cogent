@@ -1,0 +1,13 @@
+{
+  "name": "dictionary",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node ./scripts/build.js"
+  },
+  "private": true,
+  "devDependencies": {
+    "ejs": "^3.1.8",
+    "highlight.js": "^11.6.0",
+    "marked": "^4.1.1"
+  }
+}

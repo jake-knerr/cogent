@@ -106,7 +106,8 @@ the component class name. E.G. `.price__red-button`. For state classes that are
 used for styling that changes at runtime, either through configuration or state
 changes, create a `&& {}` nested block inside the root or fragment being styled.
 State classes use an identifier plus two hyphens: E.G.
-`.red-button {&& {&.selected--red-button}}`.
+`.red-button {&& {&.selected--red-button}}`. For CSS variables, put the
+adjective after the noun. E.G. `text-muted` instead of `muted-text`.
 
 Components: subclass `Component` for anything with behavior or a lifetime, and
 use `fe` alone for markup that has neither. Build the interior with
@@ -133,8 +134,14 @@ rather than for the life of the component.
 An override of `destroy` ends with `super.destroy()`, and releases what the dom
 will not: timers, animations in flight, and listeners on anything outside the
 component's own root. Forgetting the call leaks everything the base would have
-released, including the walk that destroys nested components. Do not keep a node
-or a component across a destroy.
+released, including the walk that destroys nested components.
+
+Clear fields that hold nodes or components only when the component can be
+destroyed while something outside may still hold it: a popup, or a child
+destroyed while its parent lives on, like a list row. A component that lives
+exactly as long as its owner, like a view, can skip it. Work still in flight
+when it is destroyed checks `destroyed` when it lands, rather than counting on
+cleared fields.
 
 Reach a shared manager through `app` in /host when a component needs one and has
 no wiring site. Import the created instance instead when its typing matters,

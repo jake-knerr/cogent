@@ -42,6 +42,7 @@
  * undo. Do not "fix" that asymmetry; it is the point.
  */
 
+/** @import {Breakpoints} from "../managers/breakpoints.js" */
 /** @import {ComponentDispatcher} from "../managers/component-dispatcher.js" */
 /** @import {Router} from "../managers/spa-router.js" */
 /** @import {TooltipManager} from "../managers/tooltips.js" */
@@ -101,6 +102,21 @@ export const app = {
 
   set tooltips(value) {
     mounted.tooltips = value;
+  },
+
+  /**
+   * Numbers the viewport's width by the thresholds it has passed, and reports
+   * when it crosses one. Absent in an application that does not use
+   * breakpoints.
+   *
+   * @returns {Breakpoints}
+   */
+  get breakpoints() {
+    return required("breakpoints");
+  },
+
+  set breakpoints(value) {
+    mounted.breakpoints = value;
   },
 
   /**

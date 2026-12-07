@@ -1,0 +1,5 @@
+# Ignore all dotfiles
+.*
+
+# Except for .gitignore
+!.gitignore
