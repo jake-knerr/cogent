@@ -10,7 +10,7 @@ Also, please star this repository if you find it useful. Thanks!
 
 ## Author & Copyright
 
-Jake Knerr © Ardisia Labs LLC
+Jake Knerr ©
 
 ## Structure
 

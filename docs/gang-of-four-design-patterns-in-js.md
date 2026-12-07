@@ -12,7 +12,7 @@ Also, please star this repository if you find it useful. Thanks!
 
 ## Author & Copyright
 
-Jake Knerr © Ardisia Labs LLC
+Jake Knerr ©
 
 <!-- omit in toc -->
 
@@ -1231,7 +1231,7 @@ class Parser {
       if (token === "+") {
         const subExpression = new Plus(
           expressionStack.pop(),
-          expressionStack.pop()
+          expressionStack.pop(),
         );
         expressionStack.push(subExpression);
       } else {

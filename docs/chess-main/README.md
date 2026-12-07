@@ -15,7 +15,7 @@ The goals of CHESS include:
 
 ## Copyright <!-- omit in toc -->
 
-Jake Knerr © Ardisia Labs LLC
+Jake Knerr ©
 
 ---
 

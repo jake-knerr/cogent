@@ -8,7 +8,7 @@ This guide aims to be a comprehensive style and architectural guide.
 
 ## Copyright <!-- omit in toc -->
 
-Jake Knerr © Ardisia Labs LLC
+Jake Knerr ©
 
 ---
 
@@ -3701,16 +3701,16 @@ import Foo from "bar";
 const foo;
 
 /** @type {import("./types").Foo} */
-const anotherFoo
+const anotherFoo;
 
 // preferred
 /** @typedef {import("./types").Foo} Foo
 
 /** @type {Foo} */
-const foo
+const foo;
 
 /** @type {Foo} */
-const anotherFoo
+const anotherFoo;
 ```
 
 #### For the anything/everything type, prefer to use `any` instead of `*`.

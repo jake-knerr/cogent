@@ -4,7 +4,7 @@ Welcome to my master development guide.
 
 ## Copyright <!-- omit in toc -->
 
-Jake Knerr © Ardisia Labs LLC
+Jake Knerr ©
 
 ## Table of Contents <a id="toc" name="toc"></a> <!-- omit in toc -->
 

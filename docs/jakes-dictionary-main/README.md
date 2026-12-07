@@ -10,7 +10,7 @@ Also, please star this repository if you find it useful. Thanks!
 
 ## Author & Copyright
 
-Jake Knerr © Ardisia Labs LLC
+Jake Knerr ©
 
 ## Structure
 
@@ -23,6 +23,7 @@ The first sentence of the definition is the _summary_. The summary has an implie
 - See the [The Jargon File](http://www.catb.org/~esr/jargon/html/go01.html) for definitions of many terms in hacker culture.
 
 ---
+
 ## Index
 
 [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i) [J](#j) [K](#k) [L](#l) [M](#m) [N](#n) [O](#o) [P](#p) [Q](#q) [R](#r) [S](#s) [T](#t) [U](#u) [V](#v) [W](#w) [X](#x) [Y](#y) [Z](#z)
@@ -3956,7 +3957,7 @@ Reduce is sometimes described as _folding_ multiple values together into one val
 const initialValue = 0;
 const sum = [1, 2, 3].reduce(
   (accumulator, currentValue) => accumulator + currentValue,
-  initialValue
+  initialValue,
 ); // 6
 ```
 
