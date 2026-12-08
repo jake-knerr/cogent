@@ -626,13 +626,11 @@ const floatNum = 10.5;
   - [Rendering](#rendering)
   - [Requests](#requests)
   - [Sessions and Secrets](#sessions-and-secrets)
-- [Minification](#minification)
 - [Comments and Documentation](#comments-and-documentation)
   - [Commenting Overview](#commenting-overview)
   - [Implementation Comments](#implementation-comments)
   - [Documentation Comments, JSDoc](#documentation-comments-jsdoc)
   - [Documentation Concepts](#documentation-concepts)
-- [Resources](#resources)
 
 **[⬆ Table of Contents](#toc)**
 
@@ -705,7 +703,7 @@ Each kind links to its rule.
 
 Clarity is king when creating names.
 
-> Remember that readers may not be fluent in English. Do not show off your dictionary/thesaurus skills.
+> Remember that readers may not be fluent in English or be immersed in a particular pop culture. Also, do not show off your dictionary/thesaurus skills.
 
 > What is an intuitive name? It is a name that other developers will recognize and know its meaning.
 
@@ -726,7 +724,7 @@ let data;
 
 // preferred
 let icon;
-let personData;
+let personDetails;
 ```
 
 #### The default word-separation style for JavaScript identifiers is lowerCamelCase.
@@ -745,7 +743,7 @@ function getColor() {}
 #### Abbreviations (acronyms and initialisms) are acceptable as long as they are familiar to other developers.
 
 ```javascript
-// acceptable - nearly everyone knows these abbreviations
+// acceptable - virtually everyone knows these abbreviations
 let usa;
 let nasa;
 ```
@@ -1278,7 +1276,7 @@ Other ordering rules sit beside the code they order:
 - [Imports](#prefer-to-order-imports-in-the-following-way).
 - [`const` declarations above `let` declarations](#for-a-sequence-of-variable-declarations-prefer-to-group-const-declarations-above-grouped-let-declarations).
 - [`@typedef` and `@import` annotations](#place-typedef-and-import-annotations-at-the-top-of-the-module-below-the-imports).
-- Data and service functions, in CRUD order, under [Common technical categories](#common-technical-categories-and-subfolders).
+- Data and service functions, in CRUD order, under the [server's technical categories](#prefer-these-technical-categories-for-the-servers-top-level-folders).
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
 
@@ -3765,16 +3763,15 @@ The siblings can be surfaces or domains.
       /concepts.js
 ```
 
-#### Common technical categories and subfolders:
+#### Prefer these technical categories for the server's top-level folders.
 
-- /assets
-- /clients - client surfaces.
+- /clients - the client surfaces, each structured as [the next rule](#structure-a-client-surface-by-technical-category-as-well-with-its-code-in-src) describes.
 - /config - configuration for the server's software, such as nginx, MySQL, and Redis.
 - /controllers
   - Functions that can accept `req`, `res`, and `next` objects.
   - Prefer thin controllers and put business logic in the services.
   - HTTP request handlers should just concern themselves with HTTP and data shape validation.
-  - Responses prefer a JSON response with the following signature: `{ok: boolean, error: string|string[]}`;
+  - Responses prefer a JSON response with the following signature: `{ok: boolean, error: string|string[]}`.
   - Exported functions follow the [middleware naming rule](#name-middleware-by-what-it-does-with-the-request).
   - Controllers can be merged into routes if they are only used in a single route.
   - `/controllers/validators` - Validators are a type of controller middleware that are used to validate and sanitize data before it gets to the services.
@@ -3786,24 +3783,15 @@ The siblings can be surfaces or domains.
   - Data functions are the gateway to the persistence layer. All SQL/DB code is in these functions.
   - Prefer the following top-down order for exported functions: `read, create, update, delete`.
 - /lib - Third-party libraries that are not available on npm, imported through the `#lib/*` subpath import.
-- /logs
-- /managers
-  - Client infrastructure, state, and UI, such as tooltips or routing.
-  - Data and business logic belong in `/services`.
-- /public
-- /routers
+- /logs - log files, git-ignored.
+- /public - the files the web server serves, written by the build and git-ignored.
+- /routers - Express routers, which map request paths to controllers.
 - /scripts - scripts that are used to build, test, or run tasks for the application.
 - /services
   - The business logic of the application. They are the gateway to the data model. Services are "smart" and data models are "dumb", and they provide the data to the controllers.
   - When deciding which service a function belongs to, consider the data. What data is being mutated, created, or read? What service does this data fit into the best?
   - Prefer CRUD functions using the following prefixes: `get`, `add`, `set`, `remove`, defined in this same top-down order.
-  - On a client, services are the data services and business logic. Infrastructure, state, and UI belong in `/managers`.
-- /static
-- /styles
-- /src
-  - Files that are destined for compilation/transpilation.
 - /system - scripts that set up and deploy the server.
-- /templates
 - /testing
 - /types
   - Global types, including types promoted here so consumers have an easy place to find them.
@@ -3813,8 +3801,40 @@ The siblings can be surfaces or domains.
   - Pure (purish...) functions and classes that are not specific to your application's business logic.
   - Code that is cross-domain or could become cross-domain.
   - The utilities folder should be a toolbox that you can ideally lift and put in another project with minimal effort.
-- /views
+- /views - templates the server renders, such as EJS pages.
 - /workers
+
+#### Structure a client surface by technical category as well, with its code in `/src`.
+
+The entry file, which the build starts from, sits at the surface root. A small surface uses only the categories it needs.
+
+```
+/clients
+  /spa # surface
+    spa-entry.js # entry file
+    /src
+      /assets
+      /components
+        /header # a group of related components
+          /styles
+          header.js
+        /styles
+        frame.js
+      /gateway
+      /managers
+      /services
+```
+
+- /assets - assets that code imports, such as icons.
+- /components - one component class per file. A subfolder groups related components, and each folder keeps its components' stylesheets in a `/styles` folder, as [the Library](#keep-a-components-css-in-componentsstyles-and-import-it-at-the-top-of-the-component-file) describes.
+- /gateway - the module that sends requests to the server. It reports failed requests to the rest of the surface as dispatcher events.
+- /managers
+  - Infrastructure, state, and UI shared across the surface, such as the dispatcher, the router, and tooltips.
+  - Each manager is [created once](#create-each-manager-once-in-its-own-module-in-the-clients-managers-folder-and-import-that-instance-in-application-code), in its own module.
+  - Data and business logic belong in `/services`.
+- /services
+  - The surface's data and business logic. A service requests its data through the gateway and keeps what it has received.
+  - Infrastructure, state, and UI belong in `/managers`.
 
 #### Prefer a layer-based architecture.
 
@@ -3922,7 +3942,7 @@ if (url.protocol === "https:" || url.protocol === "http:")
 
 #### Validate every request on the server, even when the client already validated it.
 
-[Validators](#common-technical-categories-and-subfolders) check the shape of the data before it reaches the services.
+[Validators](#prefer-these-technical-categories-for-the-servers-top-level-folders) check the shape of the data before it reaches the services.
 
 > Why? Anyone can send a request without the client. Validation on the client is for the user's convenience; validation on the server is for safety.
 
@@ -3975,30 +3995,6 @@ res.status(500).json({ ok: false, error: "Something went wrong." });
 Secrets include credentials, API keys, and signing keys. Load them from environment variables, set from a git-ignored `.env` file in `/config`.
 
 > Why? A secret stays in the git history after it is deleted, and anyone can read the code sent to a browser.
-
-**[⬆ JavaScript and Node](#javascript-and-node)**
-
----
-
-## Minification
-
-#### Prefer to assign object properties to new variables when it will substantially increase minification.
-
-In other words, if an object property is used many times or has a very long name, assigning the property to a variable can allow a minifier to greatly reduce the code length.
-
-This indirection is only worthwhile if the minification savings are substantial.
-
-> Why? Object properties can not be reliably minified. Variables defined in the local scope can be minified.
-
-> Private class properties are easily minified.
-
-```javascript
-// destructuring
-function foo({ someExampleProp: a }) {}
-
-// assignment
-const a = this.someExample.prop.view.state.a;
-```
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
 
@@ -4514,18 +4510,6 @@ A route's payload is the exception: it stays above its route, and consumers impo
 
 ---
 
-## Resources
-
-Thanks to the guides below for inspiration.
-
-- Airbnb JavaScript Style Guide.
-- Google JavaScript Style Guide.
-- [Naming cheatsheet](https://github.com/kettanaito/naming-cheatsheet#ahclc-pattern)
-
-**[⬆ JavaScript and Node](#javascript-and-node)**
-
----
-
 # CSS and HTML (CHESS)
 
 _CSS and HTML Encapsulated Style System_ (CHESS) is how Cogent styles its components. A Cogent component has two halves with one name: a [`Component`](#component-classes) subclass that builds the DOM and toggles states, and a CHESS component, the stylesheet that styles them. The formatting rules also apply to CSS and HTML outside components, such as host pages.
@@ -4636,7 +4620,7 @@ The reset goes in `@layer reset`. Other layers are optional.
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | API                | A component's defining rule, documented states, and custom properties: the parts other code may use. The CSS side of the boundary `components/component.js` draws in JavaScript. |
 | Child content      | Everything inside a component's root element. The inside of an inner component belongs to the inner component.                                                                   |
-| Component          | The stylesheet half of a Cogent component: a set of style rules applied together to content through its defining rule.                                                           |
+| Component          | A set of style rules applied together to content through its defining rule. In Cogent, the stylesheet half of a component that has styles.                                       |
 | Component name     | The unique class name of a component's defining rule, e.g., `button`.                                                                                                            |
 | Composed component | The component a composite builds on.                                                                                                                                             |
 | Composite          | A component that builds on a composed component. Both classes are applied: `.fancy-button.button`.                                                                               |
@@ -7217,7 +7201,7 @@ I like Tailwind, and I understand the motivation. However, I prefer thinking of 
 
 # SQL
 
-SQL lives in the [data layer](#common-technical-categories-and-subfolders): data functions are the only code that queries the database. These rules cover SQL in `.sql` files and in query strings in JavaScript. Prettier does not format SQL, so its layout is kept by hand. The examples are MySQL.
+SQL lives in the [data layer](#prefer-these-technical-categories-for-the-servers-top-level-folders): data functions are the only code that queries the database. These rules cover SQL in `.sql` files and in query strings in JavaScript. Prettier does not format SQL, so its layout is kept by hand. The examples are MySQL.
 
 - [SQL Terms](#sql-terms)
 - [Database Naming](#database-naming)
@@ -7915,6 +7899,8 @@ export class NavListItem extends ListItem {
 ```
 
 #### Keep a component's CSS in `components/styles` and import it at the top of the component file.
+
+A component with no styles of its own has no stylesheet, as `Component`, `Popup`, and `View` do.
 
 **[⬆ Library](#library)**
 
