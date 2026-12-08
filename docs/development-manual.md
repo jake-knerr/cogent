@@ -7630,6 +7630,9 @@ The library is Cogent's code: components, managers, utilities, and the build plu
 - [Shared Managers](#shared-managers)
 - [Views and Modals](#views-and-modals)
 - [Component Catalog](#component-catalog)
+- [The Build](#the-build)
+  - [Scoped Classes](#scoped-classes)
+  - [Rollup Configuration](#rollup-configuration)
 - [Host Contract](#host-contract)
 - [Type Checking](#type-checking)
 - [Claude Setup](#claude-setup)
@@ -7650,6 +7653,7 @@ A Cogent client is a tree of components under one application.
 | `app`         | The host object in `host/app.js`. Library code reaches the managers and the popup layer through it.                         |
 | Managers      | Shared services, created once and mounted on `app`: the dispatcher, the router, the tooltips, and the media signals.        |
 | Catalog       | Ready-made components, such as `Button`, `List`, `Modal`, and `ViewStack`. See the [Component Catalog](#component-catalog). |
+| Build plugins | Rollup plugins that resolve the class markers and bundle the stylesheets. See [The Build](#the-build).                      |
 
 The document has two layers inside `<body>`. The static layer holds the interface. The popup layer above it holds tooltips, dropdowns, and modals, and while a modal is open the static layer is inert.
 
@@ -7718,7 +7722,7 @@ Each argument after the parent is handled by its type:
 An object of props is applied key by key:
 
 - `on` maps event names to listeners.
-- `addClass` adds a class name or an array of them.
+- `addClass` adds a class name or an array of them. A falsy name is skipped, so `[isGhost && ":::ghost--button:::"]` adds the class only when `isGhost` is true.
 - `style` appends CSS text to the element's inline style.
 - A key that names a method of the element calls it, with the value as the argument or an array's items as the arguments.
 - A key that names another property of the element sets it. An object value, such as one for `dataset`, is merged into the property.
@@ -7746,17 +7750,6 @@ fe("span.:::label__badge:::", label);
 
 // good
 fe("span.:::label__badge:::", { textContent: label });
-```
-
-#### Filter falsy entries out of an `addClass` array.
-
-> Why? `fe` skips a falsy argument but not a falsy entry in an array, so `false` becomes a class named "false".
-
-```javascript
-// good
-fe("button.:::button:::", {
-  addClass: [isGhost && ":::ghost--button:::"].filter(Boolean),
-});
 ```
 
 **[⬆ Library](#library)**
@@ -7852,36 +7845,6 @@ class Button extends Component {
 `show` puts a popup in the popup layer. `hide` takes it out and keeps it for showing again. `destroy` removes it for good.
 
 > Why? Mounting and unmounting then go through the application's popup layer instead of the document.
-
-#### Mark class names with the scoped marker in JavaScript, and write them as plain classes in the stylesheet.
-
-The root class tracks the JavaScript class name, as [CHESS](#name-a-component-after-its-component-subclass-in-kebab-case) describes. Named fragments and states are marked the same way. The [Host Contract](#host-contract) explains the build step that resolves the markers.
-
-```javascript
-// tooltip.js
-fe("div.:::tooltip:::");
-fe("div.:::arrow__tooltip:::");
-```
-
-```css
-/* tooltip.css */
-.tooltip {
-  .arrow__tooltip {
-  }
-}
-```
-
-#### Write each scoped marker whole, as one literal in the source.
-
-> Why? The build finds markers by scanning the text of `.js`, `.ejs`, and `.html` files, so a name assembled at runtime is never rewritten.
-
-```javascript
-// avoid
-this.classList.add(`:::${state}--button:::`);
-
-// good
-this.classList.add(":::selected--button:::");
-```
 
 #### A subclass of a styled component adds its composite class to the root.
 
@@ -8098,13 +8061,164 @@ Check the catalog before building a component; extend one that is close.
 
 ---
 
+## The Build
+
+Cogent builds with [Rollup](https://rollupjs.org). Each client surface is one entry in the project's `rollup.config.js`, and each entry emits one JavaScript bundle and one stylesheet. Cogent provides three Rollup plugins in `build/plugins`. The project adds the standard plugins it needs, such as `@rollup/plugin-node-resolve`, `@rollup/plugin-replace`, and `@rollup/plugin-terser`.
+
+| Plugin                           | File                       | What it does                                                                                                                                             |
+| -------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createScopedClassRewritePlugin` | `rollup-scoped-classes.js` | Turns each `:::name:::` marker into a class name in the JavaScript, in templates rendered at build time, and, through the CSS plugin, in the stylesheet. |
+| `createCssPlugin`                | `rollup-css.js`            | Collects every stylesheet the bundle imports and emits them as one stylesheet, scoped and minified with lightningcss.                                    |
+| `watchStatic`                    | `rollup-watch-static.js`   | Adds directories to Rollup's watch, such as templates that no module imports.                                                                            |
+
+`NODE_ENV` sets the mode. In production, each marked name becomes a short generated name, and the stylesheet is minified. In development, the build only strips the colons, so devtools show each name as written.
+
+The CSS plugin joins the stylesheets in import order, walking the imports depth first from the entry file. The first module to import a stylesheet decides its place, so a subclass's stylesheet can land ahead of its base's. A [composite](#components---composites) wins on specificity, never on order.
+
+**[⬆ Library](#library)**
+
+---
+
+### Scoped Classes
+
+A marker opts a class name into scoping. Before any module is transformed, the scoped-class plugin reads every `.js`, `.ejs`, and `.html` file under its `sources`, plus Cogent's own `components`, `host`, and `managers` directories, and gives each marked name a generated one. It also reads each `.css` file there, so that no generated name matches a class a stylesheet writes by hand. Then it rewrites the markers in every JavaScript module in the bundle, dependencies included, and the CSS plugin asks it for the new name of each class in each selector. A class without a marker keeps its name.
+
+> Why markers rather than CSS Modules? CSS Modules give JavaScript an object of names, such as `styles.tooltip`. `fe` takes selector strings, such as `fe("div.:::tooltip:::")`, and a marker fits inside one.
+
+A production build warns when a marked class appears in no stylesheet in the bundle. Usually the stylesheet is not imported from anywhere the entry reaches, or the marker is misspelled or left over. Cogent's own classes never trigger the warning.
+
+#### Mark class names with the scoped marker in JavaScript, and write them as plain classes in the stylesheet.
+
+The root class tracks the JavaScript class name, as [CHESS](#name-a-component-after-its-component-subclass-in-kebab-case) describes. Named fragments and states are marked the same way.
+
+```javascript
+// tooltip.js
+fe("div.:::tooltip:::");
+fe("div.:::arrow__tooltip:::");
+```
+
+```css
+/* tooltip.css */
+.tooltip {
+  .arrow__tooltip {
+  }
+}
+```
+
+#### Write each scoped marker whole, as one literal in the source.
+
+> Why? The build finds markers by scanning the text of `.js`, `.ejs`, and `.html` files, so a name assembled at runtime is never rewritten.
+
+```javascript
+// avoid
+this.classList.add(`:::${state}--button:::`);
+
+// good
+this.classList.add(":::selected--button:::");
+```
+
+#### Write markers only in files the build processes: modules in the bundle and templates rendered at build time.
+
+A template the server renders on each request is never rewritten, so a marker in it reaches the browser as `:::name:::`. Such a template uses plain class names.
+
+**[⬆ Library](#library)**
+
+---
+
+### Rollup Configuration
+
+Each surface is one entry, with its own scoped-class plugin and its own CSS plugin.
+
+```javascript
+// rollup.config.js
+import { nodeResolve } from "@rollup/plugin-node-resolve";
+import replace from "@rollup/plugin-replace";
+import terser from "@rollup/plugin-terser";
+
+import { createCssPlugin } from "#lib/cogent/build/plugins/rollup-css.js";
+import { createScopedClassRewritePlugin } from "#lib/cogent/build/plugins/rollup-scoped-classes.js";
+
+const isProduction = process.env.NODE_ENV === "production";
+
+const scopedClasses = createScopedClassRewritePlugin({
+  sources: ["./clients/spa"],
+});
+
+export default [
+  {
+    input: "./clients/spa/spa-entry.js",
+    output: {
+      dir: "./public/assets/bundles",
+      entryFileNames: "spa-[hash].js",
+      assetFileNames: "[name]-[hash][extname]",
+      format: "es",
+      sourcemap: !isProduction,
+      plugins: isProduction ? [terser()] : [],
+    },
+    plugins: [
+      replace({
+        preventAssignment: true,
+        values: { __DEV__: JSON.stringify(!isProduction) },
+      }),
+      nodeResolve({ browser: true }),
+      scopedClasses,
+      createCssPlugin({
+        extract: "spa.css",
+        scopeClassName: scopedClasses.getScopedNameHandler(),
+      }),
+    ],
+  },
+];
+```
+
+#### List every directory of the surface that writes markers in the scoped-class plugin's `sources`.
+
+Leave out Cogent's own folder. The plugin adds Cogent's `components`, `host`, and `managers` directories itself, and Cogent's build plugins write markers in their doc comments.
+
+> Why? Every generated name is assigned before the first stylesheet is compiled. A marked name found later, outside `sources`, keeps its original name in the JavaScript and the stylesheet, and the build warns about it.
+
+#### Pass the scoped-class plugin's `getScopedNameHandler()` to the surface's CSS plugin as `scopeClassName`.
+
+> Why? The handler is the only link between the two halves of the rename. Without it, the JavaScript gets the generated names while the stylesheet keeps the originals, and no rule matches. The build warns when that happens.
+
+#### Rewrite the markers in templates rendered at build time with the function that `onClassMapReady` receives.
+
+The plugin transforms JavaScript modules only. `onClassMapReady` runs once every name is assigned and before any module is transformed, and it receives a function that rewrites the markers in a string.
+
+```javascript
+const scopedClasses = createScopedClassRewritePlugin({
+  sources: ["./clients/sites"],
+  onClassMapReady: (rewrite) => renderStaticSites({ transformHtml: rewrite }),
+});
+```
+
+#### Leave the CSS plugin's `targets` unset unless the project supports browsers without native CSS nesting.
+
+> Why? With `targets`, lightningcss flattens nested selectors, which grows the stylesheet by about a third. Without them, modern syntax ships as written, and the stylesheet needs Chrome 112, Firefox 117, Safari 17.2, or later.
+
+#### In development, add template directories to Rollup's watch with `watchStatic`.
+
+> Why? Rollup watches only the modules in the bundle, so an edit to a template that no module imports would not trigger a rebuild.
+
+```javascript
+// one entry's plugins
+const plugins = [
+  isProduction ? null : watchStatic({ dirs: ["./clients/sites"] }),
+  nodeResolve({ browser: true }),
+];
+```
+
+**[⬆ Library](#library)**
+
+---
+
 ## Host Contract
 
 Three things the library needs from whatever project embeds it. None can be enforced, and two of them fail quietly rather than loudly, which is why they are written down here instead of left to be discovered.
 
-**`__DEV__`, from the build.** Several client modules branch on it at runtime to warn that a caller has violated an invariant. They expect the bundler to substitute a literal for the name, through @rollup/plugin-replace or an equivalent.
+**`__DEV__`, from the build.** Several client modules branch on it at runtime to warn that a caller has violated an invariant. They expect the bundler to substitute a literal for the name, through @rollup/plugin-replace or an equivalent, as the [Rollup configuration](#rollup-configuration) shows.
 
-**`:::name:::` CSS class markers, from the build.** Components write their class names as `:::modal:::` rather than `modal`, and a scoped-class rewrite turns each into a real name in the JavaScript and the stylesheets at once. `build/plugins/rollup-scoped-classes.js` is that rewrite, and the build has to install it.
+**`:::name:::` CSS class markers, from the build.** Components write their class names as `:::modal:::` rather than `modal`, and a scoped-class rewrite turns each into a real name in the JavaScript and the stylesheets at once. `build/plugins/rollup-scoped-classes.js` is that rewrite, and the build has to install it, as [The Build](#the-build) describes.
 
 **Managers, at runtime.** `host/app.js` holds what the library reaches for where it has no wiring site. The application fills it in `setup`, as [Application](#application) describes.
 

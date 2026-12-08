@@ -5,7 +5,9 @@ import { Component } from "../components/component.js";
  *
  * If the key is a method on the element, the value is the argument or an array
  * of arguments. If the key is "on", the value maps event names to handlers. If
- * the key is "addClass", the value is a class name or an array of them.
+ * the key is "addClass", the value is a class name or an array of them, and a
+ * falsy name is skipped, so `[selected && ":::selected--button:::"]` adds a
+ * class only when `selected` is true.
  *
  * `Partial<HTMLElement>` gives the standard properties real types and
  * autocomplete. The index signature is still needed for attributes and for
@@ -21,7 +23,7 @@ import { Component } from "../components/component.js";
  * @typedef {Partial<HTMLElement> & {
  *  [key: string]: any,
  *  on?: { [K in keyof HTMLElementEventMap]?: (this: HTMLElement, event: HTMLElementEventMap[K] & { currentTarget: HTMLElement }) => void },
- *  addClass?: string | string[]
+ *  addClass?: string | false | null | (string | false | null | undefined)[]
  * }} ComponentProps
  */
 
@@ -112,11 +114,7 @@ function applyProps(obj, arg) {
       for (const eventName of Object.keys(arg["on"]))
         obj.addEventListener(eventName, arg[key][eventName]);
     } else if (key === "addClass") {
-      if (Array.isArray(arg[key])) {
-        obj.classList.add(...arg[key]);
-      } else if (arg[key]) {
-        obj.classList.add(arg[key]);
-      }
+      obj.classList.add(...[arg[key]].flat().filter(Boolean));
     } else if (key === "style") {
       obj.style.cssText += arg[key];
     } else if (key in obj) {
