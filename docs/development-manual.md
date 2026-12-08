@@ -1,6 +1,6 @@
 # Development Manual <!-- omit in toc -->
 
-One reference for creating software. General rules come first, then the rules for JavaScript and Node, CSS and HTML, the code library, and SQL.
+One reference for creating software. General rules come first, then the rules for JavaScript and Node, CSS and HTML, and SQL. The code library comes last, since it builds on all of them.
 
 Software terms are defined in the companion [Dictionary](dictionary.md).
 
@@ -15,8 +15,8 @@ Jake Knerr ©
 - [General](#general)
 - [JavaScript and Node](#javascript-and-node)
 - [CSS and HTML (CHESS)](#css-and-html-chess)
-- [Library](#library)
 - [SQL](#sql)
+- [Library](#library)
 
 # General
 
@@ -7219,6 +7219,424 @@ I like Tailwind, and I understand the motivation. However, I prefer thinking of 
 
 ---
 
+# SQL
+
+SQL lives in the [data layer](#common-technical-categories-and-subfolders): data functions are the only code that queries the database. These rules cover SQL in `.sql` files and in query strings in JavaScript. Prettier does not format SQL, so its layout is kept by hand. The examples are MySQL.
+
+- [SQL Terms](#sql-terms)
+- [Database Naming](#database-naming)
+- [Schema](#schema)
+- [Queries](#queries)
+- [SQL Formatting](#sql-formatting)
+
+**[⬆ Table of Contents](#toc)**
+
+---
+
+## SQL Terms
+
+The formatting rules use these terms. The [Dictionary](dictionary.md#structured-query-language-sql-sql-statements-or-commands-sql-clauses) has more on SQL.
+
+- A **statement** is one complete instruction to the database, such as a query, an insert, an update, or a delete.
+- A **clause** is a part of a statement led by a keyword, such as `SELECT`, `FROM`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, or `LIMIT`. A statement is a series of clauses.
+- An **expression** evaluates to a value. It can be a literal (`42`, `'Ada'`), a column (`users.name`), a function call (`COUNT(*)`), or a combination of these (`price * quantity`).
+- An **operator** combines or compares the values in an expression:
+  - arithmetic: `+`, `-`, `*`, `/`, `%`
+  - comparison: `=`, `<>`, `!=`, `<`, `>`, `<=`, `>=`, `BETWEEN`, `LIKE`, `IN`, `IS NULL`
+  - logical: `AND`, `OR`, `NOT`
+  - set: `UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT`, which combine the results of whole queries
+
+```sql
+-- one statement with three clauses
+SELECT
+  name,
+  price * quantity AS total -- an expression with the operator *
+FROM orders
+WHERE
+  quantity > 10
+  AND status = 'shipped';
+```
+
+**[⬆ SQL](#sql)**
+
+---
+
+## Database Naming
+
+#### Name databases, tables, and columns with nouns.
+
+> Why? A database stores things, and nouns name things.
+
+#### Name databases and tables in lowercase snake_case.
+
+> Why? In MySQL, whether a table name is case-sensitive depends on the server's operating system. Lowercase names behave the same everywhere, and snake_case is the common convention for SQL names.
+
+#### Name a table with a plural noun.
+
+> Why? A table holds many rows, and a plural reads naturally in a query: `FROM users`.
+
+#### Name a join table after the tables it joins, such as `channels_users`.
+
+#### Name columns in lowerCamelCase and follow the JavaScript [naming rules](#naming), such as `userID` and `createdMS`.
+
+> Why? A row maps onto its [entity type](#map-database-schema-to-types-defined-in-jsdoc-such-types-are-entity-types) without renaming, so a column has one name in SQL and in JavaScript.
+
+#### Name a single-column primary key `id`. Name a column that references another table's `id` with that table's singular noun plus `ID`, such as `userID` for `users.id`.
+
+> Why? A reference names its table, so `users.id = comments.userID` reads without a lookup.
+
+#### Name an index `idx_` followed by its columns, in index order. Start the name of a unique index with `uq_` instead.
+
+Write each column in snake_case, shortened to the word that identifies it, such as `user` for `userID`. Leave out the table name, since an index name only has to be unique within its table.
+
+```sql
+-- good
+ALTER TABLE stars_user_history
+  ADD INDEX idx_user_created (userID, createdMS);
+
+ALTER TABLE users
+  ADD UNIQUE INDEX uq_site_email (siteID, email);
+```
+
+**[⬆ SQL](#sql)**
+
+---
+
+## Schema
+
+#### Declare columns `NOT NULL` unless a missing value means something.
+
+> Why? Code that reads a column that cannot be null needs no null checks.
+
+#### Type a nullable column as `type|null` on its entity, and write `null` to it, never `undefined`.
+
+> Why? The driver returns a SQL `NULL` as `null`, so writing `null` keeps both directions the same. mysql2's `execute` also throws on an `undefined` value.
+
+```javascript
+// good
+/**
+ * @typedef {Object} UserEntity
+ * @prop {number} id pk
+ * @prop {string|null} promoCode
+ */
+```
+
+#### Write each schema change as a `.sql` file named for what it changes, and start the file with a comment that explains why.
+
+```sql
+-- good
+-- add-user-created-indexes.sql
+
+-- The users overview counts stars and votes with userID = ? AND createdMS >= ?.
+-- Neither table had an index leading (userID, createdMS).
+
+ALTER TABLE stars_user_history
+  ADD INDEX idx_user_created (userID, createdMS);
+
+ALTER TABLE votes_user_history
+  ADD INDEX idx_user_created (userID, createdMS);
+```
+
+#### Make each schema change work with the code that is already running: add first, deploy the code, then remove.
+
+Add a column as nullable or with a default, deploy the code that uses it, and drop an old column only once no running code reads it.
+
+> Why? The schema and the code do not change at the same moment. A change that the running code cannot handle breaks the site until the deploy finishes.
+
+**[⬆ SQL](#sql)**
+
+---
+
+## Queries
+
+#### Pass values to a query through `?` placeholders. Never insert a value into the query string.
+
+> Why? The driver treats each placeholder value as data, so a value cannot change the query. A value inserted into the string can, which is SQL injection.
+
+Text written in the code itself, such as an enum value or a condition chosen by an `if`, can be inserted.
+
+```javascript
+// avoid
+await query(`SELECT * FROM users WHERE email = '${email}'`);
+
+// good
+await query("SELECT * FROM users WHERE email = ?", [email]);
+
+// acceptable - the inserted text is a constant in the code
+await query(`SELECT * FROM users WHERE type = '${UserTypes.ADMIN}'`);
+```
+
+#### Write string literals in single quotes.
+
+> Why? Single quotes are standard SQL. With MySQL's `ANSI_QUOTES` mode on, double quotes name an identifier, so `"shipped"` becomes a column.
+
+```sql
+-- avoid
+WHERE status = "shipped"
+
+-- good
+WHERE status = 'shipped'
+```
+
+#### Write `AS` before every alias.
+
+> Why? Without `AS`, an alias looks like a missing comma, and a missing comma looks like an alias: `SELECT id name` returns `id` under the name `name`.
+
+```sql
+-- avoid
+SELECT COUNT(*) total
+FROM milestones_user_history milestone
+
+-- good
+SELECT COUNT(*) AS total
+FROM milestones_user_history AS milestone
+```
+
+#### Avoid reserved words as names. When one is already in use, quote it with backticks.
+
+> Why? An unquoted reserved word is a syntax error, and a quote is easy to forget.
+
+In a JavaScript template literal, escape each backtick: `` \`key\` ``.
+
+```sql
+-- good
+SELECT `key`, value
+FROM settings
+```
+
+#### Run statements that must succeed or fail together in a transaction, through one helper that commits, rolls back on an error, and releases the connection.
+
+> Why? Without a transaction, a failure partway through leaves the data half changed. A helper makes forgetting the rollback or the release impossible.
+
+```javascript
+// good
+export async function deleteIssue(issueID) {
+  await withTransaction(async (conn) => {
+    await conn.execute("DELETE FROM issues_notes WHERE issueID = ?", [issueID]);
+    await conn.execute("DELETE FROM issues WHERE id = ?", [issueID]);
+  });
+}
+```
+
+**[⬆ SQL](#sql)**
+
+---
+
+## SQL Formatting
+
+#### Use an 80-character line width.
+
+In JavaScript, count the indentation of the query string.
+
+> Why? 80 is Prettier's default width, which the rest of the code follows. Prettier does not format SQL, so the width is kept by hand.
+
+#### Capitalize keywords and built-in function names.
+
+> Why? Capitals contrast with the lowercase and lowerCamelCase names of tables and columns.
+
+```sql
+-- avoid
+select count(*) as total
+from users
+
+-- good
+SELECT COUNT(*) AS total
+FROM users
+```
+
+#### Write comments with `--` and a space.
+
+> Why? `--` is standard SQL, while `#` works only in MySQL. MySQL also needs the space after `--`.
+
+```sql
+-- avoid
+# active users only
+
+-- good
+-- active users only
+```
+
+#### End a statement with a semicolon in a `.sql` file. Leave the semicolon off a query string in JavaScript.
+
+> Why? A `.sql` file can hold many statements, and the semicolon ends each one. A query string holds one statement, so a semicolon there adds nothing.
+
+#### Prefer left-alignment at the same syntactic level.
+
+> Why? Left-alignment is much easier to maintain than right-alignment, especially for SQL written in raw strings.
+
+```sql
+-- discouraged
+SELECT *
+  FROM channels
+ WHERE id > 10
+
+-- preferred
+SELECT *
+FROM channels
+WHERE id > 10
+```
+
+#### Prefer to place clauses on their own line.
+
+A clause's continuation, such as a join's `ON` condition, goes on indented lines below it.
+
+> Why? The keywords stand out at the left edge, and line-wrapping stays simple.
+
+```sql
+-- discouraged
+SELECT * FROM channels
+JOIN channels_users ON channels.id = channels_users.channelID AND channels.siteID = channels_users.siteID
+GROUP BY
+  channels.id
+
+-- preferred
+SELECT *
+FROM channels
+JOIN channels_users
+  ON channels.id = channels_users.channelID
+  AND channels.siteID = channels_users.siteID
+GROUP BY channels.id
+```
+
+#### Prefer to place solitary expressions on the same line as the clause and place multiple expressions on indented separate lines.
+
+A function call can stay on one line if it fits within the line width. Otherwise, place its arguments on separate lines, as the [parentheses rule](#when-parentheses-span-lines-prefer-to-end-the-first-line-with-the-opening-parenthesis-indent-the-contents-and-put-the-closing-parenthesis-on-a-line-of-its-own) describes.
+
+```sql
+-- discouraged
+SELECT id, userName, userLocation,
+  GREATEST(
+    minMoney,
+    maxMoney
+  ) AS greatest
+FROM
+  channels
+WHERE id > 10 AND userName = 'Ada'
+
+-- preferred
+SELECT
+  id,
+  userName,
+  userLocation,
+  GREATEST(minMoney, maxMoney) AS greatest
+FROM channels
+WHERE
+  id > 10
+  AND userName = 'Ada'
+
+-- discouraged
+SELECT
+  id
+FROM
+  users
+
+-- preferred
+SELECT id
+FROM users
+```
+
+#### Put a space between a keyword and its opening parenthesis, but none between a function name or data type and its opening parenthesis.
+
+> Why? Unless the `IGNORE_SPACE` mode is on, MySQL rejects a space after many built-in function names, so `COUNT (*)` is a syntax error. The space also tells a keyword from a call at a glance.
+
+```sql
+-- avoid
+SELECT COUNT (*) AS total
+FROM users
+WHERE type IN('admin', 'owner')
+
+-- good
+SELECT COUNT(*) AS total
+FROM users
+WHERE type IN ('admin', 'owner')
+```
+
+#### When parentheses span lines, prefer to end the first line with the opening parenthesis, indent the contents, and put the closing parenthesis on a line of its own.
+
+```sql
+-- discouraged
+SELECT
+  GREATEST(aReallyLongName, anotherEvenLongerName, wowTheseNamesAreGettingRidiculous) AS greatest
+
+-- discouraged
+SELECT
+  GREATEST(aReallyLongName,
+    anotherEvenLongerName, wowTheseNamesAreGettingRidiculous) AS greatest
+
+-- preferred
+SELECT
+  GREATEST(
+    aReallyLongName,
+    anotherEvenLongerName,
+    wowTheseNamesAreGettingRidiculous
+  ) AS greatest
+
+-- preferred
+WITH recent AS (
+  SELECT userID
+  FROM stars_user_history
+  WHERE createdMS >= ?
+)
+SELECT COUNT(DISTINCT userID) AS total
+FROM recent
+
+-- preferred
+CREATE TABLE prompts (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  slug VARCHAR(100) NOT NULL,
+  createdMS BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_slug (slug)
+)
+```
+
+#### Keep an operator inline unless an operand spans lines. Then place the operator on a line of its own, with its operands left-aligned above and below.
+
+```sql
+-- good - the operands of LIKE fit on one line
+SELECT *
+FROM users
+WHERE userName LIKE '%j%'
+
+-- good - the operands of UNION ALL span lines
+SELECT id
+FROM users
+
+UNION ALL
+
+SELECT id
+FROM clients
+```
+
+Prefer a blank line above and below a set operator, and prefer to place a logical operator at the start of its line.
+
+```sql
+-- discouraged
+WHERE
+  id > 10 AND
+  userName = 'Ada'
+
+-- preferred
+WHERE
+  id > 10
+  AND userName = 'Ada'
+```
+
+#### Keep a trailing keyword, such as `DESC`, on the line of the expression it modifies.
+
+```sql
+-- avoid
+ORDER BY createdMS
+  DESC
+
+-- good
+ORDER BY createdMS DESC
+```
+
+**[⬆ SQL](#sql)**
+
+---
+
 # Library
 
 The library is Cogent's code: components, managers, utilities, and the build plugins they rely on. It follows the rest of this manual, and its stylesheets follow [CHESS](#css-and-html-chess). This part explains how the pieces work together, the rules for building on them, and what a host project must provide. The source files document each class and function in detail.
@@ -7751,421 +8169,3 @@ When Cogent is vendored into `/lib`, `**/*` already includes it. When it is inst
 ```
 
 **[⬆ Library](#library)**
-
----
-
-# SQL
-
-SQL lives in the [data layer](#common-technical-categories-and-subfolders): data functions are the only code that queries the database. These rules cover SQL in `.sql` files and in query strings in JavaScript. Prettier does not format SQL, so its layout is kept by hand. The examples are MySQL.
-
-- [SQL Terms](#sql-terms)
-- [Database Naming](#database-naming)
-- [Schema](#schema)
-- [Queries](#queries)
-- [SQL Formatting](#sql-formatting)
-
-**[⬆ Table of Contents](#toc)**
-
----
-
-## SQL Terms
-
-The formatting rules use these terms. The [Dictionary](dictionary.md#structured-query-language-sql-sql-statements-or-commands-sql-clauses) has more on SQL.
-
-- A **statement** is one complete instruction to the database, such as a query, an insert, an update, or a delete.
-- A **clause** is a part of a statement led by a keyword, such as `SELECT`, `FROM`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, or `LIMIT`. A statement is a series of clauses.
-- An **expression** evaluates to a value. It can be a literal (`42`, `'Ada'`), a column (`users.name`), a function call (`COUNT(*)`), or a combination of these (`price * quantity`).
-- An **operator** combines or compares the values in an expression:
-  - arithmetic: `+`, `-`, `*`, `/`, `%`
-  - comparison: `=`, `<>`, `!=`, `<`, `>`, `<=`, `>=`, `BETWEEN`, `LIKE`, `IN`, `IS NULL`
-  - logical: `AND`, `OR`, `NOT`
-  - set: `UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT`, which combine the results of whole queries
-
-```sql
--- one statement with three clauses
-SELECT
-  name,
-  price * quantity AS total -- an expression with the operator *
-FROM orders
-WHERE
-  quantity > 10
-  AND status = 'shipped';
-```
-
-**[⬆ SQL](#sql)**
-
----
-
-## Database Naming
-
-#### Name databases, tables, and columns with nouns.
-
-> Why? A database stores things, and nouns name things.
-
-#### Name databases and tables in lowercase snake_case.
-
-> Why? In MySQL, whether a table name is case-sensitive depends on the server's operating system. Lowercase names behave the same everywhere, and snake_case is the common convention for SQL names.
-
-#### Name a table with a plural noun.
-
-> Why? A table holds many rows, and a plural reads naturally in a query: `FROM users`.
-
-#### Name a join table after the tables it joins, such as `channels_users`.
-
-#### Name columns in lowerCamelCase and follow the JavaScript [naming rules](#naming), such as `userID` and `createdMS`.
-
-> Why? A row maps onto its [entity type](#map-database-schema-to-types-defined-in-jsdoc-such-types-are-entity-types) without renaming, so a column has one name in SQL and in JavaScript.
-
-#### Name a single-column primary key `id`. Name a column that references another table's `id` with that table's singular noun plus `ID`, such as `userID` for `users.id`.
-
-> Why? A reference names its table, so `users.id = comments.userID` reads without a lookup.
-
-#### Name an index `idx_` followed by its columns, in index order. Start the name of a unique index with `uq_` instead.
-
-Write each column in snake_case, shortened to the word that identifies it, such as `user` for `userID`. Leave out the table name, since an index name only has to be unique within its table.
-
-```sql
--- good
-ALTER TABLE stars_user_history
-  ADD INDEX idx_user_created (userID, createdMS);
-
-ALTER TABLE users
-  ADD UNIQUE INDEX uq_site_email (siteID, email);
-```
-
-**[⬆ SQL](#sql)**
-
----
-
-## Schema
-
-#### Declare columns `NOT NULL` unless a missing value means something.
-
-> Why? Code that reads a column that cannot be null needs no null checks.
-
-#### Type a nullable column as `type|null` on its entity, and write `null` to it, never `undefined`.
-
-> Why? The driver returns a SQL `NULL` as `null`, so writing `null` keeps both directions the same. mysql2's `execute` also throws on an `undefined` value.
-
-```javascript
-// good
-/**
- * @typedef {Object} UserEntity
- * @prop {number} id pk
- * @prop {string|null} promoCode
- */
-```
-
-#### Write each schema change as a `.sql` file named for what it changes, and start the file with a comment that explains why.
-
-```sql
--- good
--- add-user-created-indexes.sql
-
--- The users overview counts stars and votes with userID = ? AND createdMS >= ?.
--- Neither table had an index leading (userID, createdMS).
-
-ALTER TABLE stars_user_history
-  ADD INDEX idx_user_created (userID, createdMS);
-
-ALTER TABLE votes_user_history
-  ADD INDEX idx_user_created (userID, createdMS);
-```
-
-#### Make each schema change work with the code that is already running: add first, deploy the code, then remove.
-
-Add a column as nullable or with a default, deploy the code that uses it, and drop an old column only once no running code reads it.
-
-> Why? The schema and the code do not change at the same moment. A change that the running code cannot handle breaks the site until the deploy finishes.
-
-**[⬆ SQL](#sql)**
-
----
-
-## Queries
-
-#### Pass values to a query through `?` placeholders. Never insert a value into the query string.
-
-> Why? The driver treats each placeholder value as data, so a value cannot change the query. A value inserted into the string can, which is SQL injection.
-
-Text written in the code itself, such as an enum value or a condition chosen by an `if`, can be inserted.
-
-```javascript
-// avoid
-await query(`SELECT * FROM users WHERE email = '${email}'`);
-
-// good
-await query("SELECT * FROM users WHERE email = ?", [email]);
-
-// acceptable - the inserted text is a constant in the code
-await query(`SELECT * FROM users WHERE type = '${UserTypes.ADMIN}'`);
-```
-
-#### Write string literals in single quotes.
-
-> Why? Single quotes are standard SQL. With MySQL's `ANSI_QUOTES` mode on, double quotes name an identifier, so `"shipped"` becomes a column.
-
-```sql
--- avoid
-WHERE status = "shipped"
-
--- good
-WHERE status = 'shipped'
-```
-
-#### Write `AS` before every alias.
-
-> Why? Without `AS`, an alias looks like a missing comma, and a missing comma looks like an alias: `SELECT id name` returns `id` under the name `name`.
-
-```sql
--- avoid
-SELECT COUNT(*) total
-FROM milestones_user_history milestone
-
--- good
-SELECT COUNT(*) AS total
-FROM milestones_user_history AS milestone
-```
-
-#### Avoid reserved words as names. When one is already in use, quote it with backticks.
-
-> Why? An unquoted reserved word is a syntax error, and a quote is easy to forget.
-
-In a JavaScript template literal, escape each backtick: `` \`key\` ``.
-
-```sql
--- good
-SELECT `key`, value
-FROM settings
-```
-
-#### Run statements that must succeed or fail together in a transaction, through one helper that commits, rolls back on an error, and releases the connection.
-
-> Why? Without a transaction, a failure partway through leaves the data half changed. A helper makes forgetting the rollback or the release impossible.
-
-```javascript
-// good
-export async function deleteIssue(issueID) {
-  await withTransaction(async (conn) => {
-    await conn.execute("DELETE FROM issues_notes WHERE issueID = ?", [issueID]);
-    await conn.execute("DELETE FROM issues WHERE id = ?", [issueID]);
-  });
-}
-```
-
-**[⬆ SQL](#sql)**
-
----
-
-## SQL Formatting
-
-#### Use an 80-character line width.
-
-In JavaScript, count the indentation of the query string.
-
-> Why? 80 is Prettier's default width, which the rest of the code follows. Prettier does not format SQL, so the width is kept by hand.
-
-#### Capitalize keywords and built-in function names.
-
-> Why? Capitals contrast with the lowercase and lowerCamelCase names of tables and columns.
-
-```sql
--- avoid
-select count(*) as total
-from users
-
--- good
-SELECT COUNT(*) AS total
-FROM users
-```
-
-#### Write comments with `--` and a space.
-
-> Why? `--` is standard SQL, while `#` works only in MySQL. MySQL also needs the space after `--`.
-
-```sql
--- avoid
-# active users only
-
--- good
--- active users only
-```
-
-#### End a statement with a semicolon in a `.sql` file. Leave the semicolon off a query string in JavaScript.
-
-> Why? A `.sql` file can hold many statements, and the semicolon ends each one. A query string holds one statement, so a semicolon there adds nothing.
-
-#### Prefer left-alignment at the same syntactic level.
-
-> Why? Left-alignment is much easier to maintain than right-alignment, especially for SQL written in raw strings.
-
-```sql
--- discouraged
-SELECT *
-  FROM channels
- WHERE id > 10
-
--- preferred
-SELECT *
-FROM channels
-WHERE id > 10
-```
-
-#### Prefer to place clauses on their own line.
-
-A clause's continuation, such as a join's `ON` condition, goes on indented lines below it.
-
-> Why? The keywords stand out at the left edge, and line-wrapping stays simple.
-
-```sql
--- discouraged
-SELECT * FROM channels
-JOIN channels_users ON channels.id = channels_users.channelID AND channels.siteID = channels_users.siteID
-GROUP BY
-  channels.id
-
--- preferred
-SELECT *
-FROM channels
-JOIN channels_users
-  ON channels.id = channels_users.channelID
-  AND channels.siteID = channels_users.siteID
-GROUP BY channels.id
-```
-
-#### Prefer to place solitary expressions on the same line as the clause and place multiple expressions on indented separate lines.
-
-A function call can stay on one line if it fits within the line width. Otherwise, place its arguments on separate lines, as the [parentheses rule](#when-parentheses-span-lines-prefer-to-end-the-first-line-with-the-opening-parenthesis-indent-the-contents-and-put-the-closing-parenthesis-on-a-line-of-its-own) describes.
-
-```sql
--- discouraged
-SELECT id, userName, userLocation,
-  GREATEST(
-    minMoney,
-    maxMoney
-  ) AS greatest
-FROM
-  channels
-WHERE id > 10 AND userName = 'Ada'
-
--- preferred
-SELECT
-  id,
-  userName,
-  userLocation,
-  GREATEST(minMoney, maxMoney) AS greatest
-FROM channels
-WHERE
-  id > 10
-  AND userName = 'Ada'
-
--- discouraged
-SELECT
-  id
-FROM
-  users
-
--- preferred
-SELECT id
-FROM users
-```
-
-#### Put a space between a keyword and its opening parenthesis, but none between a function name or data type and its opening parenthesis.
-
-> Why? Unless the `IGNORE_SPACE` mode is on, MySQL rejects a space after many built-in function names, so `COUNT (*)` is a syntax error. The space also tells a keyword from a call at a glance.
-
-```sql
--- avoid
-SELECT COUNT (*) AS total
-FROM users
-WHERE type IN('admin', 'owner')
-
--- good
-SELECT COUNT(*) AS total
-FROM users
-WHERE type IN ('admin', 'owner')
-```
-
-#### When parentheses span lines, prefer to end the first line with the opening parenthesis, indent the contents, and put the closing parenthesis on a line of its own.
-
-```sql
--- discouraged
-SELECT
-  GREATEST(aReallyLongName, anotherEvenLongerName, wowTheseNamesAreGettingRidiculous) AS greatest
-
--- discouraged
-SELECT
-  GREATEST(aReallyLongName,
-    anotherEvenLongerName, wowTheseNamesAreGettingRidiculous) AS greatest
-
--- preferred
-SELECT
-  GREATEST(
-    aReallyLongName,
-    anotherEvenLongerName,
-    wowTheseNamesAreGettingRidiculous
-  ) AS greatest
-
--- preferred
-WITH recent AS (
-  SELECT userID
-  FROM stars_user_history
-  WHERE createdMS >= ?
-)
-SELECT COUNT(DISTINCT userID) AS total
-FROM recent
-
--- preferred
-CREATE TABLE prompts (
-  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  slug VARCHAR(100) NOT NULL,
-  createdMS BIGINT UNSIGNED NOT NULL,
-  PRIMARY KEY (id),
-  UNIQUE KEY uq_slug (slug)
-)
-```
-
-#### Keep an operator inline unless an operand spans lines. Then place the operator on a line of its own, with its operands left-aligned above and below.
-
-```sql
--- good - the operands of LIKE fit on one line
-SELECT *
-FROM users
-WHERE userName LIKE '%j%'
-
--- good - the operands of UNION ALL span lines
-SELECT id
-FROM users
-
-UNION ALL
-
-SELECT id
-FROM clients
-```
-
-Prefer a blank line above and below a set operator, and prefer to place a logical operator at the start of its line.
-
-```sql
--- discouraged
-WHERE
-  id > 10 AND
-  userName = 'Ada'
-
--- preferred
-WHERE
-  id > 10
-  AND userName = 'Ada'
-```
-
-#### Keep a trailing keyword, such as `DESC`, on the line of the expression it modifies.
-
-```sql
--- avoid
-ORDER BY createdMS
-  DESC
-
--- good
-ORDER BY createdMS DESC
-```
-
-**[⬆ SQL](#sql)**

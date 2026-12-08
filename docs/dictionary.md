@@ -1,10 +1,10 @@
 # Dictionary <!-- omit in toc -->
 
-Definitions of software development terms, a companion to the [Development Manual](development-manual.md).
+Definitions of software development terms.
 
 ## Copyright <!-- omit in toc -->
 
-Jake Knerr ©
+Jake Knerr
 
 ## Contents <!-- omit in toc -->
 
