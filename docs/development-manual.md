@@ -11,124 +11,35 @@ Jake Knerr ©
 ## Table of Contents <a id="toc" name="toc"></a> <!-- omit in toc -->
 
 - [General](#general)
-  - [Architecture vs. Style](#architecture-vs-style)
-  - [Background](#background)
-    - [Terms](#terms)
-    - [English Language](#english-language)
-  - [Decision Minimization Workflow (DMW)](#decision-minimization-workflow-dmw)
-  - [Code Analyzers](#code-analyzers)
-    - [Prettier](#prettier)
-    - [Linters](#linters)
-  - [Files](#files)
-    - [Character Encoding](#character-encoding)
-    - [Filenames](#filenames)
-    - [Path Normalization](#path-normalization)
-  - [Comments](#comments)
-  - [NPM](#npm)
-  - [Github](#github)
-  - [Design Patterns](#design-patterns)
 - [JavaScript and Node](#javascript-and-node)
-  - [Transpilers](#transpilers)
-  - [Naming](#naming)
-    - [General Naming](#general-naming)
-    - [Identifiers](#identifiers)
-    - [Naming Data](#naming-data)
-    - [Naming Functions](#naming-functions)
-  - [Storybook Design, Code Order](#storybook-design-code-order)
-  - [Code as Documentation](#code-as-documentation)
-  - [JavaScript Features](#javascript-features)
-    - [Whitespace](#whitespace)
-    - [Control Statements and Structures](#control-statements-and-structures)
-    - [Exceptions](#exceptions)
-    - [Operators](#operators)
-    - [Primitive Types and Built-Ins](#primitive-types-and-built-ins)
-    - [Strings](#strings)
-    - [Variables](#variables)
-    - [Enums](#enums)
-    - [Objects](#objects)
-    - [Object Concepts](#object-concepts)
-    - [Arrays](#arrays)
-    - [Events](#events)
-    - [Functions](#functions)
-    - [Function Concepts](#function-concepts)
-    - [Arrow Functions](#arrow-functions)
-    - [Generator Functions](#generator-functions)
-    - [Classes, Constructor Functions](#classes-constructor-functions)
-    - [Object Factories, Class, Constructor Functions, Prototypes](#object-factories-class-constructor-functions-prototypes)
-    - [Modules](#modules)
-    - [Module Imports](#module-imports)
-    - [Module Exports](#module-exports)
-    - [CJS Modules](#cjs-modules)
-    - [Module Concepts](#module-concepts)
-    - [Restricted JavaScript Features](#restricted-javascript-features)
-  - [Application Architecture](#application-architecture)
-    - [Project Folder Structure](#project-folder-structure)
-    - [Deployment](#deployment)
-  - [Minification](#minification)
-  - [Comments and Documentation](#comments-and-documentation)
-    - [Commenting Overview](#commenting-overview)
-    - [Implementation Comments](#implementation-comments)
-    - [Documentation Comments, JSDoc](#documentation-comments-jsdoc)
-    - [Documentation Concepts](#documentation-concepts)
-  - [Globalization](#globalization)
-  - [Programming Paradigms](#programming-paradigms)
-  - [Abstraction Concepts](#abstraction-concepts)
-  - [Resources](#resources)
 - [CSS and HTML (CHESS)](#css-and-html-chess)
-  - [Why develop CHESS? Why not use a pre-existing solution?](#why-develop-chess-why-not-use-a-pre-existing-solution)
-  - [Document Structure](#document-structure)
-  - [CHESS at a Glance](#chess-at-a-glance)
-  - [Glossary](#glossary)
-  - [Shared Rules for both CSS and HTML](#shared-rules-for-both-css-and-html)
-    - [Formatting](#formatting)
-    - [CSS and HTML Comments](#css-and-html-comments)
-    - [General Design](#general-design)
-  - [HTML](#html)
-    - [HTML Formatting](#html-formatting)
-    - [HTML General Design](#html-general-design)
-  - [CSS](#css)
-    - [CSS Suggested Review](#css-suggested-review)
-    - [CSS Formatting](#css-formatting)
-    - [CSS General Design](#css-general-design)
-    - [Rule Order](#rule-order)
-    - [Layers](#layers)
-    - [Fonts](#fonts)
-    - [Themes](#themes)
-    - [Signals](#signals)
-    - [Globals](#globals)
-    - [Components](#components)
-    - [Components - Fragments](#components---fragments)
-    - [Components - Signals](#components---signals)
-    - [Components - States](#components---states)
-    - [Components - Composites](#components---composites)
-    - [Components - Extensions](#components---extensions)
-    - [Components - Media \& Container Queries](#components---media--container-queries)
-    - [Components - Documenting Components](#components---documenting-components)
-    - [Overrides](#overrides)
-    - [Animations](#animations)
-  - [Miscellaneous](#miscellaneous)
-    - [F.A.Q.](#faq)
-    - [Comparison to BEM](#comparison-to-bem)
-    - [Comparison to Tailwind](#comparison-to-tailwind)
 - [Cogent](#cogent)
-  - [Component Classes](#component-classes)
-  - [Component Lifetime](#component-lifetime)
-  - [Shared Managers](#shared-managers)
-  - [Host Contract](#host-contract)
-  - [Type Checking](#type-checking)
-  - [Claude Setup](#claude-setup)
 - [SQL](#sql)
-  - [Database Naming](#database-naming)
-  - [SQL Definitions](#sql-definitions)
-  - [SQL Formatting](#sql-formatting)
 - [Epilogue](#epilogue)
 - [Dictionary](#dictionary)
-  - [Structure](#structure)
-  - [Good Sources](#good-sources)
-  - [Index](#index)
-    - [Slug](#slug)
 
 # General
+
+- [Architecture vs. Style](#architecture-vs-style)
+- [Background](#background)
+  - [Terms](#terms)
+  - [English Language](#english-language)
+- [Decision Minimization Workflow (DMW)](#decision-minimization-workflow-dmw)
+- [Code Analyzers](#code-analyzers)
+  - [Prettier](#prettier)
+  - [Linters](#linters)
+- [Files](#files)
+  - [Character Encoding](#character-encoding)
+  - [Filenames](#filenames)
+  - [Path Normalization](#path-normalization)
+- [Comments](#comments)
+- [NPM](#npm)
+- [Github](#github)
+- [Design Patterns](#design-patterns)
+
+**[⬆ Table of Contents](#toc)**
+
+---
 
 ## Architecture vs. Style
 
@@ -156,7 +67,7 @@ For example, choosing to put a blank line before a _return_ statement does not t
 
 > Why are these distinctions important? It is good practice to question, consider, and understand architectural decisions. It is not essential to spend mental capital on styling decisions.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -187,7 +98,7 @@ For example, choosing to put a blank line before a _return_ statement does not t
 
 These rules also settle grammar and spelling in comments and documentation.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -197,7 +108,7 @@ Prefer systems that minimize the number of decisions required.
 
 This concept is known as decision minimization workflow.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -227,7 +138,7 @@ Use ESLint for JavaScript, and HTML and CSS linters for markup and styles. Linte
 
 > Why? Allowing style/design conventions to vary independently of the linter prevents changes to the linter forcing changes to the style guide. Not referencing linter rules also promotes rules that require independent thinking and not merely copying/pasting linter rules. This manual is the source of truth, not the linter configuration file. Finally, many linter rules do not bear repeating because they are catching bugs.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -284,7 +195,7 @@ const euroSymbol = "€";
 
 > Why? The BOM typically does not cause any problems, but it can trigger unexpected issues on older browsers or when parsing string content. Also, the Unicode standard does not recommend using it, "Use of a BOM is neither required nor recommended for UTF-8 ..." Unicode Version 5.0 http://www.unicode.org/versions/Unicode5.0.0/ch02.pdf
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -344,7 +255,7 @@ The only exception is `index.html` due to how web servers handle such files.
 utils/math/math-utils.js;
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -413,7 +324,7 @@ Alternatively, having a longer filename is also acceptable instead of a single f
 /contact-view.ejs
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -584,7 +495,7 @@ In JavaScript, place TODO comments at the top of the file to call attention to t
 // TODO rewrite using new syntax
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -592,7 +503,7 @@ In JavaScript, place TODO comments at the top of the file to call attention to t
 
 #### Package names are all lowercase.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -600,7 +511,7 @@ In JavaScript, place TODO comments at the top of the file to call attention to t
 
 #### Repository names are all lowercase.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
@@ -610,11 +521,62 @@ In JavaScript, place TODO comments at the top of the file to call attention to t
 
 See [Gang of Four (GoF) Design Patterns in JavaScript](https://github.com/jake-knerr/gof-design-patterns-js).
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ General](#general)**
 
 ---
 
 # JavaScript and Node
+
+- [Transpilers](#transpilers)
+- [Naming](#naming)
+  - [General Naming](#general-naming)
+  - [Identifiers](#identifiers)
+  - [Naming Data](#naming-data)
+  - [Naming Functions](#naming-functions)
+- [Storybook Design, Code Order](#storybook-design-code-order)
+- [Code as Documentation](#code-as-documentation)
+- [JavaScript Features](#javascript-features)
+  - [Whitespace](#whitespace)
+  - [Control Statements and Structures](#control-statements-and-structures)
+  - [Exceptions](#exceptions)
+  - [Operators](#operators)
+  - [Primitive Types and Built-Ins](#primitive-types-and-built-ins)
+  - [Strings](#strings)
+  - [Variables](#variables)
+  - [Enums](#enums)
+  - [Objects](#objects)
+  - [Object Concepts](#object-concepts)
+  - [Arrays](#arrays)
+  - [Events](#events)
+  - [Functions](#functions)
+  - [Function Concepts](#function-concepts)
+  - [Arrow Functions](#arrow-functions)
+  - [Generator Functions](#generator-functions)
+  - [Classes, Constructor Functions](#classes-constructor-functions)
+  - [Object Factories, Class, Constructor Functions, Prototypes](#object-factories-class-constructor-functions-prototypes)
+  - [Modules](#modules)
+  - [Module Imports](#module-imports)
+  - [Module Exports](#module-exports)
+  - [CJS Modules](#cjs-modules)
+  - [Module Concepts](#module-concepts)
+  - [Restricted JavaScript Features](#restricted-javascript-features)
+- [Application Architecture](#application-architecture)
+  - [Project Folder Structure](#project-folder-structure)
+  - [Deployment](#deployment)
+- [Minification](#minification)
+- [Comments and Documentation](#comments-and-documentation)
+  - [Commenting Overview](#commenting-overview)
+  - [Implementation Comments](#implementation-comments)
+  - [Documentation Comments, JSDoc](#documentation-comments-jsdoc)
+  - [Documentation Concepts](#documentation-concepts)
+- [Globalization](#globalization)
+- [Programming Paradigms](#programming-paradigms)
+- [Abstraction Concepts](#abstraction-concepts)
+- [Resources](#resources)
+
+**[⬆ Table of Contents](#toc)**
+
+---
 
 ## Transpilers
 
@@ -632,7 +594,7 @@ import styles from "style-loader!css-loader?modules!./styles.css";
 import styles from "styles.css";
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -780,7 +742,7 @@ class Foo {
 
 > What is a more relevant context? A relevant context for data is the context that the data is currently useful for. Imagine GPS coordinate data. GPS data has the contexts of dropping bombs and locating endangered baby seals. However, both of these contexts would never be relevant at the same time (I would hope).
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -827,7 +789,7 @@ const primaryUser;
 const saladHasRanch;
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -942,7 +904,7 @@ export authUtils = {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1205,7 +1167,7 @@ function loadItems() {}
 
 A route that sends a payload has the payload's `@typedef` directly above it, as [Define a route's payload](#define-a-routes-payload-with-a-typedef-directly-above-the-route) describes.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1245,7 +1207,7 @@ class Data {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1337,7 +1299,7 @@ bar();
 throw new Error();
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1411,7 +1373,7 @@ for (const element of arr) {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1477,7 +1439,7 @@ try {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1592,7 +1554,7 @@ let num = 10;
 (num & 1) === 0;
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1671,7 +1633,7 @@ const bool = Boolean(num);
 const bool = !!num;
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1713,7 +1675,7 @@ const str = foo + " " + bar;
 const str = `${foo} ${bar}`;
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1818,7 +1780,7 @@ const div = document.createElement("div");
 const divDOM = document.createElement("div");
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -1852,7 +1814,7 @@ A promoted file takes an `-enums` postfix on the filename. This is the same plac
   /entity-enums.js
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -2059,7 +2021,7 @@ class EventEmitterMixin {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -2075,7 +2037,7 @@ If an object has internal state data, the more object methods that use the inter
 
 > Why? This line of thinking fosters object composition, and object composition is generally considered a better technique to add functionality than object hierarchies.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -2136,7 +2098,7 @@ const [value1, value2] = arr[0];
 const [value1, , , , value5];
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -2213,7 +2175,7 @@ dispatch("Data");
 dispatch({ data: "Data" });
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -2522,7 +2484,7 @@ function framework(plugin) {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -2569,7 +2531,7 @@ function foo() {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -2645,7 +2607,7 @@ const newArr = arr.map((element) => {
 const newArr = arr.map((element) => element * 2);
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -2666,7 +2628,7 @@ function* genFunction(start = 0, end = 100, step = 1) {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -2975,7 +2937,7 @@ function double(value) {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3105,7 +3067,7 @@ function createGolden() {
 
 Generally, object composition is preferred.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3144,7 +3106,7 @@ export default class createBtnComponent() {}
 /client-button.js
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3310,7 +3272,7 @@ import { foo } from "./foo";
 foo();
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3429,7 +3391,7 @@ export function addNumbers() {}
 export function addResizeListener() {}
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3451,7 +3413,7 @@ module.exports = {
 exports.exportMe = function () {};
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3524,7 +3486,7 @@ In other words, do not create lots of small files that serve a very narrow, rela
 
 > Why? It becomes very difficult to scan and locate functionality when it is spread out over large numbers of tiny files.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3567,7 +3529,7 @@ There are legitimate use cases (shims/polyfills) for modifying built-ins, but th
 Array.prototype.sum = () => {};
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3735,7 +3697,7 @@ If an index is placed on more than 1 column, place the property's position in th
 
 #### Assume a DigitalOcean deploy with 16 GB of memory and 8 cores when writing server configuration and optimizations.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3759,7 +3721,7 @@ function ({someExampleProp: a}) {}
 const a = this.someExample.prop.view.state.a;
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -3833,7 +3795,7 @@ Why? This technique ensures that the comment is visible regardless of the word-w
 // duis aute irure
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -4115,7 +4077,7 @@ const anotherFoo;
 /** @type {any} */
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -4331,7 +4293,7 @@ A route's payload is the exception: it stays above its route, and consumers impo
  */
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -4341,7 +4303,7 @@ A route's payload is the exception: it stays above its route, and consumers impo
 
 > Why? Making localization and internationalization different concepts is confusing and unnecessary. IBM and Oracle also use globalization.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -4365,7 +4327,7 @@ Some criteria for a functional-lite approach:
 
 Obsessing over the perfect folder structure, names, and design will only ensure the application is never finished.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -4394,7 +4356,7 @@ const intNum = 10;
 const floatNum = 10.5;
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -4406,7 +4368,7 @@ Thanks to the guides below for inspiration.
 - Google JavaScript Style Guide.
 - [Naming cheatsheet](https://github.com/kettanaito/naming-cheatsheet#ahclc-pattern)
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
 
@@ -4422,6 +4384,46 @@ The goals of CHESS include:
 - Be easy to learn and be easy to use.
 - Create predictable CSS specificity.
 - Enforce consistency.
+
+- [Why develop CHESS? Why not use a pre-existing solution?](#why-develop-chess-why-not-use-a-pre-existing-solution)
+- [Document Structure](#document-structure)
+- [CHESS at a Glance](#chess-at-a-glance)
+- [Glossary](#glossary)
+- [Shared Rules for both CSS and HTML](#shared-rules-for-both-css-and-html)
+  - [Formatting](#formatting)
+  - [CSS and HTML Comments](#css-and-html-comments)
+  - [General Design](#general-design)
+- [HTML](#html)
+  - [HTML Formatting](#html-formatting)
+  - [HTML General Design](#html-general-design)
+- [CSS](#css)
+  - [CSS Suggested Review](#css-suggested-review)
+  - [CSS Formatting](#css-formatting)
+  - [CSS General Design](#css-general-design)
+  - [Rule Order](#rule-order)
+  - [Layers](#layers)
+  - [Fonts](#fonts)
+  - [Themes](#themes)
+  - [Signals](#signals)
+  - [Globals](#globals)
+  - [Components](#components)
+  - [Components - Fragments](#components---fragments)
+  - [Components - Signals](#components---signals)
+  - [Components - States](#components---states)
+  - [Components - Composites](#components---composites)
+  - [Components - Extensions](#components---extensions)
+  - [Components - Media \& Container Queries](#components---media--container-queries)
+  - [Components - Documenting Components](#components---documenting-components)
+  - [Overrides](#overrides)
+  - [Animations](#animations)
+- [Miscellaneous](#miscellaneous)
+  - [F.A.Q.](#faq)
+  - [Comparison to BEM](#comparison-to-bem)
+  - [Comparison to Tailwind](#comparison-to-tailwind)
+
+**[⬆ Table of Contents](#toc)**
+
+---
 
 ## Why develop CHESS? Why not use a pre-existing solution?
 
@@ -4506,7 +4508,7 @@ Feel free to jump ahead to the part of the guide focused on component-based deve
 - An outer component places an inner component. Anything else goes through the inner component's API, and nothing reaches inside it.
 - Overrides come after the rules they override, within the same layer.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -4535,7 +4537,7 @@ Feel free to jump ahead to the part of the guide focused on component-based deve
 | Signal opt-in      | A rule in a component that changes its styles while a signal is present: `.__dark-theme & {}`.                 |
 | State              | A rule for styling that changes at runtime or with configuration, defined in a `&&` block.                     |
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -4585,7 +4587,7 @@ In other words, use lowercase when defining style rules, selectors, declarations
 <div data-custom="A Lovely Name"></div>
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -4693,7 +4695,7 @@ A reader should be able to comprehend the top-level comment without directly ref
 <!DOCTYPE html>
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -4709,7 +4711,7 @@ Exceptions to valid CSS and HTML are very narrowly prescribed.
 
 For example, https://validator.w3.org/ (HTML) and https://jigsaw.w3.org/css-validator/ (CSS).
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -4862,7 +4864,7 @@ However, the most important issue is clarity; the chosen format should be clear.
 <div><span>Hello World</span></div>
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -4940,7 +4942,7 @@ Fallbacks include `alt` tags, captions, and any content that will be displayed i
 <img src="red-balloon.jpg" alt="Red Balloon" />
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -4950,7 +4952,7 @@ Fallbacks include `alt` tags, captions, and any content that will be displayed i
 
 Since one of CHESS's primary motivations is managing CSS specificity, it is recommended that readers possess a firm grasp of how [CSS specificity is resolved and calculated](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity).
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -5123,7 +5125,7 @@ body {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -5235,7 +5237,7 @@ Support is extremely good and it makes code more readable and concise.
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -5255,7 +5257,7 @@ Also, components can be defined anywhere, but a component's styles must be defin
 
 The more global a rule is, the earlier it should be declared in the document. For example, fonts are typically used by many components, so they should be declared early in the document. However, this is not required.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -5341,7 +5343,7 @@ In particular, globals live in their own file, apart from components. Importing 
 
 Globals in the same layer are settled by specificity, then order. An application global that changes a library global is an [override](#overrides), so it comes after the rule it changes.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -5358,7 +5360,7 @@ Globals in the same layer are settled by specificity, then order. An application
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -5477,7 +5479,7 @@ More on [signals](#signals) later in this manual.
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -5524,7 +5526,7 @@ Signals do not break encapsulation of style rules because signals are opt-in. St
 </html>
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -5665,7 +5667,7 @@ table {
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -5926,7 +5928,7 @@ Namespacing via a prefix is particularly useful for component libraries since th
 
 > Why? Putting each component in a separate file is an excellent way to emphasize how components are isolated and decoupled.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -6185,7 +6187,7 @@ Select that element with an extension instead.
 
 > Why? Smaller components are easier to comprehend.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -6226,7 +6228,7 @@ Signal opt-ins usually adjust a component's default look, such as a theme, so th
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -6447,7 +6449,7 @@ Nesting a state under its fragment keeps the structure and its states together. 
 <div class="button error--button selected--button"></div>
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -6557,7 +6559,7 @@ Creating a composite or adding more states to a component is a judgment call.
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -6745,7 +6747,7 @@ A loose descendant selector in the outer component can match content inside an i
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -6847,7 +6849,7 @@ Common break-points are `640px` `768px` `1024px` `1280px` and `1440px`.
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -6879,7 +6881,7 @@ Example - Documentation is useful here because the pseudo-element effect is not 
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -6951,7 +6953,7 @@ For example, an application global that changes a library global (both in the `g
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -6992,7 +6994,7 @@ Many rules that use animations will be component states.
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
@@ -7049,13 +7051,24 @@ Tailwind is a utility-first paradigm that eschews component-based design.
 
 I like Tailwind, and I understand the motivation. However, I prefer thinking of documents as being composed of composable blocks rather than building up structure with loads of small classes — especially for SPA projects.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
 ---
 
 # Cogent
 
 Cogent is the front-end library that ships with this manual: components, managers, utilities, and the build plugins they rely on. Its stylesheets follow [CHESS](#css-and-html-chess). This part covers the JavaScript side and what a host project must provide.
+
+- [Component Classes](#component-classes)
+- [Component Lifetime](#component-lifetime)
+- [Shared Managers](#shared-managers)
+- [Host Contract](#host-contract)
+- [Type Checking](#type-checking)
+- [Claude Setup](#claude-setup)
+
+**[⬆ Table of Contents](#toc)**
+
+---
 
 ## Component Classes
 
@@ -7093,7 +7106,7 @@ fe("div.:::arrow__tooltip:::");
 
 #### Keep a component's CSS in `components/styles` and import it at the top of the component file.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ Cogent](#cogent)**
 
 ---
 
@@ -7123,7 +7136,7 @@ A popup qualifies, as does a child destroyed while its parent lives on, like a l
 
 #### Work still in flight when a component is destroyed checks `destroyed` when it lands, rather than counting on cleared fields.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ Cogent](#cogent)**
 
 ---
 
@@ -7133,7 +7146,7 @@ A popup qualifies, as does a child destroyed while its parent lives on, like a l
 
 Import the created instance instead when its typing matters, since `app` is annotated loosely on purpose.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ Cogent](#cogent)**
 
 ---
 
@@ -7147,7 +7160,7 @@ Three things Cogent needs from whatever project embeds it. None can be enforced,
 
 **`mountApp`, at runtime.** `host/app.js` holds what Cogent reaches for where it has no wiring site. See `Application` for how to mount managers.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ Cogent](#cogent)**
 
 ---
 
@@ -7172,7 +7185,7 @@ When Cogent is vendored into `/lib`, `**/*` already includes it. When it is inst
 }
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ Cogent](#cogent)**
 
 ---
 
@@ -7188,11 +7201,19 @@ When Cogent is vendored into `/lib`, `**/*` already includes it. When it is inst
 @lib/cogent/CLAUDE.md
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ Cogent](#cogent)**
 
 ---
 
 # SQL
+
+- [Database Naming](#database-naming)
+- [SQL Definitions](#sql-definitions)
+- [SQL Formatting](#sql-formatting)
+
+**[⬆ Table of Contents](#toc)**
+
+---
 
 ## Database Naming
 
@@ -7208,7 +7229,7 @@ When Cogent is vendored into `/lib`, `**/*` already includes it. When it is inst
 
 > Why? The data more easily maps to JSON and JavaScript naming conventions.
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ SQL](#sql)**
 
 ---
 
@@ -7290,7 +7311,7 @@ Set Operators – work between result sets (apply between queries, not columns)
 UNION, UNION ALL, INTERSECT, EXCEPT
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ SQL](#sql)**
 
 ---
 
@@ -7435,7 +7456,7 @@ ORDER BY jingle
 ORDER BY jingle DESC
 ```
 
-**[⬆ Table of Contents](#toc)**
+**[⬆ SQL](#sql)**
 
 ---
 
@@ -7454,6 +7475,14 @@ Thanks for reading!
 ---
 
 # Dictionary
+
+- [Structure](#structure)
+- [Good Sources](#good-sources)
+- [Index](#index)
+
+**[⬆ Table of Contents](#toc)**
+
+---
 
 ## Structure
 
@@ -11860,7 +11889,7 @@ the default operation mode of JavaScript as opposed to strict mode.
 
 Sloppy mode is an official designation.
 
-### Slug
+#### Slug
 
 a human-readable, unique identifier that identifies a specific resource.
 
