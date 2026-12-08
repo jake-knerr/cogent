@@ -1,6 +1,6 @@
 # Development Manual <!-- omit in toc -->
 
-One reference for how I write software. General rules come first, then the rules for JavaScript and Node, CSS and HTML, the Cogent library, and SQL, with a dictionary of terms at the end.
+One reference for creating software. General rules come first, then the rules for JavaScript and Node, CSS and HTML, the code library, and SQL, with a dictionary of terms at the end.
 
 Each `####` heading states a rule. The text beneath it explains or illustrates the rule.
 
@@ -13,9 +13,8 @@ Jake Knerr ©
 - [General](#general)
 - [JavaScript and Node](#javascript-and-node)
 - [CSS and HTML (CHESS)](#css-and-html-chess)
-- [Cogent](#cogent)
+- [Library](#library)
 - [SQL](#sql)
-- [Epilogue](#epilogue)
 - [Dictionary](#dictionary)
 
 # General
@@ -34,8 +33,10 @@ Jake Knerr ©
   - [Path Normalization](#path-normalization)
 - [Comments](#comments)
 - [NPM](#npm)
-- [Github](#github)
-- [Design Patterns](#design-patterns)
+- [GitHub](#github)
+- [Globalization](#globalization)
+- [Programming Paradigms](#programming-paradigms)
+- [Abstraction Concepts](#abstraction-concepts)
 
 **[⬆ Table of Contents](#toc)**
 
@@ -45,11 +46,11 @@ Jake Knerr ©
 
 This manual focuses on more than simply aesthetic/styling issues like formatting. It also provides architectural guidance.
 
-When is a rule a style rule? When is a rule a architectural rule? Like most decisions in artistic endeavors, the difference is a matter of judgment.
+When is a rule a style rule? When is a rule an architectural rule? Like most decisions in artistic endeavors, the difference is a matter of judgment.
 
 #### Style is usually more specific.
 
-For example, "use semicolons after statements" opposed to "use domain-specific language" or "prefer higher-level abstractions."
+For example, "use semicolons after statements" as opposed to "use domain-specific language" or "prefer higher-level abstractions."
 
 #### Style is more focused on visuals.
 
@@ -77,12 +78,16 @@ For example, choosing to put a blank line before a _return_ statement does not t
 
 #### Prefer the following terms when describing rules:
 
-- **discouraged, preferred** (weaker suggestions)
+- **discouraged, preferred** (weaker suggestion)
 - **avoid, good** (stronger suggestion)
 - **weakly / strongly** (use to adjust the strength of suggestion)
 - **acceptable** (permissible)
-- **Prefix optional rules with (Optional). Start sentence with "Consider".**
+- **Prefix optional rules with (Optional). Start the sentence with "Consider".**
   - (Optional) Consider using ....
+
+**[⬆ General](#general)**
+
+---
 
 ### English Language
 
@@ -104,9 +109,9 @@ These rules also settle grammar and spelling in comments and documentation.
 
 ## Decision Minimization Workflow (DMW)
 
-Prefer systems that minimize the number of decisions required.
+#### Prefer systems that minimize the number of decisions required.
 
-This concept is known as decision minimization workflow.
+This is the decision minimization workflow.
 
 **[⬆ General](#general)**
 
@@ -126,6 +131,10 @@ This manual does not restate formatting rules that Prettier already enforces.
 
 > Why? The default configuration is reasonable and the easiest to set up.
 
+**[⬆ General](#general)**
+
+---
+
 ### Linters
 
 #### (Optional) Consider using linters to catch code quality warnings and errors. Leave formatting to Prettier.
@@ -134,9 +143,9 @@ Use ESLint for JavaScript, and HTML and CSS linters for markup and styles. Linte
 
 > Why ESLint? ESLint is a very mature and extensive JavaScript linter.
 
-#### This manual will not explicitly reference linter rules.
+#### This manual does not reference linter rules.
 
-> Why? Allowing style/design conventions to vary independently of the linter prevents changes to the linter forcing changes to the style guide. Not referencing linter rules also promotes rules that require independent thinking and not merely copying/pasting linter rules. This manual is the source of truth, not the linter configuration file. Finally, many linter rules do not bear repeating because they are catching bugs.
+> Why? Allowing style/design conventions to vary independently of the linter prevents changes to the linter from forcing changes to this manual. Not referencing linter rules also promotes rules that require independent thinking and not merely copying/pasting linter rules. This manual is the source of truth, not the linter configuration file. Finally, many linter rules do not bear repeating because they are catching bugs.
 
 **[⬆ General](#general)**
 
@@ -203,9 +212,9 @@ const euroSymbol = "€";
 
 #### Use the proper file extension for each file type.
 
-- HTML files — .html
-- CSS files — .css
-- JavaScript files — .js
+- HTML files — `.html`
+- CSS files — `.css`
+- JavaScript files — `.js`
 
 #### Filenames are nounal.
 
@@ -248,11 +257,11 @@ The only exception is `index.html` due to how web servers handle such files.
 > Discussion: `index` files are useful for creating an API for the functionality in the folder, but I don't think the payoff is worth the complexity.
 
 ```
-/* discouraged */
+# discouraged
 /utils/math/index.js
 
-/* preferred */
-utils/math/math-utils.js;
+# preferred
+/utils/math.js
 ```
 
 **[⬆ General](#general)**
@@ -266,28 +275,28 @@ utils/math/math-utils.js;
 > Why? A reader should not have to open the file to determine its purpose.
 
 ```
-/* good */
+# good
 /website
   /pages
     /contact.html
 
-/* avoid - ejs files are templates */
+# avoid - ejs files are templates
 profile-template.ejs
 
-/* good */
+# good
 profile.ejs
 ```
 
-#### Put related files in folders to shorten their file names because they share the context provided by the parent folder. Thus, reducing the overall number of characters used to describe the paths of the files.
+#### Put related files in a folder and shorten their names, since the folder provides the context they share. This reduces the total length of their paths.
 
 This is path normalization.
 
 ```
-/* discouraged */
+# discouraged
 /home-page.ejs
 /contact-page.ejs
 
-/* preferred - less characters in the paths overall */
+# preferred - fewer characters in the paths overall
 /pages
   /home.ejs
   /contact.ejs
@@ -298,12 +307,12 @@ This is path normalization.
 Basically, prefer efficient folder names.
 
 ```
-/* discouraged */
+# discouraged
 /database
   /database-queries
     /sql-queries.js
 
-/* preferred */
+# preferred
 /database
   /queries
     /sql.js
@@ -316,11 +325,11 @@ Alternatively, having a longer filename is also acceptable instead of a single f
 > Why use a single file folder? Perhaps you expect to add more files in the future or a folder is consistent with the structure of the parent folder.
 
 ```
-/* acceptable */
+# acceptable
 /views
   /contact.ejs
 
-/* also acceptable */
+# also acceptable
 /contact-view.ejs
 ```
 
@@ -364,13 +373,13 @@ Use a vocabulary that is understood by the intended audience.
 
 Some code requires comments to make it clear, but most code does not. Comments are useful for breaking code into discrete sections and for explaining complex or unintuitive code. Keep them concise, and skip comments that restate the code.
 
-> Why? Using a comment to provide clarity couples the comment to the code so that changes in the code triggers changes to the comment. If this coupling is unnecessary, then avoid it.
+> Why? Using a comment to provide clarity couples the comment to the code so that changes in the code trigger changes to the comment. If this coupling is unnecessary, then avoid it.
 
 ```javascript
-// avoid - comment below is unnecessary
+// discouraged - comment below is unnecessary
 for (let i = 0; i < 10; i++) {
-  // retrieve element by index
-  const obj = obj[i];
+  // retrieve item by index
+  const item = items[i];
 }
 ```
 
@@ -483,6 +492,8 @@ function fn() {
 
 #### Break comments that overflow the line width after the last word that fits, and continue on the next line.
 
+In JavaScript, an implementation comment continues with a new `//` on the next line, and a JSDoc description continues on the next `*` line.
+
 > Why? This ensures that the comment is visible regardless of the word-wrapping setting on the reader's text editor.
 
 #### Use a _TODO_ comment to signify follow-up work.
@@ -507,7 +518,7 @@ In JavaScript, place TODO comments at the top of the file to call attention to t
 
 ---
 
-## Github
+## GitHub
 
 #### Repository names are all lowercase.
 
@@ -515,11 +526,64 @@ In JavaScript, place TODO comments at the top of the file to call attention to t
 
 ---
 
-## Design Patterns
+## Globalization
 
-#### Gang of Four
+#### Combine localization and internationalization into one concept: globalization.
 
-See [Gang of Four (GoF) Design Patterns in JavaScript](https://github.com/jake-knerr/gof-design-patterns-js).
+> Why? Making localization and internationalization different concepts is confusing and unnecessary. IBM and Oracle also use globalization.
+
+**[⬆ General](#general)**
+
+---
+
+## Programming Paradigms
+
+#### (Optional) Consider a functional-lite approach, especially for helper/utility functions.
+
+Some criteria for a functional-lite approach:
+
+- Plan for composition.
+  - Write small, unary functions that have outputs that can serve as inputs to other functions when possible.
+  - Keep function signatures simple to generalize inputs.
+- Prefer the use of pure functions.
+  - A function counts as pure here even if impure techniques are used in the function body as long as the impure techniques are not observable outside the function.
+- Prefer idempotent functions.
+- When triggering side effects, try to isolate them and make them obvious.
+- Use a point-free style if convenient, but do not get carried away.
+- If using complex functors/monads, consider an explanatory comment because many developers are not familiar with this programming style.
+
+#### Avoid becoming an architectural astronaut.
+
+Obsessing over the perfect folder structure, names, and design will only ensure the application is never finished.
+
+**[⬆ General](#general)**
+
+---
+
+## Abstraction Concepts
+
+#### Be cautious when using terms for concepts that do not exist in JavaScript. For example, including but not limited to terms like abstract classes, interfaces, or access modifiers like public, private, protected.
+
+This isn't a prohibition of the usage of such terms; just be judicious.
+
+> Why? Usage of such terms may cause confusion and unnecessary theological debates about the propriety of the use of concepts that do not exist in JavaScript.
+
+```javascript
+// discouraged
+class IAbstractFoo {
+  publicBar() {}
+}
+```
+
+#### Avoid hard-to-maintain abstractions.
+
+> Why? A complex abstraction, despite good intentions, is typically not maintained.
+
+```javascript
+// avoid - hungarian notation; hard to enforce across application
+const intNum = 10;
+const floatNum = 10.5;
+```
 
 **[⬆ General](#general)**
 
@@ -529,6 +593,7 @@ See [Gang of Four (GoF) Design Patterns in JavaScript](https://github.com/jake-k
 
 - [Transpilers](#transpilers)
 - [Naming](#naming)
+  - [Naming at a Glance](#naming-at-a-glance)
   - [General Naming](#general-naming)
   - [Identifiers](#identifiers)
   - [Naming Data](#naming-data)
@@ -552,8 +617,8 @@ See [Gang of Four (GoF) Design Patterns in JavaScript](https://github.com/jake-k
   - [Function Concepts](#function-concepts)
   - [Arrow Functions](#arrow-functions)
   - [Generator Functions](#generator-functions)
-  - [Classes, Constructor Functions](#classes-constructor-functions)
-  - [Object Factories, Class, Constructor Functions, Prototypes](#object-factories-class-constructor-functions-prototypes)
+  - [Classes](#classes)
+  - [Object Factories and Composition](#object-factories-and-composition)
   - [Modules](#modules)
   - [Module Imports](#module-imports)
   - [Module Exports](#module-exports)
@@ -562,6 +627,7 @@ See [Gang of Four (GoF) Design Patterns in JavaScript](https://github.com/jake-k
   - [Restricted JavaScript Features](#restricted-javascript-features)
 - [Application Architecture](#application-architecture)
   - [Project Folder Structure](#project-folder-structure)
+  - [Middleware](#middleware)
   - [Deployment](#deployment)
 - [Minification](#minification)
 - [Comments and Documentation](#comments-and-documentation)
@@ -569,9 +635,6 @@ See [Gang of Four (GoF) Design Patterns in JavaScript](https://github.com/jake-k
   - [Implementation Comments](#implementation-comments)
   - [Documentation Comments, JSDoc](#documentation-comments-jsdoc)
   - [Documentation Concepts](#documentation-concepts)
-- [Globalization](#globalization)
-- [Programming Paradigms](#programming-paradigms)
-- [Abstraction Concepts](#abstraction-concepts)
 - [Resources](#resources)
 
 **[⬆ Table of Contents](#toc)**
@@ -582,16 +645,16 @@ See [Gang of Four (GoF) Design Patterns in JavaScript](https://github.com/jake-k
 
 #### Prefer configuring transpilers via configuration files instead of adding directives to the source code.
 
-For example, use a `webpack.config.js` file instead of using custom import syntax in the source.
+For example, configure a plugin in `rollup.config.js` instead of using custom import syntax in the source.
 
 > Why? Avoid coupling source code to a particular transpiler's syntax; otherwise, changes to the transpiler will trigger changes to the source code.
 
 ```javascript
-// discouraged
-import styles from "style-loader!css-loader?modules!./styles.css";
+// discouraged - loader directives in the import path
+import "style-loader!css-loader?modules!./styles.css";
 
-// preferred
-import styles from "styles.css";
+// preferred - the build configuration decides how CSS is handled
+import "./styles.css";
 ```
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
@@ -600,11 +663,45 @@ import styles from "styles.css";
 
 ## Naming
 
+Naming is hard and very important. Imagine reading a novel and being unclear on who many of the characters are. This is the experience of reading code with unclear identifiers for variables, functions, object properties, and everything else. One of the reasons naming is hard is because identifiers' names are purposely concise; thus, regardless of how complex an idea is, it needs to be reflected in a short name.
+
+### Naming at a Glance
+
+Each kind links to its rule.
+
+| Kind                                                                                                                                                                                                                                                                                                                                     | Convention                                      | Example                   |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------- |
+| [Variables, functions, properties](#the-default-word-separation-style-for-javascript-identifiers-is-lowercamelcase)                                                                                                                                                                                                                      | lowerCamelCase                                  | `fooBar`                  |
+| [Classes](#name-classes-like-data-nounal-in-uppercamelcase-and-without-a-leading-verb)                                                                                                                                                                                                                                                   | UpperCamelCase noun                             | `RedButton`               |
+| [Functions](#when-naming-functions-other-than-classes-first-consider-the-data-that-the-function-acts-on-next-follow-the-same-naming-instructions-for-data-identifiers-explained-above-next-add-an-action-verb-or-preposition-as-a-prefix-to-the-name-the-action-verb-or-preposition-should-describe-the-functions-operation-on-the-data) | Action word, then the data                      | `getColor`, `lamp.on()`   |
+| [Callbacks](#a-function-passed-as-a-callback-can-take-a-nounal-name-such-as-listener-or-handler)                                                                                                                                                                                                                                         | A noun is acceptable                            | `listener`                |
+| [Booleans](#give-a-boolean-a-name-that-sounds-like-a-boolean-an-is-prefix-is-one-option)                                                                                                                                                                                                                                                 | Sounds like a boolean                           | `isValid`, `hasRanch`     |
+| [Deeply immutable constants](#use-uppercase-and-snake_case-for-deeply-immutable-constants)                                                                                                                                                                                                                                               | UPPER_SNAKE_CASE                                | `PI`                      |
+| [Enums](#fake-the-enum-data-type-using-these-rules)                                                                                                                                                                                                                                                                                      | UpperCamelCase object, UPPER_SNAKE_CASE keys    | `BigCarCompanies.TESLA`   |
+| [DOM references](#for-references-to-dom-elements-append-dom-to-the-name)                                                                                                                                                                                                                                                                 | `DOM` suffix                                    | `buttonDOM`               |
+| [Abbreviations](#abbreviations-acronyms-and-initialisms-stay-uppercase-only-at-the-end-of-a-compound-name-anywhere-else-capitalize-them-like-an-ordinary-word)                                                                                                                                                                           | Uppercase only at the end                       | `userID`, `parseUrlState` |
+| [Event types](#prefer-verbal-event-names-in-other-words-the-name-should-begin-or-end-with-a-verb-or-verb-like-word)                                                                                                                                                                                                                      | Verbal                                          | `menuOpen`                |
+| [Cancelable events](#for-events-that-can-be-canceled-prefer-names-that-have-the-present-participle-ing-appended-to-the-event-name)                                                                                                                                                                                                       | `-ing` suffix                                   | `loading`                 |
+| [Listener-adding functions](#prefer-to-name-a-function-that-adds-listeners-for-an-event-type-on_-for-event-emitters-that-dispatch-generally-on-all-events-prefer-the-name-subscribe_)                                                                                                                                                    | `on`, or `subscribe` for all events             | `on(type, handler)`       |
+| [Event handlers](#name-event-handler-functions-on--the-event-name-the-entire-name-should-use-the-standard-lowercamelcase-convention)                                                                                                                                                                                                     | `on` + the event                                | `onClick`                 |
+| [Middleware](#name-middleware-by-what-it-does-with-the-request)                                                                                                                                                                                                                                                                          | `handle`, `process`, or `handleValidate` prefix | `handleUserAuthCheck`     |
+| [Object factories](#for-object-factories-prefer-names-using-the-format-create--object-name)                                                                                                                                                                                                                                              | `create` + the object                           | `createPerson`            |
+| [Mixin objects](#for-mixin-objects--objects-intended-for-object-composition--prefer-names-using-the-format-nounal-name--mixin)                                                                                                                                                                                                           | Noun + `Mixin`                                  | `eventEmitterMixin`       |
+| [Functional mixins](#for-functional-mixins--functions-intended-to-add-behavior-to-objects--prefer-names-using-the-format-mix--a-verbal-description-of-what-the-mixin-does)                                                                                                                                                               | `mix` + what it adds                            | `mixColor`                |
+| [Plugin hooks](#for-plugins-that-add-functionality-to-a-framework-prefer-naming-their-hook-methods-by-using-a-leading-register-and-a-descriptor)                                                                                                                                                                                         | `register` + a descriptor                       | `registerRoutes`          |
+| [Module initializers](#for-modules-that-require-initialization-and-do-not-export-an-api-or-return-anything-prefer-to-export-a-single-function-that-performs-the-initialization-named-initialize-plus-what-it-initializes)                                                                                                                | `initialize` + the subject                      | `initializeRouter`        |
+| [Exports](#prefer-exported-identifier-names-that-are-specific-enough-to-not-easily-collide-with-other-module-apis)                                                                                                                                                                                                                       | Specific enough not to collide                  | `addResizeListener`       |
+| [Rest properties](#when-using-rest-syntax-in-a-destructuring-assignment-for-arguments-prefer-to-name-the-rest-properties-props-in-an-object-that-holds-only-optional-parameters-name-them-optprops)                                                                                                                                      | `props`, or `optProps` for optional ones        | `...props`                |
+| [Types](#when-creating-types-in-jsdoc-leave-the-word-type-off-the-name)                                                                                                                                                                                                                                                                  | No `Type` suffix                                | `Point`                   |
+| [Entity types](#map-database-schema-to-types-defined-in-jsdoc-such-types-are-entity-types)                                                                                                                                                                                                                                               | `Entity` suffix                                 | `UserEntity`              |
+| [Files](#when-naming-files)                                                                                                                                                                                                                                                                                                              | kebab-case                                      | `page-summary.js`         |
+| [Constant and enum files](#define-constants-and-enums-in-the-file-where-they-are-used-promote-them-to-types-when-code-across-domains-shares-them)                                                                                                                                                                                        | `-enums` suffix                                 | `entity-enums.js`         |
+
+**[⬆ JavaScript and Node](#javascript-and-node)**
+
+---
+
 ### General Naming
-
-#### Naming is hard and very important.
-
-> Why? Imagine reading a novel and being unclear on who many of the characters are. This is the experience of reading code with unclear identifiers for variables, functions, object properties, and everything else. One of the reasons naming is hard is because identifiers' names are purposely concise; thus, regardless of how complex an idea is, it needs to be reflected in a short name.
 
 #### Prefer names that are as short as possible but as long as necessary. Aim for intuitive names that are also descriptive.
 
@@ -618,20 +715,20 @@ Clarity is king when creating names.
 
 ```javascript
 // discouraged - not intuitive
-const Bn;
-const pulchritudinousPerson;
+let bn;
+let pulchritudinousPerson;
 
 // preferred
-const Button;
-const prettyPerson;
+let button;
+let prettyPerson;
 
 // discouraged - not descriptive
-const asset;
-const data;
+let asset;
+let data;
 
 // preferred
-const icon;
-const personData;
+let icon;
+let personData;
 ```
 
 #### The default word-separation style for JavaScript identifiers is lowerCamelCase.
@@ -642,16 +739,17 @@ Exceptions are clearly stated in this manual.
 
 ```javascript
 // lowerCamelCase
-const getColor;
-const fooBar;
+let fooBar;
+
+function getColor() {}
 ```
 
-#### Abbreviations, initialisms, and acronyms are acceptable as long as they are familiar to other developers.
+#### Abbreviations (acronyms and initialisms) are acceptable as long as they are familiar to other developers.
 
 ```javascript
 // acceptable - nearly everyone knows these abbreviations
-const usa;
-const nasa;
+let usa;
+let nasa;
 ```
 
 #### Abbreviations (acronyms and initialisms) stay uppercase only at the end of a compound name. Anywhere else, capitalize them like an ordinary word.
@@ -659,7 +757,7 @@ const nasa;
 > Why? To be consistent with this manual's naming rules. For example, uppercase has a specific meaning in this manual and contravening this meaning because the name is an abbreviation is confusing. At the end of a compound name, the uppercase abbreviation cannot be mistaken for anything else.
 
 ```javascript
-// discouraged
+// avoid
 const FBI = {};
 const HTTPGet = {};
 class NASA {}
@@ -667,10 +765,10 @@ const userId = 10;
 function parseURLState() {}
 function createCSSPlugin() {}
 
-// preferred
+// good
 const fbi = {}; // lowercase names for objects
-const httpGet = {}; // lowercamelcase for compound names
-class Nasa {} // uppercamelcase for constructor functions
+const httpGet = {}; // lowerCamelCase for compound names
+class Nasa {} // UpperCamelCase for classes
 const userID = 10; // abbreviation ends the compound name
 const buttonDOM = fe("button");
 function buildStateURL() {}
@@ -681,37 +779,45 @@ function createCssPlugin() {}
 
 #### Prefer positive names.
 
-Use `userOnline` instead of `userOffline`.
+Use `isOnline` instead of `isOffline`.
 
-> Why? For negative names, signaling `true` requires a double negative: `!userOffline`, which is confusing.
+> Why? For negative names, signaling `true` requires a double negative: `!isOffline`, which is confusing.
 
 ```javascript
 // discouraged
-let loginFail;
+let hasLoginFailed;
 
 // preferred
-let loginSuccess;
+let hasLoginSucceeded;
 ```
 
-#### Minimize the use of architectural terms like "model", "view", or "controller" in the names of files, folders, variables, function, or anything else.
+#### Minimize the use of architectural terms like "model", "view", or "controller" in identifiers.
 
-Names should aim to be more specific than broad architectural abstractions.
+Names should aim to be more specific than broad architectural abstractions. Technical-category folders, such as `/controllers` and `/views`, are the exception: there the term names the category.
 
 > Why? These terms are too generic and usually lead to confusion and poor organization.
 
+**[⬆ JavaScript and Node](#javascript-and-node)**
+
+---
+
 ### Identifiers
 
-#### Identifiers (names) in JavaScript refer to data or functions that act on data.
+The naming rules below rest on a few ideas about identifiers and their contexts.
+
+**Identifiers (names) in JavaScript refer to data or functions that act on data.**
 
 ```javascript
 const articles = {
   users: [],
 };
+
 class Foo {}
+
 function bar() {}
 ```
 
-#### Identifiers' referenced data has many different _contexts_.
+**Identifiers' referenced data has many different _contexts_.**
 
 > What is a context? A context is a category of ideas, problems, or activities that the data could be useful within. Data has many different contexts.
 
@@ -719,7 +825,7 @@ function bar() {}
 
 > Example 2: assume we have data that is the value of π. The number of contexts for this data is infinite: math, geometry, artillery, homework, long, memorization, etc.
 
-#### Some contexts are more specific than other contexts.
+**Some contexts are more specific than other contexts.**
 
 > What is a more specific context? A sub-context within a broader context. In other words, a context that is a subset of another context.
 
@@ -738,7 +844,7 @@ class Foo {
 }
 ```
 
-#### Some contexts are more relevant than others.
+**Some contexts are more relevant than others.**
 
 > What is a more relevant context? A relevant context for data is the context that the data is currently useful for. Imagine GPS coordinate data. GPS data has the contexts of dropping bombs and locating endangered baby seals. However, both of these contexts would never be relevant at the same time (I would hope).
 
@@ -765,7 +871,7 @@ In other words, the context that surrounds a name can be viewed as part of the n
 ```javascript
 // avoid
 function createUserProfile() {
-  const userProfileId = 10;
+  const userProfileID = 10;
 }
 
 // good - user profile context is clear - unnecessary
@@ -779,14 +885,14 @@ function createUserProfile() {
 Common examples are "min", "max", "prev", "next", "had", "will", "is", "does", etc.
 
 ```javascript
-// allowed - "in" is a preposition relating address and database
-const addressInDatabase;
+// acceptable - "in" is a preposition relating address and database
+let addressInDatabase;
 
-// allowed - "primary" is an adjective for user
-const primaryUser;
+// acceptable - "primary" is an adjective for user
+let primaryUser;
 
-// allowed - "has" is a helping verb relating salad and ranch
-const saladHasRanch;
+// acceptable - "has" is a helping verb relating salad and ranch
+let saladHasRanch;
 ```
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
@@ -795,7 +901,7 @@ const saladHasRanch;
 
 ### Naming Functions
 
-#### When naming non-constructor functions, first consider the data that the function acts on. Next, follow the same naming instructions for data identifiers explained above. Next, add an action verb or preposition as a prefix to the name. The action verb or preposition should describe the function's operation on the data.
+#### When naming functions other than classes, first consider the data that the function acts on. Next, follow the same naming instructions for data identifiers explained above. Next, add an action verb or preposition as a prefix to the name. The action verb or preposition should describe the function's operation on the data.
 
 This is the only place in identifier names that an action verb appears.
 
@@ -803,7 +909,7 @@ Common examples are: "get", "set", "fetch", "remove", "add", "delete", etc. _han
 
 > Why an action verb? Functions are actions and behavior, just like verbs.
 
-> Why a preposition? Preposition typically relate different nouns which is akin to a function acting on data inputs and creating data outputs.
+> Why a preposition? Prepositions typically relate different nouns which is akin to a function acting on data inputs and creating data outputs.
 
 ```javascript
 // discouraged
@@ -830,31 +936,33 @@ const lamp = {
 };
 ```
 
-#### Prefer to name constructor functions like data. They are nounal and do not start with a verb.
+#### Name classes like data: nounal, in UpperCamelCase, and without a leading verb.
 
-> Why? Constructor functions create data (objects).
+> Why? Classes create data (objects), and UpperCamelCase is the standard convention for them.
 
 ```javascript
-// discouraged
+// avoid
 class foo {}
+class CreateCar {}
 
-// preferred
+// good
 class Foo {}
+class Car {}
 ```
 
-#### It is acceptable to name functions without a leading verb/preposition if the function is a callback and not called directly.
+#### A function passed as a callback can take a nounal name, such as `listener` or `handler`.
 
-In this context, the function is a "thing".
+In this context, the function is a "thing" being passed around rather than an action the code performs.
 
 > Why? Callbacks using verbal names can sometimes feel awkward.
 
 ```javascript
-// avoid - nounal function name is called
-function addListener(listener) {
-  listener();
-}
+// avoid - a nounal name for a function the code calls directly
+function userData() {}
 
-// acceptable - nounal function name is not called
+userData();
+
+// acceptable - the callback is a thing being stored
 function addListener(listener) {
   listeners.push(listener);
 }
@@ -877,32 +985,7 @@ export class Car {
 export function driveCar() {}
 ```
 
-#### For exported identifiers, the name should include enough context to reduce risk of collision and provide clarity in the imported file.
-
-> Why? Since the file that imports the identifier loses the context the data had in the definitional file.
-
-```javascript
-// avoid
-// file: one.js
-// within the file this general name may be fine but when exported the
-// risk of collision is very high
-export function utils () {}
-
-// file: two.js
-import { utils } from "one";
-
-// prefer
-// file: one.js
-// this carries additional context when exported
-export function authUtils() {}
-
-// also prefer
-// file: one.js
-// since the `utils` function is exported with parent object
-export authUtils = {
-  utils: function () {}
-}
-```
+Exported names need enough context to survive being imported elsewhere. See [Module Exports](#prefer-exported-identifier-names-that-are-specific-enough-to-not-easily-collide-with-other-module-apis).
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
 
@@ -1053,16 +1136,18 @@ function b() {}
 function c() {}
 ```
 
-Example - Function declaration moved father away from call site to facilitate the logical flow of initialization code.
+Example - Function declaration moved farther away from call site to facilitate the logical flow of initialization code.
 
 ```javascript
 initA();
 aToB();
 bToC();
 
-function initA();
-function aToB();
-function bToC();
+function initA() {}
+
+function aToB() {}
+
+function bToC() {}
 ```
 
 #### When ordering sets of statements/data, which includes variable declarations, object (including class) methods/properties, values in a destructuring assignment, or any other set of statements/data, prefer to define the order using the following guidelines in descending order of importance:
@@ -1078,39 +1163,43 @@ function bToC();
 
 ```javascript
 // preferred - object properties above object methods
-const api {
+const api = {
   name: "Calvin",
 
   foo: 1,
 
-  bar: () {}
+  bar() {},
 
-  drive: () {}
-}
+  drive() {},
+};
 
 // preferred - place dependent object property above object property depended
 // upon
 const api = {
-  getUser () {
+  getUser() {
     return this.user;
   },
-  user: "Jake"
-}
+
+  user: "Jake",
+};
 
 // preferred - group api methods in expected order they would be called
 const api = {
   addEventListener() {},
-  removeEventListener() {}
-}
 
-// preferred - place public object method above private method
-const api = {
+  removeEventListener() {},
+};
+
+// preferred - place public method above private method
+class Api {
   getName() {}
-  #sortData () {}
+
+  #sortData() {}
 }
 
 // preferred - export (public) statement above module private statement
 export const PI = 3.14159;
+
 const derivedPi = 22 / 7;
 ```
 
@@ -1120,13 +1209,13 @@ const derivedPi = 22 / 7;
 
 ```javascript
 // discouraged - no need to arbitrarily sort by alpha
-const a;
-const b;
-const c;
-const d;
-const e;
-const f;
-const g;
+let a;
+let b;
+let c;
+let d;
+let e;
+let f;
+let g;
 ```
 
 #### Order a module's top level as follows:
@@ -1135,6 +1224,7 @@ const g;
 1. **`@typedef` and `@import` annotations.**
 1. **Exported variables and constants.**
 1. **Module variables and constants.**
+1. **[Code that runs when the module loads](#place-code-that-runs-when-the-module-loads-after-the-modules-variables-and-above-its-functions).**
 1. **Functions: exported functions first, then helpers in the order they are called.**
 
 A module variable that only one function uses goes directly above that function instead.
@@ -1167,6 +1257,14 @@ function loadItems() {}
 
 A route that sends a payload has the payload's `@typedef` directly above it, as [Define a route's payload](#define-a-routes-payload-with-a-typedef-directly-above-the-route) describes.
 
+Other ordering rules sit beside the code they order:
+
+- [Class members](#prefer-the-following-code-order-inside-a-class-definition).
+- [Imports](#prefer-to-order-imports-in-the-following-way).
+- [`const` declarations above `let` declarations](#for-a-sequence-of-variable-declarations-prefer-to-group-const-declarations-above-grouped-let-declarations).
+- [`@typedef` and `@import` annotations](#place-typedef-and-import-annotations-at-the-top-of-the-module-below-the-imports).
+- Data and service functions, in CRUD order, under [Common technical categories](#common-technical-categories-and-subfolders).
+
 **[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
@@ -1185,6 +1283,7 @@ This is a key rule that will help guide many decisions as to how to write code.
 // discouraged - getA() is doing nothing but documenting obj.a
 const obj = {
   a: 10,
+
   getA() {
     return this.a;
   },
@@ -1245,58 +1344,41 @@ for (;;) {}
 - **Prefer to place an empty line above unless it is on the first line of a block.**
 - **Prefer to place an empty line below unless it is on the last line of a block.**
 
-For example, place empty lines above and below statements like `return`, `break`, `continue`, `throw`, and function calls.
+For example, place empty lines above and below statements like `return`, `break`, `continue`, and `throw`.
 
 > Why? The blank line draws more attention to a statement that is having a consequential effect on the control flow of the program.
 
 ```javascript
 // discouraged
-foo(); // missing blank line below
-let x = 1;
-
-function fn() {
-  let foo = 1;
-  return; // missing blank link above
+function fn(isDone) {
+  if (isDone) return; // missing blank line below
+  const foo = 1;
+  return foo; // missing blank line above
 }
-fn();
 
 for (let i = 0; i < 10; i++) {
-  let foo;
-
-  if (i == 10) {
-    foo = 5;
-    break; // missing blank link above
+  if (i === 5) {
+    log(i);
+    break; // missing blank line above
   }
 }
-bar(); // missing blank link above
-throw new Error(); // missing blank link above
 
 // preferred
-foo();
+function fn(isDone) {
+  if (isDone) return;
 
-let x = 1;
+  const foo = 1;
 
-function fn() {
-  let foo = 1;
-
-  return;
+  return foo;
 }
 
-fn();
-
 for (let i = 0; i < 10; i++) {
-  let foo;
-
-  if (i == 10) {
-    foo = 5;
+  if (i === 5) {
+    log(i);
 
     break;
   }
 }
-
-bar();
-
-throw new Error();
 ```
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
@@ -1305,7 +1387,7 @@ throw new Error();
 
 ### Control Statements and Structures
 
-#### Prefer to drop unnecessary braces for control structures except for conditional statements with more than one condition.
+#### Prefer to drop unnecessary braces for control structures except for conditional statements with more than one branch.
 
 ```javascript
 // discouraged
@@ -1320,7 +1402,7 @@ if (foo === "bar") console.log();
 if (foo === "bar") console.log("bar");
 else console.log("not bar");
 
-// preferred - always use braces for multiple conditions
+// preferred - always use braces for multiple branches
 if (foo === "bar") {
   console.log("bar");
 } else {
@@ -1330,7 +1412,7 @@ if (foo === "bar") {
 
 #### Prefer `switch` statements to `if` and `else` statements when you have four or more conditions.
 
-Leave a blank line between each `case` statement, but do not have a blank line above the `break` statement.
+Leave a blank line between each `case` statement, but do not have a blank line above the `break` statement. This is an exception to the [control flow](#for-statements-that-redirect-control-flow) rule.
 
 ```javascript
 // discouraged
@@ -1379,9 +1461,9 @@ for (const element of arr) {
 
 ### Exceptions
 
-#### Throw `Error` — or a derived `Error` type — objects over ad-hoc error handling techniques.
+#### Throw `Error` objects, or objects of a type derived from `Error`, rather than handling errors some other way.
 
-Avoid custom error handling.
+Avoid custom error handling, such as throwing strings.
 
 > Why? The language provides an error-handling technique that is widely understood by developers. Using custom error handling techniques is unnecessary.
 
@@ -1454,7 +1536,7 @@ try {
 let foo = bar == 1 ? goo : car;
 
 // preferred
-let foo = bar === 1 ? goo : car;
+const foo = bar === 1 ? goo : car;
 ```
 
 #### For conditional statements like `if` comparisons, prefer using shortcut "truthy" checks over explicit comparisons when applicable.
@@ -1485,7 +1567,7 @@ if (bool) {
 !isTrue ? start() : null;
 
 // preferred
-if (isTrue) start();
+if (!isTrue) start();
 
 // acceptable - expression's return value is used
 const foo = !isTrue && start();
@@ -1530,7 +1612,7 @@ num--;
 ++num;
 ```
 
-#### Include parenthesis when applying the `new` operator to a constructor function.
+#### Include parentheses when applying the `new` operator to a class.
 
 > Why? For consistency and because omitting the parentheses may result in subtle errors.
 
@@ -1566,10 +1648,10 @@ let num = 10;
 
 ```javascript
 // discouraged
-let re = new RegExp("ab+c");
+const re = new RegExp("ab+c");
 
 // preferred
-let re = /ab+c/;
+const re = /ab+c/;
 ```
 
 #### Never create primitives by using the new operator on primitive object wrappers.
@@ -1590,7 +1672,7 @@ if (num) console.log("yes, I am truthy");
 if (str) console.log("yes, I am truthy");
 if (bool) console.log("yes, I am truthy");
 
-// preferred
+// good
 const num = 0;
 const str = "";
 const bool = false;
@@ -1606,7 +1688,7 @@ if (!bool) console.log("no, I am not truthy");
 
 #### Prefer to convert data to a primitive type by explicitly passing the data as an argument to an object wrapper function.
 
-Exceptions are clearly stated in this manual.
+Booleans are the exception; see the next rule.
 
 > Why use object wrapper functions for conversion? This technique is more evident because it uses explicit conversion rather than implicit coercion techniques.
 
@@ -1639,7 +1721,7 @@ const bool = !!num;
 
 ### Strings
 
-#### Prefer to allow string literals to overflow the column width rather than placing them across multiple lines.
+#### Prefer to allow string literals to overflow the line width rather than placing them across multiple lines.
 
 > Why? Broken strings are difficult to maintain and can be less obvious to readers.
 
@@ -1681,9 +1763,9 @@ const str = `${foo} ${bar}`;
 
 ### Variables
 
-#### Declare variables with `const` or `let`. Use `const` by default. Use `let` only if a variable needs to be reassigned.
+#### Declare variables with `const` or `let`, never `var`. Use `const` by default. Use `let` only if a variable needs to be reassigned.
 
-> Why? Both declaration types avoid the confusion that stems from functional hoisting.
+> Why? Both declaration types avoid the confusion that stems from functional hoisting. `let` can accomplish everything `var` can, and its block scope is more obvious than functional scoping.
 
 ```javascript
 // avoid
@@ -1692,13 +1774,9 @@ var foo = "bar";
 // good
 const foo = "bar";
 
-// good
+// good - reassigned later
 let foo = "bar";
 ```
-
-#### Avoid using `var`.
-
-> Why? `let` can accomplish everything `var` can without hoisting, which can be confusing. `let` also uses block scope, which is more obvious than functional scoping.
 
 #### Use one declaration per variable.
 
@@ -1724,13 +1802,13 @@ const car = 2;
 > Why? Consistency. Also, mixed-up declarations are ugly.
 
 ```javascript
-// avoid
+// discouraged
 const foo = 1;
 let bar;
 const goo = 2;
 let car;
 
-// good
+// preferred
 const foo = 1;
 const goo = 2;
 
@@ -1756,19 +1834,24 @@ const FELIX_BIRTHDAY = "8.8.2019";
 const RED = "red";
 ```
 
-#### If a value is boolean, prefer to prefix the value's identifier name with _is_.
+#### Give a boolean a name that sounds like a boolean. An _is_ prefix is one option.
 
-> Why? This is a simple convention to improve clarity.
+Other common forms are _has_, _can_, and _should_.
+
+> Why? A reader can tell from the name alone that the value is true or false.
 
 ```javascript
-// discouraged
+// discouraged - could hold anything
 const valid = true;
+const ranch = true;
 
 // preferred
 const isValid = true;
+const hasRanch = true;
+const canEdit = true;
 ```
 
-#### For references to DOM elements, append a "DOM" to the end of the name.
+#### For references to DOM elements, append "DOM" to the name.
 
 > Why? It is useful to have a quick convention to spot DOM elements in code.
 
@@ -1808,7 +1891,7 @@ const BigCarCompanies = {
 A promoted file takes an `-enums` postfix on the filename. This is the same placement as [types](#define-types-where-they-are-implemented-promote-a-type-to-types-when-a-consumer-would-benefit-from-an-easy-place-to-find-it).
 
 ```
-/* good */
+# good
 /types
   /http-status-codes-enums.js
   /entity-enums.js
@@ -1826,25 +1909,25 @@ A promoted file takes an `-enums` postfix on the filename. This is the same plac
 
 ```javascript
 // discouraged
-let obj = new Object();
+const obj = new Object();
 
 // preferred
-let obj = {};
+const obj = {};
 ```
 
-#### Prefer placing an object literal on a single line if it fits within the column width. However, format the object as a block-like structure if, in one's discretion, clarity is substantively improved.
+#### Prefer placing an object literal on a single line if it fits within the line width. However, format the object as a block-like structure if, in one's discretion, clarity is substantively improved.
 
 > Why? Being concise is generally superior as long as clarity is preserved. However, clarity is paramount; trust your judgment.
 
 ```javascript
 // discouraged
-let obj = {
+const obj = {
   foo: 1,
   bar: 2,
 };
 
 // preferred - assuming the single line version is clear
-let obj = { foo: 1, bar: 2 };
+const obj = { foo: 1, bar: 2 };
 
 // discouraged
 const arr = [
@@ -1936,12 +2019,12 @@ This preference includes dynamic property names.
 
 ```javascript
 // discouraged
-let obj = {};
+const obj = {};
 obj.foo = 1;
 obj[getKey("bar")] = 2;
 
 // preferred
-let obj = {
+const obj = {
   foo: 1,
   [getKey("bar")]: 2,
 };
@@ -1955,18 +2038,20 @@ let obj = {
 const foo = "bar";
 
 // discouraged
-let obj = {
+const obj = {
   addBar: function (value) {
     return value * 2;
   },
+
   foo: foo,
 };
 
 // preferred
-let obj = {
+const obj = {
   addBar(value) {
     return value * 2;
   },
+
   foo,
 };
 ```
@@ -1976,10 +2061,10 @@ let obj = {
 > Why? The spread operator is concise and avoids additional mutations.
 
 ```javascript
-let obj = { a: 1, b: 2 };
+const obj = { a: 1, b: 2 };
 
 // discouraged
-const newObj = Object.assign(obj);
+const newObj = Object.assign({}, obj);
 
 // preferred
 const newObj = { ...obj };
@@ -1990,16 +2075,16 @@ const newObj = { ...obj };
 > Why? Destructuring is concise and clear.
 
 ```javascript
-let obj = { a: 1, b: 2 };
+const obj = { a: 1, b: 2 };
 
 // discouraged
-let a = obj.a;
-let b = obj.b;
-let val1 = obj.a;
-let val2 = obj.b;
+const a = obj.a;
+const b = obj.b;
+const val1 = obj.a;
+const val2 = obj.b;
 
 // preferred
-let { a, b, a: val1, b: val2 } = obj;
+const { a, b, a: val1, b: val2 } = obj;
 ```
 
 #### For mixin objects — objects intended for object composition — prefer names using the format: nounal name + "Mixin".
@@ -2013,12 +2098,6 @@ const eventEmitterMixin = {
 
   removeEvent() {},
 };
-
-class EventEmitterMixin {
-  addEvent() {}
-
-  removeEvent() {}
-}
 ```
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
@@ -2033,10 +2112,6 @@ If an object has internal state data, the more object methods that use the inter
 
 > Why prefer high cohesion? Highly cohesive objects are typically loosely-coupled and adhere to the single responsibility rule.
 
-#### Prefer to think of objects as peers, not as having parent-child relationships.
-
-> Why? This line of thinking fosters object composition, and object composition is generally considered a better technique to add functionality than object hierarchies.
-
 **[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
@@ -2048,11 +2123,11 @@ If an object has internal state data, the more object methods that use the inter
 > Why? Faster creation time, a simpler syntax, and less error-prone due to the variadic nature of the Array constructor.
 
 ```javascript
-// avoid
-let arr = new Array();
+// discouraged
+const arr = new Array();
 
-// good
-let arr = [];
+// preferred
+const arr = [];
 ```
 
 #### Prefer the spread operator when applicable.
@@ -2063,13 +2138,11 @@ This preference includes, but not limited to, (1) copying arrays, (2) converting
 
 ```javascript
 // copying arrays
-let foo = [1, 2, 3];
-let bar = [...foo]; // preferred over foo.slice()
+const foo = [1, 2, 3];
+const bar = [...foo]; // preferred over foo.slice()
 
 // converting iterables to arrays
-function fn() {
-  let foo = [...arguments]; // preferred over Array.prototype.slice.call(arguments)
-}
+const items = [...document.querySelectorAll("li")]; // preferred over Array.from()
 
 // array concatenation
 let foo = [0, 1, 2];
@@ -2085,17 +2158,17 @@ Omit variables for unused elements.
 > Why? Array destructuring is very concise and clear.
 
 ```javascript
-let arr = [1, 2, 3, 4, 5];
+const arr = [1, 2, 3, 4, 5];
 
 // discouraged
 const value1 = arr[0];
 const value2 = arr[1];
 
 // preferred
-const [value1, value2] = arr[0];
+const [value1, value2] = arr;
 
 // preferred - omit elements not used
-const [value1, , , , value5];
+const [value1, , , , value5] = arr;
 ```
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
@@ -2110,12 +2183,10 @@ const [value1, , , , value5];
 
 ```javascript
 // discouraged
-const event = { type: "enter" };
-function triggerEnter() {}
+const event = { type: "menu" };
 
 // preferred
-const event = { type: "enterDown" };
-function triggerEnterDown() {}
+const event = { type: "menuOpen" };
 ```
 
 #### Prefer to name a function that adds listeners for an event type _on_. For event emitters that dispatch generally on all events, prefer the name _subscribe_.
@@ -2137,11 +2208,11 @@ In a class, define event handlers as arrow-function fields, as [Component Lifeti
 > Why? This technique makes it easy to recognize an event handler, and it reads as what happens: on click, do this. It also leaves _handle_ free for [middleware](#name-middleware-by-what-it-does-with-the-request).
 
 ```javascript
-// discouraged
+// avoid
 function clickListener(event) {}
 function handleClick(event) {}
 
-// preferred
+// good
 function onClick(event) {}
 
 class Menu {
@@ -2154,11 +2225,11 @@ class Menu {
 > Why? This convention makes it clear that the event is cancellable.
 
 ```javascript
-addEventListener("loading", event => {
+addEventListener("loading", (event) => {
   event.preventDefault();
-})
+});
 
-dispatchEvent(new Event("loading");
+dispatchEvent(new Event("loading", { cancelable: true }));
 ```
 
 #### Prefer object literals for events.
@@ -2213,7 +2284,7 @@ function bar() {}
 
 #### Avoid declaring functions inside conditional blocks. Use function expressions instead or rewrite the code.
 
-> Why? JS engines handle them differently, especially pre-ECMAScript 2015 engines.
+> Why? In strict mode, which modules always use, a function declared in a block exists only inside that block. That surprises a reader who expects a function declaration to be available across the enclosing function.
 
 ```javascript
 // avoid
@@ -2232,12 +2303,12 @@ if (true) {
 > Why? An object literal allows each value to have a different name, which facilitates destructuring the return value. Also, it is easier to add new values to an object because arrays couple a value to its position, which makes it harder to add values without breaking any code that relies on the old order.
 
 ```javascript
-// avoid
+// discouraged
 function foo([strValue = "one", numValue = 1] = []) {
   return ["two", 2];
 }
 
-// good
+// preferred
 function foo({ strValue = "one", numValue = 1 } = {}) {
   return {
     strValue: "two",
@@ -2255,7 +2326,7 @@ Avoid relying on the `arguments` object.
 ```javascript
 // avoid
 function foo() {
-  let args = Array.prototype.slice.call(arguments);
+  const args = Array.prototype.slice.call(arguments);
 }
 
 // good
@@ -2272,7 +2343,7 @@ Prefer using the term `args`.
 // avoid
 function foo(arguments) {}
 
-// preferred
+// good
 function foo(args) {}
 ```
 
@@ -2304,44 +2375,38 @@ function foo(bar = 10, car, goo) {}
 function foo(goo, bar = 10, car = "") {}
 ```
 
-#### When a function has 4 or more parameters, prefer consolidating all parameters into a single object.
+#### Prefer an object parameter over positional parameters when:
 
-This 4 count includes both required and optional properties.
+- **The function takes four or more parameters, required and optional together.**
+- **The function takes more than one optional parameter. Required parameters can stay positional, followed by an object for the optional ones.**
+- **The parameters are likely to change.**
 
-> Why? This makes it easier to refactor functions and accommodate change.
+> Why? An object is easier to extend without breaking call sites, and a caller never passes a placeholder for an optional parameter it skips.
+
+```javascript
+// discouraged - four positional parameters
+function foo(a, b, c, d = 10) {}
+
+// preferred
+function foo({ a, b, c, d = 10 } = {}) {}
+
+// discouraged - a placeholder for the skipped optional parameter
+function bar(reqA, optA, optB) {}
+
+bar(1, null, 3);
+
+// preferred
+function bar(reqA, { optA, optB } = {}) {}
+
+bar(1, { optB: 3 });
+```
+
+#### When a function takes an object parameter, put the optional properties in that object rather than in a second, optional object. List the required properties first.
+
+> Why? One object is one thing to build at the call site and one place to look in the signature. Square brackets in the JSDoc already mark which properties are optional. Required first matches the convention for positional parameters.
 
 ```javascript
 // discouraged
-function foo(a, b, c, d = 10) {}
-
-// preferred - 4 arguments
-function foo({ a, b, c, d = 10 } = {}) {}
-```
-
-#### If there is more than a single optional parameter, prefer consolidating the optional parameters into a single destructured object.
-
-> Why? Otherwise, when calling the function, some optional parameters may have to have dummy values passed to them.
-
-```javascript
-// avoid
-function foo(reqA, optA, optB) {}
-foo(1, null, 3);
-
-// good
-function foo(reqA, { optA, optB } = {}) {}
-foo(1, { optB: 3 });
-```
-
-#### For functions where the number of arguments may change in the future, or when required versus optional arguments varies, prefer a single object parameter.
-
-> Why? Simplicity.
-
-#### When a function takes an object parameter, put the optional properties in that object rather than in a second, optional object.
-
-> Why? One object is one thing to build at the call site and one place to look in the signature. Square brackets in the JSDoc already mark which properties are optional.
-
-```javascript
-// avoid
 /**
  * @param {Object} arg
  * @param {number} arg.siteID
@@ -2351,7 +2416,7 @@ foo(1, { optB: 3 });
  */
 function getFilters({ siteID }, { subjectID, subjectName } = {}) {}
 
-// good
+// preferred
 /**
  * @param {Object} arg
  * @param {number} arg.siteID
@@ -2359,6 +2424,12 @@ function getFilters({ siteID }, { subjectID, subjectName } = {}) {}
  * @param {string} [arg.subjectName]
  */
 function getFilters({ siteID, subjectID, subjectName }) {}
+
+// discouraged - an optional property before the required one
+function foo({ optA = "a", req } = {}) {}
+
+// preferred
+function foo({ req, optA = "a" } = {}) {}
 ```
 
 #### Parameters do not use default value initializers that create side effects.
@@ -2396,18 +2467,6 @@ function foo({ a, b, optA, ...props }) {}
 function bar(a, { optA, optB, ...optProps } = {}) {}
 ```
 
-#### For objects with required object parameters, prefer to define the required props before the optional properties in the function signature.
-
-> Why? Consistency with the convention that required parameters are defined before optional parameters.
-
-```javascript
-// discouraged
-function foo({ optA = "a", req } = {}) {}
-
-// preferred
-function foo({ req, optA = "a" } = {}) {}
-```
-
 #### Avoid `null` and `undefined` arguments in function calls.
 
 Use an optional parameter instead or change the order of the required parameters.
@@ -2417,10 +2476,12 @@ Use an optional parameter instead or change the order of the required parameters
 ```javascript
 // avoid
 function foo(a, b, c) {}
+
 foo(undefined, 1, 2);
 
 // good
 function foo(b, c, a) {}
+
 foo(1, 2);
 ```
 
@@ -2434,19 +2495,6 @@ window.addEventListener("click", (event) => {});
 
 // good
 addEventListener("click", (event) => {});
-```
-
-#### Name middleware by what it does with the request:
-
-- **`handleXXX` — handles the HTTP response or calls the `next` function.**
-- **`processXXX` — performs work but does not handle the response or call `next`.**
-- **`handleValidateXXX` — validates the request.**
-
-```javascript
-// preferred
-function handleUserAuthCheck(req, res, next) {}
-function processUserLogout(req, res, hostname) {}
-function handleValidateNumber(req, res, next) {}
 ```
 
 #### For functional mixins — functions intended to add behavior to objects — prefer names using the format: "mix" + a verbal description of what the mixin does.
@@ -2475,12 +2523,12 @@ const colorObj = mixColor(obj);
 
 ```javascript
 // preferred
-const plugin {
-  registerFunctionality (framework) {}
-}
+const plugin = {
+  registerRoutes(app) {},
+};
 
-function framework(plugin) {
-  plugin.registerFunctionality();
+function startApp(app, plugin) {
+  plugin.registerRoutes(app);
 }
 ```
 
@@ -2490,16 +2538,11 @@ function framework(plugin) {
 
 ### Function Concepts
 
-#### Prefer smaller functions over larger functions.
+#### Avoid functions that do so much they are hard to understand.
 
-Some tests to determine if a function is getting too large:
+Split a function when a reader can no longer follow what it does, not to reach a target size. Splitting has a cost too: each call to a helper sends the reader away from the code and back, like a paragraph in a novel that sends you to a glossary for every sentence. A longer function that reads top to bottom can be clearer than several short ones.
 
-- Does the function have more than three parameters?
-- Can you break out logic into a new function and give it a name that is not a restatement of the implementation?
-
-> Why prefer smaller functions? In short, easier composition, easier testing, easier reuse, more DRY, clearer control flow, etc. See the single responsibility rule.
-
-> Note, this preference should not be taken to an extreme and make the code hard to comprehend.<br><br>The biggest drawback to small functions is that they can make the code more difficult to understand because the control flow no longer moves in a top-down fashion. Instead, the control flow moves based on function calls, and function calls require the reader to pause their thinking in the main function and jump to a secondary function, comprehend the secondary function, and then jump back to the main function. This can be challenging and is similar to reading a paragraph in a novel that forces you to reference a glossary to comprehend each sentence.<br><br>In short, if breaking up a function is making the code difficult to comprehend, then consider leaving the larger function intact.
+> Why? A function is what a reader takes in at once. One that does too much forces the reader to hold more than they can.
 
 #### Prefer to break out reusable logic into helper/utility functions.
 
@@ -2507,7 +2550,7 @@ Some tests to determine if a function is getting too large:
 
 #### Avoid single-use helper functions unless there is a clear reason for one.
 
-Define a helper below the exported functions, in the order the helpers are called, as [storybook design](#storybook-design-code-order) describes.
+Making a function that is [hard to understand](#avoid-functions-that-do-so-much-they-are-hard-to-understand) easier to follow is a clear reason.
 
 > Why? A helper called once makes the reader jump away from the only code that uses it without any reuse in return.
 
@@ -2588,7 +2631,7 @@ let bar = 2;
 arr.forEach((element) => (foo++, bar++));
 
 // good
-forEach((element) => {
+arr.forEach((element) => {
   foo++;
   bar++;
 });
@@ -2603,7 +2646,7 @@ const newArr = arr.map((element) => {
   return element * 2;
 });
 
-// acceptable - return value is used and no side-effects
+// acceptable - return value is used and no side effects
 const newArr = arr.map((element) => element * 2);
 ```
 
@@ -2613,7 +2656,7 @@ const newArr = arr.map((element) => element * 2);
 
 ### Generator Functions
 
-#### Generators are a useful addition to the language. Use them as applicable.
+#### Use generators to create custom iterables.
 
 > Why? Generators enable developers to create custom iterables, which is something to be embraced.
 
@@ -2632,11 +2675,11 @@ function* genFunction(start = 0, end = 100, step = 1) {
 
 ---
 
-### Classes, Constructor Functions
+### Classes
 
-#### Use the `class` syntax over other class (prototype) techniques.
+#### Use `class` syntax over prototype techniques.
 
-This prescription includes using `extends` for prototypal inheritance.
+This includes using `extends` for inheritance. Avoid manipulating prototypes directly.
 
 > Why? `class` syntax is clear and easy to understand. Also, since it is the new standard, it is better understood by other developers than ad-hoc techniques.
 
@@ -2652,26 +2695,8 @@ class Kls {
 }
 
 // good
-class ExtKls extends Kls() {}
+class ExtKls extends Kls {}
 ```
-
-#### All constructor functions use UpperCamelCase for their names.
-
-> Why? This technique is the standard convention.
-
-```javascript
-// avoid
-class klsOne {}
-function klsTwo() {}
-
-// good
-class KlsOne {}
-function KlsTwo() {}
-```
-
-#### Avoid manipulating prototypes directly.
-
-> Why? This is essentially a restatement of the preference for `class` syntax.
 
 #### Prefer the following code order inside a class definition.
 
@@ -2703,9 +2728,11 @@ class Foo {
   static #b;
 
   static get c() {}
+
   static set c(value) {}
 
   static get #d() {}
+
   static set #d(value) {}
 
   static e() {}
@@ -2717,9 +2744,11 @@ class Foo {
   #h = 20;
 
   get i() {}
+
   set i(value) {}
 
   get #j() {}
+
   set #j(value) {}
 
   constructor() {}
@@ -2781,32 +2810,28 @@ class Kls {
 
 ```javascript
 // avoid
-class Kls {
+class Kls extends Base {
   constructor(...args) {
     super(...args);
   }
 }
 
 // good
-class Kls {}
+class Kls extends Base {}
 ```
 
-#### Getters and setters are useful additions to the language. Use them as applicable.
-
-Getter/setter functions are primarily useful in two contexts: (1) using a getter alone to provide read-only access to an object's internal state, and (2) using a getter for read access along with a setter to change internal state.
+#### Use a getter alone for read-only access to internal state, and a getter with a setter to control how that state changes.
 
 ```javascript
 // acceptable
 class Kls {
-  constructor() {
-    this.#foo = 1;
-  }
+  #foo = 1;
 
-  get() {
+  get foo() {
     return this.#foo;
   }
 
-  set(value) {
+  set foo(value) {
     this.#foo = calcFoo(value);
   }
 }
@@ -2814,18 +2839,20 @@ class Kls {
 
 #### Define getters before setters.
 
-> Why? Convention.
-
 ```javascript
 // avoid
-set(value) {}
+class Kls {
+  set foo(value) {}
 
-get() {}
+  get foo() {}
+}
 
 // good
-get() {}
+class Kls {
+  get foo() {}
 
-set(value) {}
+  set foo(value) {}
+}
 ```
 
 #### Avoid changing state in getters.
@@ -2835,8 +2862,10 @@ set(value) {}
 ```javascript
 // avoid
 class Kls {
+  #count = 0;
+
   get count() {
-    return ++this._count;
+    return ++this.#count;
   }
 }
 ```
@@ -2850,7 +2879,7 @@ They help document the code and they are easily compressed by minifiers.
 class Foo {
   #internal = 10;
 
-  #privSetter() {}
+  #update() {}
 }
 ```
 
@@ -2873,7 +2902,7 @@ class Foo {
 // good
 class Foo {
   bar() {
-    let count = 10;
+    const count = 10;
   }
 }
 ```
@@ -2899,7 +2928,7 @@ class Kls {
   setProp = (value) => {};
 }
 
-// avoid - `setProp` points to a function; should be defined in the methods
+// discouraged - `setProp` points to a function; should be defined in the methods
 // section that is below the constructor
 class Kls {
   setProp = (value) => {};
@@ -2907,7 +2936,7 @@ class Kls {
   constructor() {}
 }
 
-// good
+// preferred
 class Kls {
   constructor() {}
 
@@ -2917,7 +2946,7 @@ class Kls {
 
 #### Prefer class methods that use the `this` variable.
 
-If a function does not use `this`, consider moving it to a non-class method.
+If a method does not use `this`, consider moving it out of the class into a module function.
 
 > Why? This practice promotes cohesive classes that do not violate the single responsibility rule.
 
@@ -2929,7 +2958,7 @@ class Kls {
   }
 }
 
-// preferred - double moved to non-class method
+// preferred - double moved to a module function
 class Kls {}
 
 function double(value) {
@@ -2941,58 +2970,52 @@ function double(value) {
 
 ---
 
-### Object Factories, Class, Constructor Functions, Prototypes
+### Object Factories and Composition
 
-#### Constructor functions are preferred over object factories for object creation.
+#### Prefer classes over object factories for object creation.
 
 This was a challenging rule to create because good arguments can be made for either choice.
 
-However, on the balance of considerations, constructor functions are preferred:
+However, on the balance of considerations, classes are preferred:
 
 - They are idiomatic, which means that they work better in IDEs and other developers understand them better.
-- Many native objects require using constructor functions to override. See `Error` or the Web Components standard.
-- Having `this` available in the constructor function is useful to pass around to other functions.
+- Extending a native object, such as `Error` or a custom element, requires a class.
+- Having `this` available in the constructor is useful to pass around to other functions.
 - `this` makes the object's entire API immediately available for use.
-- JSDoc in Typescript does NOT pickup the type implicitly returned by a factory function, but does for `class`.
-- Constructor functions are generally faster to create.
+- Classes are generally faster to create.
 
 As much as I like how factory functions can be more easily destructured and there is no dealing with `this`, the above reasons are compelling.
 
 ```javascript
 class Kls {
-  constructor () {
-      // `this` is convenient to pass the new object
-      new Jingle(this);
-    }
-    x() {}
-    y() {}
-    z() {}
+  constructor() {
+    // `this` is convenient to pass the new object
+    new Jingle(this);
   }
+
+  x() {}
 }
 
-function createKls () {
-  // creating an exports object is unnecessary for constructor functions
-  const exports = {}
+function createKls() {
+  // a factory has to build and return its own object
+  const api = {
+    x() {},
+  };
 
-  exports.x = function x () {}
+  createJingle(api);
 
-  createJingle(exports);
-
-  return exports.
+  return api;
 }
 ```
 
 ```javascript
-// requires constructor function
-class Popup extends HTMLElement {
-  constructor() {
-    super();
-  }
-}
-customElements.define("popup-info", Popup);
+// requires a class
+class PopupInfo extends HTMLElement {}
 
-// requires constructor function
-new Error("Error message here.");
+customElements.define("popup-info", PopupInfo);
+
+// requires a class
+class NotFoundError extends Error {}
 ```
 
 #### For object factories, prefer names using the format: "create" + object name.
@@ -3024,7 +3047,7 @@ function createPerson() {
   return api;
 }
 
-// encouraged - calcTip is pure function; move out of factory
+// preferred - calcTip is a pure function; move it out of the factory
 function createPerson() {
   const tip = calcTip(20);
 
@@ -3040,7 +3063,9 @@ function calcTip(mealCost) {
 
 #### Prefer object composition over prototypal inheritance.
 
-> Why? Object composition is more flexible.
+Think of objects as peers rather than as parents and children in a hierarchy.
+
+> Why? Object composition is more flexible, and thinking in peers rather than hierarchies leads to it.
 
 ```javascript
 // discouraged
@@ -3058,11 +3083,11 @@ function createGolden() {
 }
 ```
 
-#### Useful criteria for when prototypal inheritance may be preferable to object composition:
+#### Prefer prototypal inheritance over object composition when:
 
 - The entire API of the superclass must be available to consumers of the extended object.
 - The types of arguments stay consistent.
-  - Typescript flavored JSDoc doesn't allow extensions to change argument types without re-declaring them. I hate writing code to accommodate JSDoc.
+  - TypeScript-flavored JSDoc doesn't allow extensions to change argument types without re-declaring them. I hate writing code to accommodate JSDoc.
 - Inheritance is intended to be performed by third parties. Inheritance has the advantage of providing a simple mechanism for other users to conform to your implementation.
 
 Generally, object composition is preferred.
@@ -3086,7 +3111,7 @@ const utility = require("./utilities.js");
 module.exports = class Kls {};
 
 // preferred
-import { utility } from "./utilities";
+import { utility } from "./utilities.js";
 
 export class Kls {}
 ```
@@ -3095,15 +3120,13 @@ export class Kls {}
 
 Generally, exported identifiers will likely reflect the file's purpose and be reflected in the filename. But, this is not required.
 
-> Why? Naming flexibility is necessary. Also, it is not always possible to reflect the exported identifiers in the filename. For example, a file may export a single default export, but the default export may be a composite object that contains many identifiers.
+> Why? Naming flexibility is necessary. Also, it is not always possible to reflect the exported identifiers in the filename. For example, a module may export several functions, none of which matches the module's broader purpose.
 
 ```javascript
-export default class createBtnComponent() {}
-```
+// color-utils.js - acceptable; no export is named after the file
+export function lightenColor() {}
 
-```
-// acceptable
-/client-button.js
+export function mixColors() {}
 ```
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
@@ -3146,10 +3169,10 @@ let foo;
 
 ```javascript
 // discouraged
-import * as fns from "./fns";
+import * as fns from "./fns.js";
 
 // preferred
-import { fnA, fnB } from "./fns";
+import { fnA, fnB } from "./fns.js";
 ```
 
 #### Prefer to order imports in the following way:
@@ -3189,55 +3212,43 @@ import path from "path";
 import path from "node:path";
 ```
 
-#### Do not habitually sort imports by alpha.
-
-> Why? It is a lot of effort for very little gain and is a difficult to maintain abstraction.
-
-#### Do not habitually sort destructured bindings.
+#### Do not habitually sort imports or their destructured bindings by alpha.
 
 > Why? It is a lot of effort for very little gain and is a difficult to maintain abstraction.
 
 ```javascript
 // discouraged
-import { A, a, b, g, Z, z } from "./utils";
+import { A, a, b, g, Z, z } from "./utils.js";
 
 // acceptable
-import { g, Z, b, A, G, a, j } from "./utils";
+import { g, Z, b, A, G, a, j } from "./utils.js";
 ```
 
-#### (Optional) Consider breaking up a section into sub-sections for clarity.
+#### (Optional) Consider breaking up a section into subsections for clarity.
 
-Separate each sub-section with a newline and order them in any way that makes sense.
+Separate each subsection with a newline and order them in any way that makes sense.
 
 ```javascript
-/*
-  acceptable - even though each import is a local module and should be grouped
-  together; still breaking them up into sub-sections to highlight naming modules
-  versus utility modules
-*/
-import NameA from "./NameA";
-import NameB from "./NameA";
-import NameC from "./NameA";
+// acceptable - each import is a local module and could be one group, but
+// subsections separate the components from the utilities
+import { Menu } from "./menu.js";
+import { Tooltip } from "./tooltip.js";
 
-import { utilityA } from "./utilitiesA";
-import { utilityB } from "./utilitiesB";
-import { utilityB } from "./utilitiesC";
+import { clamp } from "./utils/math.js";
+import { debounce } from "./utils/timing.js";
 ```
 
-#### If importing both a default export and destructured exports from a single module, prefer to use a single import statement. List the default export first.
+#### If importing both a default export and destructured exports from a single module, prefer to use a single import statement.
 
 > Why? This convention minimizes the number of import statements.
 
 ```javascript
 // discouraged
-import Foo from "./Foo";
-import { utils } from "./Foo";
+import Foo from "./foo.js";
+import { utils } from "./foo.js";
 
-// discouraged
-import { utils }, Foo from "./Foo";
-
-// preferred - place default export first
-import Foo, { utils } from "./Foo";
+// preferred
+import Foo, { utils } from "./foo.js";
 ```
 
 #### Renaming named imports is discouraged.
@@ -3248,26 +3259,28 @@ Only do so to avoid naming collisions.
 
 ```javascript
 // discouraged
-import { foo as bar } from "./foo";
+import { foo as bar } from "./foo.js";
 
 // preferred
-import { foo } from "./foo";
+import { foo } from "./foo.js";
 
 // acceptable - avoid name collision
-import { addEventListener } from "./foo";
-import { addEventListener: addBarEventListener } from "./bar";
+import { addEventListener } from "./foo.js";
+import { addEventListener as addBarEventListener } from "./bar.js";
 ```
 
-#### Instead of importing a module for its side-effects only, prefer to export a single function that performs the side-effect.
+#### Instead of importing a module for its side effects only, prefer to export a single function that performs the side effect.
+
+Stylesheets are the exception: import them for their side effect, as the [import order](#prefer-to-order-imports-in-the-following-way) shows.
 
 > Why? This convention makes it clearer to the reader that the module is affecting the program.
 
 ```javascript
-// avoid
-import "./foo";
+// discouraged
+import "./foo.js";
 
-// good
-import { foo } from "./foo";
+// preferred
+import { foo } from "./foo.js";
 
 foo();
 ```
@@ -3292,13 +3305,13 @@ export class Kls {}
 
 #### Re-exporting from other modules is discouraged.
 
-Prefer to place them at the top of the module below the imports.
+When a re-export is needed, place it at the top of the module, below the imports.
 
 > Why are they discouraged? In general, re-exports create indirection and redundancy.
 
 ```javascript
 // discouraged
-export { A } from "./A";
+export { A } from "./a.js";
 ```
 
 #### Prefer to export values/functions where they are defined.
@@ -3363,7 +3376,7 @@ for (;;) {}
 
 #### Prefer exported identifier names that are specific enough to not easily collide with other module APIs.
 
-Avoid overly general names.
+Avoid overly general names. An exported method or property can stay short when its object carries the context, as in `authUtils.check`.
 
 > Why? Exported names will be used in other modules as destructured imports. Thus, a very general or very common name will likely collide with other modules. Instead of requiring imports to be aliased, use a more specific name.
 
@@ -3399,7 +3412,7 @@ export function addResizeListener() {}
 
 #### If using CJS modules, export inline code using the `exports.*` syntax rather than `module.exports`.
 
-> Why? This is consistent with the the ES modules preference and reduces refactoring time since a change in the name of an exported function does not trigger another change in the `module.exports` object.
+> Why? This is consistent with the ES modules preference and reduces refactoring time since a change in the name of an exported function does not trigger another change in the `module.exports` object.
 
 ```javascript
 // avoid
@@ -3419,7 +3432,7 @@ exports.exportMe = function () {};
 
 ### Module Concepts
 
-#### When exporting an API and determining whether to export an constructor function/object factory or standalone data/functions, export an constructor function/object factory if:
+#### When exporting an API and determining whether to export a class or object factory or standalone data and functions, export a class or object factory if:
 
 1. Multiple instances (possibly) are required.
 1. Initialization data or creation timing is required and an API is returned. Or,
@@ -3431,56 +3444,58 @@ Otherwise, prefer to export data/functions and manage state directly in the modu
 
 ```javascript
 // discouraged - pure functions do not need to be wrapped in an object factory
-export function createPureUtilsFunctions () {
+export function createPureUtils() {
   return {
-    foo () {},
-    bar () {}
-  }
+    foo() {},
+
+    bar() {},
+  };
 }
 
 // preferred
-export foo() {}
-export bar() {}
+export function foo() {}
+
+export function bar() {}
 ```
 
-#### For modules that require initialization and do not export an API or return anything, prefer to export a single function that performs the initialization named "initialize".
+#### For modules that require initialization and do not export an API or return anything, prefer to export a single function that performs the initialization, named "initialize" plus what it initializes.
 
 The initialization function can accept configuration values and it should be idempotent.
 
+> Why the suffix? A bare `initialize` would collide with the next module's, as [exported names](#prefer-exported-identifier-names-that-are-specific-enough-to-not-easily-collide-with-other-module-apis) warns.
+
 ```javascript
-// good
-export function initialize(config) {}
+// preferred
+export function initializeRouter(config) {}
 ```
 
 #### Prefer highly orthogonal modules.
 
 Minimize how changes in one module force changes in other modules. Try to keep modules independent and decoupled.
 
-#### Prefer to place side-effect causing code that runs when the module is initialized towards the top of the module.
+#### Place code that runs when the module loads after the module's variables and above its functions.
 
-> Why? Since the code will cause a side-effect every time the module is used, it should be obvious to readers.
+This is its place in the [module's top-level order](#order-a-modules-top-level-as-follows).
+
+> Why? Since the code causes a side effect when the module loads, it should be obvious to readers. Placing it after the variables keeps it from reading a `const` or `let` before its declaration.
 
 ```javascript
-// discouraged
-import { modifyDOM } from "utils";
+// avoid - the side effect is buried below the functions
+import { addStyleRules } from "./utils/dom.js";
 
-function longFunc () {
-  ...
-}
+function longFunc() {}
 
-modifyDOM();
+addStyleRules();
 
-// preferred - `modifyDOM` moved towards the top of the module
-import { addStyleRulesToTheDom } from "utils";
+// good
+import { addStyleRules } from "./utils/dom.js";
 
-modifyDOM();
+addStyleRules();
 
-function longFunc () {
-  ...
-}
+function longFunc() {}
 ```
 
-#### Avoid creating large number of related and highly quantized files.
+#### Avoid creating large numbers of small, narrowly related files.
 
 In other words, do not create lots of small files that serve a very narrow, related purpose. Combine related small files when possible.
 
@@ -3549,9 +3564,9 @@ Array.prototype.sum = () => {};
 server.js
 ```
 
-#### The top-level folders are technical categories. Domains and surfaces are sub-folders inside them.
+#### The top-level folders are technical categories. Domains and surfaces are subfolders inside them.
 
-In other words, prefer to keep files together based on what type of architectural role they satisfy at the top level. These folders are known as "technical-category folders." Within a technical category, sub-folders name the domain or surface the code serves and also serve path normalization.
+In other words, prefer to keep files together based on what type of architectural role they satisfy at the top level. These folders are known as "technical-category folders." Within a technical category, subfolders name the domain or surface the code serves and also serve path normalization.
 
 > Why? Because developers tend to think in terms of technical categories when organizing project files.
 
@@ -3602,7 +3617,7 @@ The siblings can be surfaces or domains.
       /concepts.js
 ```
 
-#### Common technical categories and sub-folders:
+#### Common technical categories and subfolders:
 
 - /assets
 - /clients - client surfaces.
@@ -3614,7 +3629,7 @@ The siblings can be surfaces or domains.
   - Responses prefer a JSON response with the following signature: `{ok: boolean, error: string|string[]}`;
   - Exported functions follow the [middleware naming rule](#name-middleware-by-what-it-does-with-the-request).
   - Controllers can be merged into routes if they are only used in a single route.
-  - `/controllers/validators` - Validators are are a type of controller middleware that are used to validate and sanitize data before it gets to the services.
+  - `/controllers/validators` - Validators are a type of controller middleware that are used to validate and sanitize data before it gets to the services.
     - All exported functions use `handleValidateXXX` as a naming scheme.
     - They validate the shape of data so typically there are no hits to the database or services.
     - For errors, either throw `400`|`500` for tampering, or errors in an array on the `Request` object for handling by other controllers.
@@ -3644,7 +3659,7 @@ The siblings can be surfaces or domains.
 - /testing
 - /types
   - Global types, including types promoted here so consumers have an easy place to find them.
-  - Entity types, e.g. `UserEntity`.
+  - Entity types, e.g., `UserEntity`.
   - Constants and enums shared across domains, in files with an `-enums` postfix.
 - /utils
   - Pure (purish...) functions and classes that are not specific to your application's business logic.
@@ -3653,11 +3668,11 @@ The siblings can be surfaces or domains.
 - /views
 - /workers
 
-#### Prefer a Layer Based Architecture.
+#### Prefer a layer-based architecture.
 
-Bootstrap -> routes -> controllers -> service -> model -> data
+Bootstrap (`server.js`) → routers → controllers → services → data
 
-A lower layer does not call a higher layer.
+Each layer is a technical-category folder. A lower layer does not call a higher layer.
 
 > Why can't a lower layer call a higher layer? This creates circular dependencies.
 
@@ -3677,21 +3692,43 @@ Such types have "Entity" as a postfix and are typically placed in the `types` fo
  */
 ```
 
-#### For entity types, indicate which properties have indexes. Use PK for the primary key and FK for other indexes.
+#### For entity types, list the indexes each property belongs to: `pk` for the primary key and the index's name for any other index.
 
-For non-primary indexes, write the name of the index after "FK". The name of these indexes should begin with "fk\_".
-
-If an index is placed on more than 1 column, place the property's position in the index after the name.
+When an index covers more than one column, follow its name with the property's position in the index. Separate several indexes with commas. Index names follow the [SQL index naming rule](#name-an-index-idx_-followed-by-its-columns-in-index-order-start-the-name-of-a-unique-index-with-uq_-instead).
 
 ```javascript
 // good
 /**
  * @typedef {Object} UserEntity
- * @prop {number} id PK
- * @prop {string} username FK fk_identity 1
- * @prop {string} email FK fk_identity 2
+ * @prop {number} id pk
+ * @prop {number} siteID uq_site_email 1, idx_site_created 1
+ * @prop {string} email uq_site_email 2
+ * @prop {EpochTimeStamp} createdMS idx_site_created 2
  */
 ```
+
+**[⬆ JavaScript and Node](#javascript-and-node)**
+
+---
+
+### Middleware
+
+#### Name middleware by what it does with the request:
+
+- **`handleXXX` — handles the HTTP response or calls the `next` function.**
+- **`processXXX` — performs work but does not handle the response or call `next`.**
+- **`handleValidateXXX` — validates the request.**
+
+```javascript
+// good
+function handleUserAuthCheck(req, res, next) {}
+function processUserLogout(req, res, hostname) {}
+function handleValidateNumber(req, res, next) {}
+```
+
+**[⬆ JavaScript and Node](#javascript-and-node)**
+
+---
 
 ### Deployment
 
@@ -3715,7 +3752,7 @@ This indirection is only worthwhile if the minification savings are substantial.
 
 ```javascript
 // destructuring
-function ({someExampleProp: a}) {}
+function foo({ someExampleProp: a }) {}
 
 // assignment
 const a = this.someExample.prop.view.state.a;
@@ -3751,6 +3788,10 @@ class Color {
 }
 ```
 
+**[⬆ JavaScript and Node](#javascript-and-node)**
+
+---
+
 ### Implementation Comments
 
 #### `//` is strongly preferred over `/* */` for implementation comments.
@@ -3780,21 +3821,6 @@ function getColor(foo) {}
 // test database
 ```
 
-#### For implementation comments that overflow the line width, break after the last word that fits on the line, and continue with a new comment on the next line.
-
-Why? This technique ensures that the comment is visible regardless of the word-wrapping setting on the reader's text editor.
-
-```javascript
-// avoid
-// lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
-
-// good
-// lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor
-// incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-// nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat
-// duis aute irure
-```
-
 **[⬆ JavaScript and Node](#javascript-and-node)**
 
 ---
@@ -3807,7 +3833,7 @@ The terms JSDoc and documentation comments can be used interchangeably.
 
 > Why? JSDoc is useful for auto-documentation and is the standard convention for JavaScript.
 
-#### Prefer TypeScript flavored JSDoc.
+#### Prefer TypeScript-flavored JSDoc.
 
 > Why? TypeScript enabled IDEs will get improved type checking and intellisense support.
 
@@ -3841,17 +3867,20 @@ function getColor(type) {}
 function getColor(type) {}
 ```
 
-#### Single line annotations are only allowed for @type annotations or type aliases.
+#### Single-line annotations are only allowed for `@type`, `@import`, and `@typedef` aliases.
 
 > Why? No documentation is necessary since the type is defined elsewhere.
 
 ```javascript
-// allowed
-/** @type {CustomType} */
-const foo;
+// acceptable
+/** @type {Custom} */
+let foo;
 
-// allowed - type alias
-/** @typedef {import("../foo.js").FooType} FooType */
+// acceptable - type import
+/** @import { Foo } from "../foo.js" */
+
+// acceptable - type alias
+/** @typedef {Foo|Bar} FooOrBar */
 ```
 
 #### Place a blank line between the JSDoc description and any block tags. Avoid placing empty lines between block tags.
@@ -3859,46 +3888,29 @@ const foo;
 > Why? The blank line makes it much easier to read the description. Other blank lines are not necessary.
 
 ```javascript
-// discouraged
-/**
- * Description goes here.
- * @param {string} foo
- *
- * @param {string} bar
- *
- * @returns {number} The sum of foo and bar.
- */
-
-// preferred
-/**
- * Description goes here.
- *
- * @param {string} foo
- * @param {string} bar
- * @returns {number} The sum of foo and bar.
- */
-```
-
-#### For JSDoc descriptions that overflow the line width, break after the last word that fits on the line, and continue on the next line.
-
-Why? This technique ensures that the description is visible regardless of the word-wrapping setting on the reader's text editor.
-
-```javascript
 // avoid
 /**
- * lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+ * Description goes here.
+ * @param {string} foo
+ *
+ * @param {string} bar
+ *
+ * @returns {number} The sum of foo and bar.
  */
 
 // good
 /**
- * lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor
- * incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
- * nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat
- * duis aute irure
+ * Description goes here.
+ *
+ * @param {string} foo
+ * @param {string} bar
+ * @returns {number} The sum of foo and bar.
  */
 ```
 
 #### Allow inline descriptions for block tags to overflow the line width.
+
+This is an exception to the [overflow rule](#break-comments-that-overflow-the-line-width-after-the-last-word-that-fits-and-continue-on-the-next-line).
 
 > Why not indent? Continuation lines between block tags are simply ugly.
 
@@ -3922,34 +3934,34 @@ Why? This technique ensures that the description is visible regardless of the wo
 ```javascript
 // avoid
 /**
- * @typedef {object} SpecialType Creates a new type named 'SpecialType'.
+ * @typedef {object} Point A point on the screen.
  */
 
 // good
 /**
- * @typedef {Object} SpecialType Creates a new type named 'SpecialType'.
+ * @typedef {Object} Point A point on the screen.
  */
 ```
 
-#### Spaces around the union character "|" are preferred.
+#### Write union types without spaces around the union character "|".
 
-> Why? Improved clarity.
+> Why? Without spaces, the union reads as one type.
 
 ```javascript
-// discouraged
+// avoid
 /**
- * @param {string|boolean} SpecialType
+ * @param {string | boolean} value
  */
 
-// preferred
+// good
 /**
- * @param {string | boolean} SpecialType
+ * @param {string|boolean} value
  */
 ```
 
 #### Spaces around the equal sign "=" in default values are preferred.
 
-> Why? Improved conciseness.
+> Why? It matches the spacing of default values in code.
 
 ```javascript
 // discouraged
@@ -3970,32 +3982,32 @@ Why? This technique ensures that the description is visible regardless of the wo
 ```javascript
 // discouraged
 /**
- * @typedef {Object} SpecialType creates a new type named 'SpecialType'
+ * @typedef {Object} Point a point on the screen.
  */
 
 // preferred
 /**
- * @typedef {Object} SpecialType Creates a new type named 'SpecialType'
+ * @typedef {Object} Point A point on the screen.
  */
 ```
 
-#### Hyphens before an inline description are discouraged unless it is required for clarity.
+#### Hyphens before an inline description are discouraged unless one is required for clarity.
 
 > Why? It is more concise to exclude the hyphen and is already clear since IDEs change colors for contrast.
 
 ```javascript
 // discouraged - inline descriptions have hyphen
 /**
- * @typedef {Object} SpecialType - Creates a new type named 'SpecialType'.
- * @property {string} prop1 - A string property of SpecialType.
- * @prop {number} [prop5 = 42] - An optional number property of SpecialType with default.
+ * @typedef {Object} Point - A point on the screen.
+ * @prop {number} x - The horizontal position.
+ * @prop {number} [z = 0] - The depth, with a default.
  */
 
 // preferred
 /**
- * @typedef {Object} SpecialType Creates a new type named 'SpecialType'.
- * @property {string} prop1 A string property of SpecialType.
- * @prop {number} [prop5 = 42] An optional number property of SpecialType with default.
+ * @typedef {Object} Point A point on the screen.
+ * @prop {number} x The horizontal position.
+ * @prop {number} [z = 0] The depth, with a default.
  */
 ```
 
@@ -4014,55 +4026,33 @@ Why? This technique ensures that the description is visible regardless of the wo
 /**
  * @type {Foo}
  */
-export const foo;
+export const foo = createFoo();
 ```
 
 #### Do not worry about sorting @props by alpha or any other arbitrary sorting system.
 
 > Why? This is a hard to maintain abstraction that provides little benefit.
 
-#### Avoid placing JSDoc annotations above `import` statements.
+#### Import types with `@import` rather than with inline `import()` types.
 
-In other words, JSDoc annotations are always below `import` statements.
-
-> Why? Consistency.
+> Why? One `@import` names the type for the whole module, without repeating the path at each use.
 
 ```javascript
-// avoid - @typedef above import
-/**
- * @typedef {Object} Type
- */
+// avoid
+/** @type {import("./types.js").Foo} */
+let foo;
 
-import Foo from "bar";
+/** @type {import("./types.js").Foo} */
+let anotherFoo;
 
 // good
-import Foo from "bar";
-
-/**
- * @typedef {Object} Type
- */
-```
-
-#### If an imported type is used more than once in a module, prefer to create a top-level alias to the imported type with the same name.
-
-> Why? It is more concise to read an alias type than a full import path.
-
-```javascript
-// discouraged
-/** @type {import("./types").Foo} */
-const foo;
-
-/** @type {import("./types").Foo} */
-const anotherFoo;
-
-// preferred
-/** @typedef {import("./types").Foo} Foo
+/** @import { Foo } from "./types.js" */
 
 /** @type {Foo} */
-const foo;
+let foo;
 
 /** @type {Foo} */
-const anotherFoo;
+let anotherFoo;
 ```
 
 #### For the anything/everything type, prefer to use `any` instead of `*`.
@@ -4108,9 +4098,9 @@ const anotherFoo;
 
 #### Trust the type checker. Document an export only where the checker cannot infer what a caller needs, or where the name leaves its purpose unclear.
 
-Parameter types are the usual case, since the checker cannot infer them. An export whose name and inferred types already say everything needs no documentation comment.
+Parameter types are the usual case, since the checker cannot infer them, so always document those. Skip a description when the name already makes the purpose obvious. An export whose name and inferred types already say everything needs no documentation comment.
 
-> Why? Documentation that repeats what the checker knows is more to maintain, and it can drift from the code.
+> Why? Documentation that repeats what the checker or the name already says is more to maintain, and it can drift from the code.
 
 ```javascript
 // discouraged - the checker infers the type
@@ -4123,6 +4113,24 @@ export const MENU_LIMIT = 10;
 
 // preferred
 export const MENU_LIMIT = 10;
+
+// discouraged - the description restates the name
+export class Foo {
+  /**
+   * This method sets the color of the class.
+   *
+   * @param {string} color Hex representation of the color.
+   */
+  setColor(color) {}
+}
+
+// preferred
+export class Foo {
+  /**
+   * @param {string} color Hex representation of the color.
+   */
+  setColor(color) {}
+}
 ```
 
 #### Omit `@returns` when the type checker infers the return type.
@@ -4130,7 +4138,7 @@ export const MENU_LIMIT = 10;
 Add it when the inferred type is too loose, or when the return type is novel or confusing.
 
 ```javascript
-// discouraged
+// avoid
 /**
  * @param {number} x
  * @param {number} y
@@ -4140,7 +4148,7 @@ export function add(x, y) {
   return x + y;
 }
 
-// preferred
+// good
 /**
  * @param {number} x
  * @param {number} y
@@ -4186,44 +4194,16 @@ A consumer imports the typedef with `@import` rather than redeclaring it, so the
 /**
  * @typedef {Object} DataResponse
  * @prop {boolean} ok
- * @prop {"error"} [msg]
+ * @prop {string|string[]} [error]
  */
 router.get("/data", (req, res) => {
-  if (!req.session) return res.json({ ok: false, msg: "error" });
+  if (!req.session) return res.json({ ok: false, error: "No session." });
 
   res.json({ ok: true });
 });
 
 // clients/spa/src/services/data.js
 /** @import { DataResponse } from "../../../../routers/api/data.js" */
-```
-
-#### Documenting more than what is necessary is discouraged.
-
-Also, if the name of an API property/method makes its purpose obvious, then there is no need to write a description.
-
-However, always document the parameter types of API properties/methods.
-
-> Why? Dogmatic approaches to documentation are hard to maintain and accomplish little.
-
-```javascript
-// discouraged
-export class Foo {
-  /**
-   * This method sets the color of the class.
-   *
-   * @param {string} color Hex representation of the color.
-   */
-  setColor(color) {}
-}
-
-// good - a description of `setColor` is not needed
-export class Foo {
-  /**
-   * @param {string} color Hex representation of the color.
-   */
-  setColor(color) {}
-}
 ```
 
 #### Documenting private/non-exported/non-interface code is discouraged.
@@ -4239,38 +4219,33 @@ Prefer to make private code self-documenting, and failing that, use implementati
 class Foo {
   /**
    * @private
-   * @param {string}
+   * @param {string} value
    */
-  #method() {}
+  #method(value) {}
 }
 ```
 
-#### Prefer to place JSDoc annotations directly above where they are first referenced.
+#### Place `@typedef` and `@import` annotations at the top of the module, below the imports.
+
+This is their place in the [module's top-level order](#order-a-modules-top-level-as-follows). The exception is a route's payload, which sits [above its route](#define-a-routes-payload-with-a-typedef-directly-above-the-route).
+
+> Why? This way the types are available within the entire file and are easy for the reader to locate.
 
 ```javascript
-// virtual JSDoc annotation above where first referenced
+import { fe } from "#lib/cogent/utils/fe.js";
+
+/** @import { Component } from "#lib/cogent/components/component.js" */
+
 /**
  * A number or a string containing a number.
  *
- * @typedef {(number|string)} NumberLike
+ * @typedef {number|string} NumberLike
  */
 
 /**
- * Set the magic number.
- *
  * @param {NumberLike} x The magic number.
  */
-function foo(x) {}
-```
-
-#### Prefer to place type alias towards the top of a file.
-
-The exception is a route's payload, which sits [above its route](#define-a-routes-payload-with-a-typedef-directly-above-the-route).
-
-> Why? This way the alias will be available within the entire file and will be easy for the reader to locate.
-
-```javascript
-/** @typedef {import ("./Component.js").Component} Component */
+export function setMagicNumber(x) {}
 ```
 
 #### Define types where they are implemented. Promote a type to `/types` when a consumer would benefit from an easy place to find it.
@@ -4282,78 +4257,15 @@ A route's payload is the exception: it stays above its route, and consumers impo
 > Why? Prefer names that describe what something does rather than what it is. Also, the fact that it is a type is already clear from the `@typedef` annotation.
 
 ```javascript
-// discouraged
+// avoid
 /**
  * @typedef {Object} FooType
  */
 
-// preferred
+// good
 /**
  * @typedef {Object} Foo
  */
-```
-
-**[⬆ JavaScript and Node](#javascript-and-node)**
-
----
-
-## Globalization
-
-#### Combine localization and internationalization into one concept: globalization.
-
-> Why? Making localization and internationalization different concepts is confusing and unnecessary. IBM and Oracle also use globalization.
-
-**[⬆ JavaScript and Node](#javascript-and-node)**
-
----
-
-## Programming Paradigms
-
-#### (Optional) Consider a functional-lite approach, especially for helper/utility functions.
-
-Some criteria for a functional-lite approach:
-
-- Plan for composition.
-  - Write small, unary functions that have outputs that can serve as inputs to other functions when possible.
-  - Keep function signatures simple to generalize inputs.
-- Prefer the use of pure functions.
-  - Note, that a function is considered pure here even if impure techniques are used in the function body as long as the impure techniques are not observable outside the function.
-- Prefer idempotent functions.
-- When triggering side-effects, try to isolate them and make them obvious.
-- Use a point-free style if convenient, but do not get carried away.
-- If using complex functors/monads, consider an explanatory comment because many developers are not familiar with this programming style.
-
-#### Avoid becoming an architectural astronaut.
-
-Obsessing over the perfect folder structure, names, and design will only ensure the application is never finished.
-
-**[⬆ JavaScript and Node](#javascript-and-node)**
-
----
-
-## Abstraction Concepts
-
-#### Be cautious when using terms for concepts that do not exist in Javascript. For example, including but not limited to terms like abstract classes, interfaces, or access modifiers like public, private, protected.
-
-This isn't a prohibition of the usage of such terms; just be judicious.
-
-> Why? Usage of such terms may cause confusion and unnecessary theological debates about the propriety of the use of concepts that do not exist in JavaScript.
-
-```javascript
-// discouraged
-class IAbstractFoo {
-  publicBar() {}
-}
-```
-
-#### Avoid hard-to-maintain abstractions.
-
-> Why? A complex abstraction, despite good intentions, is typically not maintained.
-
-```javascript
-// avoid - hungarian notation; hard to enforce across application
-const intNum = 10;
-const floatNum = 10.5;
 ```
 
 **[⬆ JavaScript and Node](#javascript-and-node)**
@@ -4374,19 +4286,17 @@ Thanks to the guides below for inspiration.
 
 # CSS and HTML (CHESS)
 
-_CSS and HTML Encompassing Style System_ (CHESS) is a set of style and design rules for frontend component-based web development.
+_CSS and HTML Encapsulated Style System_ (CHESS) is how Cogent styles its components. A Cogent component has two halves with one name: a [`Component`](#component-classes) subclass that builds the DOM and toggles states, and a CHESS component, the stylesheet that styles them. The formatting rules also apply to CSS and HTML outside components, such as host pages.
 
-The goals of CHESS include:
+The goals of CHESS:
 
-- Facilitate component-based development.
-- Provide a complete solution without requiring style preprocessors, JavaScript, compilation, or a frontend framework.
-- Create universal formatting standards.
-- Be easy to learn and be easy to use.
-- Create predictable CSS specificity.
-- Enforce consistency.
+- Pair each component's stylesheet with its `Component` subclass.
+- Keep a component's styles inside the component. Other components change it only through its API.
+- Make CSS specificity predictable.
+- Use the cascade rather than avoid it.
+- Keep formatting consistent.
 
-- [Why develop CHESS? Why not use a pre-existing solution?](#why-develop-chess-why-not-use-a-pre-existing-solution)
-- [Document Structure](#document-structure)
+- [Why CHESS](#why-chess)
 - [CHESS at a Glance](#chess-at-a-glance)
 - [Glossary](#glossary)
 - [Shared Rules for both CSS and HTML](#shared-rules-for-both-css-and-html)
@@ -4425,50 +4335,15 @@ The goals of CHESS include:
 
 ---
 
-## Why develop CHESS? Why not use a pre-existing solution?
+## Why CHESS
 
-When developing a naming/design system, one has to decide if the system will emphasize writing CSS classes, classes in HTML, styles, or a combination of these priorities. For example, Tailwind maximizes writing classes directly in HTML but minimizes the creation of custom CSS classes and styling.
+Every component's stylesheet has the same shape: the defining rule, then fragments, signal opt-ins, states, extensions, and queries. Each component reads the same way, and the specificity of each kind of rule is known in advance.
 
-```html
-<!-- Tailwind example - lots of predefined classes in HTML -->
-<input
-  class="bg-gray-50 border-gray-300 focus:ring-3 focus:ring-blue-300 h-4 w-4 rounded"
-/>
-```
+CHESS also uses the cascade rather than avoiding it. Most CSS systems give every styled element a class of its own, which means inventing names constantly and makes repeated content, like the rows of a list, clunky to style. A CHESS fragment can reach child content through selectors, so child content can go without class names of its own. See [Comparison to BEM](#comparison-to-bem) and [Comparison to Tailwind](#comparison-to-tailwind) for how CHESS differs from other systems.
 
-BEM maximizes writing custom CSS classes and styles, and BEM also requires writing lots of classes in HTML. BEM avoids specificity conflict but at the cost of creating significant overhead for developers.
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
-```html
-<!-- BEM example - lots of custom CSS classes and lots of classes in HTML -->
-<figure class="photo">
-  <img class="photo__img" src="me.jpg" />
-  <figcaption class="photo__caption">Look at me!</figcaption>
-</figure>
-```
-
-```css
-/* BEM */
-.photo {
-}
-
-.photo__img {
-}
-
-.photo__caption {
-}
-```
-
-CHESS aims for a compromise between these different priorities.
-
-Also, most CSS/HTML systems avoid the CSS cascade entirely. The downsides of avoiding all style cascading are that (1) developers must constantly create names for classes (naming is hard), and (2) writing components with repeating elements (like a list) is very clunky because each repeated element requires custom classes. CHESS embraces the idea that the CSS cascade can make life easier and development faster.
-
-Finally, some CSS/HTML systems do not focus on "components." A component is a bundle of styles and HTML nodes that are applied together in a web document. CHESS fully embraces the concept of components and componentizing a web document.
-
-## Document Structure
-
-CHESS can roughly be broken up into two parts: (1) a series of style rules that are generally aimed at consistency and formatting, and (2) a design system for component-based development.
-
-Feel free to jump ahead to the part of the guide focused on component-based development [here](#components).
+---
 
 ## CHESS at a Glance
 
@@ -4480,7 +4355,7 @@ Feel free to jump ahead to the part of the guide focused on component-based deve
 | Named fragment            | `.(fragment)__(component)`             | `.icon__button`               |
 | State                     | `.(state)--(component)`                | `.selected--button`           |
 | Composite                 | `.(composite)-(component).(component)` | `.fancy-button.button`        |
-| Signal                    | `.__(signal)`                          | `.__dark-theme`               |
+| Signal                    | `.__(signal)`                          | `.__dark`                     |
 | Component custom property | `--(component)-(property)-(modifier)`  | `--button-bg-hover`           |
 | Animation                 | `@keyframes (state)--(component)`      | `@keyframes spinning--button` |
 
@@ -4497,13 +4372,13 @@ Feel free to jump ahead to the part of the guide focused on component-based deve
 
 **Layers** ([details](#layers))
 
-`@layer reset, globals, library;` Application components, themes, and overrides stay unlayered.
+The reset goes in `@layer reset`. Other layers are optional.
 
 **Key rules**
 
 - One component per element. A composite counts as one.
 - Globals use only type and universal selectors; anything more goes inside `:where()`.
-- Fragments select child content through the cascade. Use a named fragment only when the cascade cannot reach it.
+- Fragments select child content through the cascade or with named fragments, at the developer's discretion.
 - States live in `&&` blocks.
 - An outer component places an inner component. Anything else goes through the inner component's API, and nothing reaches inside it.
 - Overrides come after the rules they override, within the same layer.
@@ -4514,28 +4389,28 @@ Feel free to jump ahead to the part of the guide focused on component-based deve
 
 ## Glossary
 
-| Term               | Meaning                                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| API                | A component's defining rule, documented states, and custom properties: the parts other code may use.           |
-| Child content      | Everything inside a component's root element. The inside of an inner component belongs to the inner component. |
-| Component          | A set of style rules applied together to content through its defining rule.                                    |
-| Component name     | The unique class name of a component's defining rule, e.g. `button`.                                           |
-| Composed component | The component a composite builds on.                                                                           |
-| Composite          | A component that builds on a composed component. Both classes are applied: `.fancy-button.button`.             |
-| Defining rule      | A component's class selector rule, applied to its root element.                                                |
-| Extension          | A rule in an outer component that styles an inner component's root element.                                    |
-| Fragment           | A rule that styles a component's child content.                                                                |
-| Global             | A rule that styles elements across the document with type or universal selectors.                              |
-| Inner component    | A component whose root element sits in another component's child content.                                      |
-| Layer              | A cascade layer (`@layer`): `reset`, `globals`, or a library's own layer.                                      |
-| Named fragment     | A fragment selected by a `(fragment)__(component)` class.                                                      |
-| Outer component    | A component that contains an inner component.                                                                  |
-| Override           | A rule that changes another rule's styles by using the same selectors.                                         |
-| Reset              | A global that evens out inconsistent browser defaults.                                                         |
-| Root element       | The element a component's defining rule is applied to.                                                         |
-| Signal             | A `.__(signal-name)` class, typically on `<html>`, that rules can opt into.                                    |
-| Signal opt-in      | A rule in a component that changes its styles while a signal is present: `.__dark-theme & {}`.                 |
-| State              | A rule for styling that changes at runtime or with configuration, defined in a `&&` block.                     |
+| Term               | Meaning                                                                                                                                                                          |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API                | A component's defining rule, documented states, and custom properties: the parts other code may use. The CSS side of the boundary `components/component.js` draws in JavaScript. |
+| Child content      | Everything inside a component's root element. The inside of an inner component belongs to the inner component.                                                                   |
+| Component          | The stylesheet half of a Cogent component: a set of style rules applied together to content through its defining rule.                                                           |
+| Component name     | The unique class name of a component's defining rule, e.g., `button`.                                                                                                            |
+| Composed component | The component a composite builds on.                                                                                                                                             |
+| Composite          | A component that builds on a composed component. Both classes are applied: `.fancy-button.button`.                                                                               |
+| Defining rule      | A component's class selector rule, applied to its root element.                                                                                                                  |
+| Extension          | A rule in an outer component that styles an inner component's root element.                                                                                                      |
+| Fragment           | A rule that styles a component's child content.                                                                                                                                  |
+| Global             | A rule that styles elements across the document with type or universal selectors.                                                                                                |
+| Inner component    | A component whose root element sits in another component's child content. In JavaScript, a child component.                                                                      |
+| Layer              | A cascade layer (`@layer`). The reset always gets one; others are optional.                                                                                                      |
+| Named fragment     | A fragment selected by a `(fragment)__(component)` class.                                                                                                                        |
+| Outer component    | A component that contains an inner component.                                                                                                                                    |
+| Override           | A rule that changes another rule's styles by using the same selectors.                                                                                                           |
+| Reset              | A global that evens out inconsistent browser defaults.                                                                                                                           |
+| Root element       | The element a component's defining rule is applied to: the `dom` of its `Component` subclass.                                                                                    |
+| Signal             | A `.__(signal-name)` class, typically on `<html>`, that rules can opt into.                                                                                                      |
+| Signal opt-in      | A rule in a component that changes its styles while a signal is present: `.__dark & {}`.                                                                                         |
+| State              | A rule for styling that changes at runtime or with configuration, defined in a `&&` block.                                                                                       |
 
 **[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
@@ -4562,9 +4437,9 @@ In other words, use lowercase when defining style rules, selectors, declarations
   color: red;
 }
 
-/* 
-  acceptable - "Jake" is not language-dependent (it has no special meaning to 
-  the CSS language) 
+/*
+  acceptable - "Jake" is not language-dependent (it has no special meaning to
+  the CSS language)
 */
 .button::after {
   content: "Jake";
@@ -4580,8 +4455,8 @@ In other words, use lowercase when defining style rules, selectors, declarations
 <div data-custom="xyz"></div>
 <div style="color: red"></div>
 
-<!-- 
-  acceptable - uppercase is allowed in user-specified strings because they are 
+<!--
+  acceptable - uppercase is allowed in user-specified strings because they are
   not language-dependent
 -->
 <div data-custom="A Lovely Name"></div>
@@ -4611,7 +4486,6 @@ In this section, _code_ refers to HTML markup and CSS code. The general [Comment
 
 - **Place a newline after the opening `<!--` (HTML) or `/*` (CSS).**
 - **Indent each line of the comment's text content.**
-- **For comments that overflow the line width, break after the last word that fits on the line, and continue on the next line.**
 - **Place a newline before the closing `-->` (HTML) or `*/` (CSS).**
 
 ```css
@@ -4628,7 +4502,7 @@ In this section, _code_ refers to HTML markup and CSS code. The general [Comment
 ```html
 <!--
   lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor
-  incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis 
+  incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
 
   line x
   line y
@@ -4645,9 +4519,9 @@ In this section, _code_ refers to HTML markup and CSS code. The general [Comment
 /* lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore */
 
 /* good */
-/* 
-  lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor 
-  incididunt ut labore 
+/*
+  lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor
+  incididunt ut labore
 */
 ```
 
@@ -4659,7 +4533,7 @@ In this section, _code_ refers to HTML markup and CSS code. The general [Comment
 
 <!-- good -->
 <!--
-  lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor 
+  lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor
   incididunt ut labore
 -->
 ```
@@ -4716,6 +4590,8 @@ For example, https://validator.w3.org/ (HTML) and https://jigsaw.w3.org/css-vali
 ---
 
 ## HTML
+
+These rules cover markup written as HTML, such as host pages and templates in `/views`. Components build their markup in JavaScript with `fe`, as [Component Classes](#component-classes) describes.
 
 ### HTML Formatting
 
@@ -4842,7 +4718,7 @@ In other words, avoid unquoted attribute values.
 #### When Prettier gives one the option:
 
 - **Prefer placing block elements on a new line.**
-- **Prefer placing inline elements (inline as defined by HTML) on the same line as their parent element if everything fits within the column width.**
+- **Prefer placing inline elements (inline as defined by HTML) on the same line as their parent element if everything fits within the line width.**
 
 However, the most important issue is clarity; the chosen format should be clear.
 
@@ -5192,22 +5068,22 @@ For a component that comes in sizes, use states instead, such as `large--button`
 }
 ```
 
-#### Prefer to use `REM` for font sizes (or anything that should scale with fonts) and use `px` for everything else.
+#### Prefer to use `rem` for font sizes (or anything that should scale with fonts) and use `px` for everything else.
 
-Sometimes, it may be useful to use `REM` for styles that are related to displayed text. For example, the padding around text may be specified in `REM` units.
+Sometimes, it may be useful to use `rem` for styles that are related to displayed text. For example, the padding around text may be specified in `rem` units.
 
 Do not change the browser's default `font-size`.
 
 > Why? This way, users can change the font size of your document without affecting the layout.
 
 ```css
-/* avoid */
+/* discouraged */
 html,
 body {
   font-size: 16px;
 }
 
-/* good */
+/* preferred */
 html,
 body {
   font-size: 100%;
@@ -5245,9 +5121,9 @@ Support is extremely good and it makes code more readable and concise.
 
 #### Rules can be defined in any order in the stylesheets.
 
-In other words, different rules for fonts, themes, globals, components, etc. can be added to the document in any order. CHESS makes it so their order does not matter: its specificity rules handle this within a layer, and [cascade layers](#layers) handle it between library and application code.
+In other words, different rules for fonts, themes, globals, components, etc. can be added to the document in any order. CHESS makes it so their order does not matter: its specificity rules handle it, and the reset's [cascade layer](#layers) keeps the reset beneath everything else.
 
-There are two exceptions. The `@layer` statement that sets the layer order comes before every other rule. And `overrides` must be declared after the rules they override in the same layer. `Overrides` are discussed later in this manual.
+There are two exceptions. A `@layer` statement that sets the order of several layers comes before every other rule. And `overrides` must be declared after the rules they override in the same layer. `Overrides` are discussed later in this manual.
 
 Also, components can be defined anywhere, but a component's styles must be defined together (more later).
 
@@ -5263,85 +5139,35 @@ The more global a rule is, the earlier it should be declared in the document. Fo
 
 ### Layers
 
-#### Use cascade layers to separate library code from application code: `@layer reset, globals, library;`
+#### Put reset rules in a `reset` layer.
 
-Each layer has one job. Layers listed later win over layers listed earlier, and unlayered styles win over all of them.
-
-| Layer       | Contains                                                         |
-| ----------- | ---------------------------------------------------------------- |
-| `reset`     | Reset rules, from libraries or the application.                  |
-| `globals`   | All other globals: library globals, then application globals.    |
-| `library`   | Library components and themes. Name the layer after the library. |
-| (unlayered) | Application components, themes, and overrides.                   |
-
-Library code always goes in a layer. Application code never does, apart from its reset and globals. When a document uses several libraries, give each one its own layer after `globals`, e.g. `@layer reset, globals, charts, forms;`.
-
-> Why put library code in a layer? Unlayered styles beat layered styles regardless of specificity or order. Application code can therefore override a library with ordinary selectors, placed anywhere, without matching the library's selectors. This includes theme variables: an application's `:root` variables replace a library's.
-
-> Why put application globals in a layer too? An unlayered global would beat every layered rule, including library components. An application's `button { border-radius: 0 }` would override a library's `.button { border-radius: 6px }`. In the `globals` layer, below the library, globals stay low-priority defaults. `:where()` cannot fix this: layer order is decided before specificity.
-
-> Why is `reset` below `globals`? Globals often adjust what a reset sets, such as heading sizes. With resets in a lower layer, globals win without depending on file order.
-
-#### Declare the layer order once, at the top of the first stylesheet that loads.
-
-Repeating the same statement in another file is harmless, so a library may declare it too.
-
-> Why first? Layers are ordered by where they first appear. A layer block that loads before the statement would fix the order by accident.
+> Why? Unlayered styles beat layered styles regardless of specificity or order. With the reset in a layer, every global and component wins over it, whatever the file order.
 
 ```css
-/* first line of the first stylesheet */
-@layer reset, globals, library;
-```
-
-#### Give layered rules files of their own, one layer per file, and wrap each file's contents in a single `@layer` block.
-
-In particular, globals live in their own file, apart from components. Importing a file into a layer with `@import url("globals.css") layer(globals);` also works, but a wrapped file keeps its layer when a bundler inlines it.
-
-> Why? The file says which layer its rules belong to. An application can also leave out a library's reset or globals by not loading the file.
-
-```css
-/* library/reset.css */
+/* components/styles/reset.css */
 @layer reset {
   :where(*, ::before, ::after) {
     box-sizing: border-box;
     margin: 0;
   }
 }
-
-/* library/globals.css */
-@layer globals {
-  * {
-    &:where(:focus-visible) {
-      outline: 2px solid;
-    }
-  }
-}
-
-/* library/button.css */
-@layer library {
-  .button {
-    border-radius: 6px;
-  }
-}
-
-/* app/globals.css - loaded after library/globals.css */
-@layer globals {
-  button {
-    border: 0;
-  }
-}
-
-/* app/card.css - unlayered; beats every layer */
-.card {
-  > .button {
-    border-radius: 0;
-  }
-}
 ```
 
-#### Within the `globals` layer, load library globals before application globals.
+#### (Optional) Add other layers where they help.
 
-Globals in the same layer are settled by specificity, then order. An application global that changes a library global is an [override](#overrides), so it comes after the rule it changes.
+Layers listed later win over layers listed earlier, and unlayered styles win over all of them. Two common uses:
+
+- **Third-party CSS.** In a layer of its own, a third-party library's styles can be overridden with ordinary selectors, placed anywhere.
+- **Globals.** In a layer above `reset`, globals lose to every unlayered component, whatever their specificity.
+
+With more than one layer, declare their order once, at the top of the first stylesheet that loads.
+
+> Why first? Layers are ordered by where they first appear. A layer block that loads before the statement would fix the order by accident.
+
+```css
+/* first line of the first stylesheet */
+@layer reset, globals, charts;
+```
 
 **[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
@@ -5445,14 +5271,14 @@ More on [signals](#signals) later in this manual.
   --accent-color: red;
 
   /* dark theme */
-  &.__dark-theme {
+  &.__dark {
     --accent-color: blue;
   }
 }
 ```
 
 ```html
-<html class="__dark-theme">
+<html class="__dark">
   <head></head>
   <body></body>
 </html>
@@ -5486,15 +5312,17 @@ More on [signals](#signals) later in this manual.
 ### Signals
 
 **.\_\_(signal-name)**<br>
-Example: `.__dark-theme`
+Example: `.__dark`
 
-#### Signals:
+#### Signal rules:
 
 - **Signals are classes that can be used to add or override styles in any other style rule.**
 - **Signals are typically added to the `<html>` element, so they reach the whole document. They can be added to any element, and then affect only the content inside that element.**
 - **Signals are named by prefixing a double underscore (\_\_) to a descriptive name. Signals use kebab-case to separate words.**
 
 A component opts into a signal with `.__(signal-name) &`, which matches when the signal is on any ancestor of the component's root element.
+
+In Cogent, `<html>` is the root element of the `Application` component, so a signal there reaches every component.
 
 Signals do not break encapsulation of style rules because signals are opt-in. Style rules must be designed to use signals. In other words, signals do not directly provide styles.
 
@@ -5505,7 +5333,7 @@ Signals do not break encapsulation of style rules because signals are opt-in. St
 ```css
 /* theme example */
 :root {
-  &.__dark-theme {
+  &.__dark {
     /* overriding theme variables */
     --background-color: black;
   }
@@ -5513,7 +5341,7 @@ Signals do not break encapsulation of style rules because signals are opt-in. St
 
 /* component example */
 .button {
-  .__dark-theme & {
+  .__dark & {
     /* overriding component styles */
     color: white;
   }
@@ -5521,7 +5349,7 @@ Signals do not break encapsulation of style rules because signals are opt-in. St
 ```
 
 ```html
-<html class="__dark-theme">
+<html class="__dark">
   <button class="button"></button>
 </html>
 ```
@@ -5534,7 +5362,7 @@ Signals do not break encapsulation of style rules because signals are opt-in. St
 
 This section contains style rules that are applied to elements across the entire document. This includes _reset_ rules.
 
-Resets live in the `reset` layer and all other globals in the `globals` layer, each in their own files, apart from components. See [Layers](#layers).
+Resets live in the `reset` layer. Other globals can have a layer of their own or stay unlayered. See [Layers](#layers).
 
 #### A global style rule, or _global_ has the specificity of a simple selector:
 
@@ -5547,7 +5375,7 @@ A global is not intended to be applied to specific content that will definitely 
 
 Globals are useful to prevent declaring the same styles repeatedly and for repeated default styling.
 
-> Why only permit type or universal selectors in globals? Globals are document-wide defaults, so they should stay simple and easy to override. Their layer already puts them beneath every component. Low specificity also keeps conflicts between globals easy to predict, and keeps them from looking like components.
+> Why only permit type or universal selectors in globals? Globals are document-wide defaults, so they should stay simple and easy to override. Low specificity keeps them beneath every component, keeps conflicts between globals easy to predict, and keeps them from looking like components.
 
 > Why allow type and attribute selectors when other CSS naming schemas do not? To avoid adding a large number of style classes and rules to the document merely to follow the component abstraction. Avoid blindly adhering to abstractions.
 
@@ -5590,7 +5418,7 @@ body {
 
 It is acceptable for a rule to have a specificity of multiple type selectors. Do not use class selectors (`.name`), even inside `:where()`, because they make a global look like a component.
 
-> Why? Global rules can be useful to prevent redefining the same styles over and over, but their specificity must remain low so that other globals in the same layer, such as an application global refining a library global, can predictably override them.
+> Why? Global rules can be useful to prevent redefining the same styles over and over, but their specificity must remain low so that components and other globals can predictably override them.
 
 ```css
 /* avoid */
@@ -5678,6 +5506,8 @@ Example: `.button`
 
 This section is typically the most substantial portion of an application's styles.
 
+A CHESS component is the stylesheet half of a Cogent component. In this part, _component_ means the stylesheet, and the JavaScript half is its `Component` subclass.
+
 #### Component Structure Overview:
 
 ```css
@@ -5729,7 +5559,7 @@ This section is typically the most substantial portion of an application's style
 
 #### A component is a set of related style rules that are applied as a group to document content.
 
-> Why the name _component_? CHESS's concept of components is well suited for documents built using a view-component-based design since each view-component object can be coupled with a CHESS component to encapsulate styling.
+> Why the name _component_? It is the stylesheet half of a Cogent component, paired with the [`Component`](#component-classes) subclass of the same name.
 
 #### Components consist of many types of style rules:
 
@@ -5749,10 +5579,10 @@ These types will be described later in this manual.
 | Global        | `button`                          | (0,0,1)     |
 | Defining rule | `.button`                         | (0,1,0)     |
 | Fragment      | `.button > span`                  | (0,1,1)     |
-| Signal opt-in | `.__dark-theme .button`           | (0,2,0)     |
+| Signal opt-in | `.__dark .button`                 | (0,2,0)     |
 | State         | `.button.button.selected--button` | (0,3,0)     |
 
-Each rule beats the ones above it. This ladder is what makes CHESS's specificity predictable. Fragments that stack several classes or pseudo-classes can climb past a signal opt-in or state, which is one more reason to keep fragment selectors simple. Globals also sit in a lower [layer](#layers), so they lose to every component whatever their specificity.
+Each rule beats the ones above it. This ladder is what makes CHESS's specificity predictable. Fragments that stack several classes or pseudo-classes can climb past a signal opt-in or state, which is one more reason to keep fragment selectors simple. Globals placed in a [layer](#layers) lose to every unlayered component, whatever their specificity.
 
 #### The _defining rule_:
 
@@ -5834,14 +5664,14 @@ A component must keep all of its rules in a single file.
 
 > Why? By grouping all of a component's style rules, a developer can more easily locate and understand a component's purpose. Also, the order of rules matters and keeping all rules together keeps the order clear and accessible.
 
-#### When a component mirrors a JavaScript class, prefer the class name in kebab-case for the component name.
+#### Name a component after its `Component` subclass, in kebab-case.
 
-For example, `class RedButton` becomes `.red-button`. Otherwise, write the name in natural word order, as one would say it.
+For example, `class RedButton` becomes `.red-button`. A component with no subclass, such as part of a host page, takes a name in natural word order, as one would say it.
 
 > Why? With one name for both halves of the component, each is easy to find from the other.
 
-```js
-export class RedButton {}
+```javascript
+export class RedButton extends Component {}
 ```
 
 ```css
@@ -5852,6 +5682,8 @@ export class RedButton {}
 #### A component's _API_ is its defining rule, its documented states, and its custom properties.
 
 Outer components and the application change an inner component only through its API: they apply its states or set its custom properties. Beyond that, an outer component's extensions should mostly just place the inner component (see [Components - Extensions](#components---extensions)). Document the states and custom properties a component offers.
+
+In JavaScript, [`components/component.js`](#componentscomponentjs-is-the-source-of-truth-for-what-a-components-boundary-permits) draws the same boundary.
 
 > Why? A small, explicit surface lets a component change its internals without breaking the components around it.
 
@@ -5910,23 +5742,25 @@ However, it still must be applied to HTML content.
 </div>
 ```
 
-#### (Optional) Consider adding a namespace prefix to a component's class names to help avoid style collisions with other components, libraries, and any other styling present in the document.
+#### Skip namespace prefixes on component class names. Cogent's build scopes them.
 
-Namespacing via a prefix is particularly useful for component libraries since the styles in a library may be used across large numbers of documents.
+The JavaScript marks each class name with the [scoped marker](#mark-class-names-with-the-scoped-marker-in-javascript-and-write-them-as-plain-classes-in-the-stylesheet), and the build rewrites the name in the JavaScript and the stylesheet together, so it cannot collide.
 
 ```css
-/* no namespace prefix */
-.button {
+/* avoid - a prefix the build makes unnecessary */
+.b-button {
 }
 
-/* namespace prefix b- — risk of style collisions has been reduced */
-.b-button {
+/* good */
+.button {
 }
 ```
 
-#### (Optional) Consider creating a file for each component.
+#### Prefer a file for each component, named after the component.
 
-> Why? Putting each component in a separate file is an excellent way to emphasize how components are isolated and decoupled.
+In Cogent, the file lives in `components/styles` and the component's JavaScript file imports it, as [the Library](#keep-a-components-css-in-componentsstyles-and-import-it-at-the-top-of-the-component-file) describes.
+
+> Why? A file per component emphasizes how components are isolated and decoupled, and the shared name makes each half easy to find from the other.
 
 **[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
 
@@ -6026,12 +5860,19 @@ There does not need to be a mapping between a fragment rule and a single documen
 
 Such fragments are called "named fragments."
 
-> Why use a named fragment? Sometimes, it may not be possible or convenient to select sub-structure using child selectors. A named fragment could ease `querySelector` difficulties.
+Whether to name a fragment or reach it through the cascade is the developer's choice.
+
+> Why name a fragment? The name says what the element is in the `fe()` call that creates it, and the rule keeps matching when the markup around the element changes. The cascade needs no names at all.
 
 ```html
 <button class="button">
   <span class="icon__button"><svg></svg></span>
 </button>
+```
+
+```javascript
+// the same markup, built in the component
+fe(this.dom, fe("span.:::icon__button:::", iconDOM));
 ```
 
 ```css
@@ -6044,7 +5885,7 @@ Such fragments are called "named fragments."
 
 #### Named fragments can use additional selectors to select the child content.
 
-In this way, a named fragment is a type of sub-component.
+In this way, a named fragment is a type of subcomponent.
 
 > Why? It can be very convenient.
 
@@ -6086,7 +5927,7 @@ In this way, a named fragment is a type of sub-component.
 
 ```css
 .button {
-  /* avoid - fragments defined out of order */
+  /* discouraged - fragments defined out of order */
   span:last-child {
   }
 
@@ -6094,7 +5935,7 @@ In this way, a named fragment is a type of sub-component.
   }
 }
 
-/* good - fragments defined in the same order they appear in the html */
+/* preferred - fragments defined in the same order they appear in the html */
 .button {
   span:first-child {
   }
@@ -6166,7 +6007,7 @@ A fragment that lands on an inner component's root element is an extension. See 
 
 Select that element with an extension instead.
 
-> Why? The element would take rules from two components through two class selectors, which reads like two components applied to one element. The specificity also collides: the named fragment `.card .actions__card` and the inner component's signal opt-in `.__dark-theme .button` are both (0,2,0), so file order would decide which wins.
+> Why? The element would take rules from two components through two class selectors, which reads like two components applied to one element. The specificity also collides: the named fragment `.card .actions__card` and the inner component's signal opt-in `.__dark .button` are both (0,2,0), so file order would decide which wins.
 
 ```html
 <div class="card">
@@ -6206,7 +6047,7 @@ Signal opt-ins usually adjust a component's default look, such as a theme, so th
   }
 
   /* signal opt-ins */
-  .__dark-theme & {
+  .__dark & {
     > span {
     }
 
@@ -6324,9 +6165,9 @@ They should not be used for default styling. For changes to default styling, see
 ```css
 .button {
   && {
-    /* 
-      state - added or removed based on whether the button is selected 
-      (changing content) 
+    /*
+      state - added or removed based on whether the button is selected
+      (changing content)
     */
     &.selected--button {
     }
@@ -6335,9 +6176,9 @@ They should not be used for default styling. For changes to default styling, see
 
 .user {
   && {
-    /* 
-      state - added or removed based on whether the user is banned 
-      (configuration) 
+    /*
+      state - added or removed based on whether the user is banned
+      (configuration)
     */
     &.banned--user {
     }
@@ -6347,6 +6188,11 @@ They should not be used for default styling. For changes to default styling, see
 
 ```html
 <div class="button selected--button">Click to select</div>
+```
+
+```javascript
+// the component toggles the state
+this.classList.toggle(":::selected--button:::", isSelected);
 ```
 
 #### States that use pseudo-classes do not require a unique class name.
@@ -6458,7 +6304,7 @@ Nesting a state under its fragment keeps the structure and its states together. 
 **.(composite-component)-(composed-component)**<br>
 Example: `.toggle-button.button`
 
-#### A "composite component" — or simply "composite" — inherits the styling of the component being composed (known as the composed component or the composed component).
+#### A "composite component" — or simply "composite" — inherits the styling of the component being composed, known as the composed component.
 
 Composites can add new rules or override existing composed component rules.
 
@@ -6641,15 +6487,15 @@ However it gets there, an extension stops at the root element. The inner compone
 
 Set one of the inner component's custom properties or apply one of its states, rather than overriding its styles directly.
 
-> Why? An extension can tie with the inner component's own signal opt-ins. `.card .button` and `.__dark-theme .button` are both (0,2,0), so which one wins would depend on file order. An inner component rarely sets its own placement, so placement leaves nothing to tie with. Its API, by contrast, is built to be changed from outside.
+> Why? An extension can tie with the inner component's own signal opt-ins. `.card .button` and `.__dark .button` are both (0,2,0), so which one wins would depend on file order. An inner component rarely sets its own placement, so placement leaves nothing to tie with. Its API, by contrast, is built to be changed from outside.
 
 ```css
 .card {
   > .button {
-    /* good - uses the button's API */
+    /* preferred - uses the button's API */
     --button-bg: #fff;
 
-    /* good - placement */
+    /* preferred - placement */
     margin-block-start: 1rem;
   }
 }
@@ -6777,13 +6623,13 @@ Name containers and query them by name. A container query cannot style the conta
 }
 ```
 
-#### Mobile-first or desktop-first is each application's decision. Whichever it chooses, write a component's break-points in the order they build on each other.
+#### Mobile-first or desktop-first is each application's decision. Whichever it chooses, write a component's breakpoints in the order they build on each other.
 
-Mobile-first starts from the narrowest layout and adds break-points in ascending `min-width` order. Desktop-first starts from the widest layout and adds them in descending `max-width` order. Media and container queries work the same way. Choose one direction for the whole application.
+Mobile-first starts from the narrowest layout and adds breakpoints in ascending `min-width` order. Desktop-first starts from the widest layout and adds them in descending `max-width` order. Media and container queries work the same way. Choose one direction for the whole application.
 
-Common break-points are `640px` `768px` `1024px` `1280px` and `1440px`.
+Common breakpoints are `640px`, `768px`, `1024px`, `1280px`, and `1440px`.
 
-> Why order them? Several break-points can match at once, and when they set the same property, the last one in the source wins. Writing them in the direction they build keeps the closest match last.
+> Why order them? Several breakpoints can match at once, and when they set the same property, the last one in the source wins. Writing them in the direction they build keeps the closest match last.
 
 ```css
 /* mobile-first - ascending min-width */
@@ -6793,7 +6639,7 @@ Common break-points are `640px` `768px` `1024px` `1280px` and `1440px`.
     }
   }
 
-  /* after all other component rules, define break-points */
+  /* after all other component rules, define breakpoints */
   @media (min-width: 640px) {
     & {
     }
@@ -6855,7 +6701,7 @@ Common break-points are `640px` `768px` `1024px` `1280px` and `1440px`.
 
 ### Components - Documenting Components
 
-#### Be wary of documentation. Documentation of a component can easily become stale and out of date.
+#### Be wary of documentation. Documentation of a component can easily go stale.
 
 Detailed documentation of a component's structure and usage is typically not worth it. Document when something is unclear.
 
@@ -6893,7 +6739,7 @@ These rules are designed to add styles or change style properties that other rul
 
 Overrides can change the styling of any other rules: globals, components, and everything else are available for overriding. Overrides can also be used to theme an application.
 
-> When are overrides appropriate? When one cannot change the HTML or CSS for a document or library, creating new components is not an option, or you are building an SPA that requires it. In such a case, overrides are the only way to change the styling of the document. Library code with hard-coded HTML and CSS is a good use case for when overrides are appropriate.
+> When are overrides appropriate? When one cannot change the HTML or CSS for a document or third-party library, creating new components is not an option, or you are building an SPA that requires it. In such a case, overrides are the only way to change the styling of the document. Third-party code with hard-coded HTML and CSS is a good use case for when overrides are appropriate.
 
 > Why not just use CSS custom properties? While custom properties work to create themes, it can become oppressive, verbose, and inflexible to add a custom property for every style that may need to change. Also, CSS custom properties can not be used to add styles that are not already defined, unlike overrides that can add styles that were not anticipated earlier.
 
@@ -6913,27 +6759,27 @@ Overrides can change the styling of any other rules: globals, components, and ev
 }
 ```
 
-#### Overrides of library code can be defined anywhere.
+#### Overrides of layered code can be defined anywhere.
 
-Library code lives in a layer and application code does not, so an application's override wins wherever it appears. Still use the same selectors as the library rule, so a reader can see what is being overridden.
+Unlayered rules beat layered ones, so an unlayered override of third-party CSS in its own layer wins wherever it appears. Still use the same selectors as the rule being overridden, so a reader can see what is being overridden.
 
 ```css
-/* library/button.css */
-@layer library {
-  .button {
+/* vendor/charts.css */
+@layer charts {
+  .legend {
     color: red;
   }
 }
 
-/* app/overrides.css - unlayered; wins no matter which file loads first */
-.button {
+/* overrides.css - unlayered; wins no matter which file loads first */
+.legend {
   color: blue;
 }
 ```
 
 #### Overrides in the same layer as the rules they override are defined after them.
 
-For example, an application global that changes a library global (both in the `globals` layer), or application code that changes other application code. These are the only rules where order matters.
+For example, unlayered code that changes other unlayered code. These are the only rules where order matters.
 
 ```css
 /* default variables */
@@ -6978,8 +6824,8 @@ Many rules that use animations will be component states.
   }
 }
 
-/* 
-  preferred - animation has the same name and defined after the class that uses 
+/*
+  preferred - animation has the same name and defined after the class that uses
   it
 */
 .button {
@@ -7035,7 +6881,33 @@ Do not concern yourself with selector performance. The runtime difference betwee
 
 Inclusion of utility rules would impose more strict rule ordering, which CHESS proscribes. Instead of utilities, use theming rules.
 
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
+
+---
+
 ### Comparison to BEM
+
+BEM gives every styled element a custom class, in both the CSS and the HTML. It avoids specificity conflicts, at the cost of significant overhead for developers.
+
+```html
+<!-- BEM - lots of custom CSS classes and lots of classes in HTML -->
+<figure class="photo">
+  <img class="photo__img" src="me.jpg" />
+  <figcaption class="photo__caption">Look at me!</figcaption>
+</figure>
+```
+
+```css
+/* BEM */
+.photo {
+}
+
+.photo__img {
+}
+
+.photo__caption {
+}
+```
 
 Prominent differences between CHESS and BEM:
 
@@ -7045,9 +6917,20 @@ Prominent differences between CHESS and BEM:
 
 Initially, CHESS used the BEM terms _block_ and _element_. Ultimately, CHESS dropped these terms because they were confusing since block and element already have special meaning in CSS, HTML, and JavaScript. See block ([HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Block-level_elements), [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Syntax#CSS_declaration_blocks), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/block)) and element ([HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)).
 
+**[⬆ CSS and HTML (CHESS)](#css-and-html-chess)**
+
+---
+
 ### Comparison to Tailwind
 
-Tailwind is a utility-first paradigm that eschews component-based design.
+Tailwind is a utility-first paradigm that eschews component-based design. It puts lots of predefined classes in the HTML and keeps custom CSS to a minimum.
+
+```html
+<!-- Tailwind - lots of predefined classes in HTML -->
+<input
+  class="bg-gray-50 border-gray-300 focus:ring-3 focus:ring-blue-300 h-4 w-4 rounded"
+/>
+```
 
 I like Tailwind, and I understand the motivation. However, I prefer thinking of documents as being composed of composable blocks rather than building up structure with loads of small classes — especially for SPA projects.
 
@@ -7055,9 +6938,9 @@ I like Tailwind, and I understand the motivation. However, I prefer thinking of 
 
 ---
 
-# Cogent
+# Library
 
-Cogent is the front-end library that ships with this manual: components, managers, utilities, and the build plugins they rely on. Its stylesheets follow [CHESS](#css-and-html-chess). This part covers the JavaScript side and what a host project must provide.
+The library is Cogent's code: components, managers, utilities, and the build plugins they rely on. It follows the rest of this manual, and its stylesheets follow [CHESS](#css-and-html-chess). This part covers what is specific to building on the library and what a host project must provide.
 
 - [Component Classes](#component-classes)
 - [Component Lifetime](#component-lifetime)
@@ -7078,6 +6961,8 @@ Cogent is the front-end library that ships with this manual: components, manager
 
 #### Take content in as a parameter rather than reaching into another component to place it.
 
+The stylesheet keeps the same boundary: an outer component changes an inner one only through its [API](#a-components-api-is-its-defining-rule-its-documented-states-and-its-custom-properties).
+
 #### `components/component.js` is the source of truth for what a component's boundary permits.
 
 Add a member to the public surface when something needs one rather than in advance. Treat a call to `unsafeDOM` as something to justify.
@@ -7088,7 +6973,7 @@ Add a member to the public surface when something needs one rather than in advan
 
 #### Mark class names with the scoped marker in JavaScript, and write them as plain classes in the stylesheet.
 
-The root class tracks the JavaScript class name, as [CHESS](#when-a-component-mirrors-a-javascript-class-prefer-the-class-name-in-kebab-case-for-the-component-name) describes. Named fragments are marked the same way. The [Host Contract](#host-contract) explains the build step that resolves the markers.
+The root class tracks the JavaScript class name, as [CHESS](#name-a-component-after-its-component-subclass-in-kebab-case) describes. Named fragments are marked the same way. The [Host Contract](#host-contract) explains the build step that resolves the markers.
 
 ```javascript
 // tooltip.js
@@ -7106,7 +6991,7 @@ fe("div.:::arrow__tooltip:::");
 
 #### Keep a component's CSS in `components/styles` and import it at the top of the component file.
 
-**[⬆ Cogent](#cogent)**
+**[⬆ Library](#library)**
 
 ---
 
@@ -7136,7 +7021,7 @@ A popup qualifies, as does a child destroyed while its parent lives on, like a l
 
 #### Work still in flight when a component is destroyed checks `destroyed` when it lands, rather than counting on cleared fields.
 
-**[⬆ Cogent](#cogent)**
+**[⬆ Library](#library)**
 
 ---
 
@@ -7146,21 +7031,21 @@ A popup qualifies, as does a child destroyed while its parent lives on, like a l
 
 Import the created instance instead when its typing matters, since `app` is annotated loosely on purpose.
 
-**[⬆ Cogent](#cogent)**
+**[⬆ Library](#library)**
 
 ---
 
 ## Host Contract
 
-Three things Cogent needs from whatever project embeds it. None can be enforced, and two of them fail quietly rather than loudly, which is why they are written down here instead of left to be discovered.
+Three things the library needs from whatever project embeds it. None can be enforced, and two of them fail quietly rather than loudly, which is why they are written down here instead of left to be discovered.
 
 **`__DEV__`, from the build.** Several client modules branch on it at runtime to warn that a caller has violated an invariant. They expect the bundler to substitute a literal for the name, through @rollup/plugin-replace or an equivalent.
 
 **`:::name:::` CSS class markers, from the build.** Components write their class names as `:::modal:::` rather than `modal`, and a scoped-class rewrite turns each into a real name in the JavaScript and the stylesheets at once. `build/plugins/rollup-scoped-classes.js` is that rewrite, and the build has to install it.
 
-**`mountApp`, at runtime.** `host/app.js` holds what Cogent reaches for where it has no wiring site. See `Application` for how to mount managers.
+**`mountApp`, at runtime.** `host/app.js` holds what the library reaches for where it has no wiring site. See `Application` for how to mount managers.
 
-**[⬆ Cogent](#cogent)**
+**[⬆ Library](#library)**
 
 ---
 
@@ -7172,7 +7057,7 @@ The default, `classic`, does not read it. `bundler`, `node16`, and `nodenext` al
 
 #### Make sure the type checker includes Cogent's files.
 
-When Cogent is vendored into `/lib`, `**/*` already includes it. When it is installed in `/node_modules`, include it explicitly and exclude the rest of `node_modules`.
+When Cogent is vendored into `/lib`, `**/*` already includes it. When it is installed in `/node_modules`, include it explicitly. A wildcard such as `**/*` never matches inside `node_modules` on its own, so the rest of `node_modules` stays out without an `exclude`.
 
 ```json
 {
@@ -7180,12 +7065,11 @@ When Cogent is vendored into `/lib`, `**/*` already includes it. When it is inst
     "checkJs": true,
     "moduleResolution": "bundler"
   },
-  "include": ["**/*", "node_modules/cogent/**/*"],
-  "exclude": ["node_modules/!(cogent)"]
+  "include": ["**/*", "node_modules/cogent/**/*"]
 }
 ```
 
-**[⬆ Cogent](#cogent)**
+**[⬆ Library](#library)**
 
 ---
 
@@ -7193,122 +7077,157 @@ When Cogent is vendored into `/lib`, `**/*` already includes it. When it is inst
 
 #### Import Cogent's CLAUDE.md from the project's root CLAUDE.md, using the path where Cogent lives.
 
-```
-// cogent in /node_modules
+```markdown
+<!-- cogent in /node_modules -->
+
 @node_modules/cogent/CLAUDE.md
 
-// cogent in /lib
+<!-- cogent in /lib -->
+
 @lib/cogent/CLAUDE.md
 ```
 
-**[⬆ Cogent](#cogent)**
+**[⬆ Library](#library)**
 
 ---
 
 # SQL
 
+SQL lives in the [data layer](#common-technical-categories-and-subfolders): data functions are the only code that queries the database. These rules cover SQL in `.sql` files and in query strings in JavaScript. Prettier does not format SQL, so its layout is kept by hand. The examples are MySQL.
+
+- [SQL Terms](#sql-terms)
 - [Database Naming](#database-naming)
-- [SQL Definitions](#sql-definitions)
+- [Queries](#queries)
 - [SQL Formatting](#sql-formatting)
 
 **[⬆ Table of Contents](#toc)**
 
 ---
 
-## Database Naming
+## SQL Terms
 
-#### Database names, table names, and column names use nouns.
+The formatting rules use these terms. The [Dictionary](#structured-query-language-sql-sql-statements-or-commands-sql-clauses) has more on SQL.
 
-> Why? Because databases store data, which are "things".
-
-#### Database and table names use lower snake-case.
-
-> Why? Many databases are configured to require lowercase and snake-case is the SQL standard convention.
-
-#### Column names are named using lower-camel-case.
-
-> Why? The data more easily maps to JSON and JavaScript naming conventions.
-
-**[⬆ SQL](#sql)**
-
----
-
-## SQL Definitions
-
-A **statement** is the complete instruction you give to the database. It usually ends with a semicolon (;) and tells the database to do something (query data, insert, update, delete, etc.).
+- A **statement** is one complete instruction to the database, such as a query, an insert, an update, or a delete.
+- A **clause** is a part of a statement led by a keyword, such as `SELECT`, `FROM`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, or `LIMIT`. A statement is a series of clauses.
+- An **expression** evaluates to a value. It can be a literal (`42`, `'Ada'`), a column (`users.name`), a function call (`COUNT(*)`), or a combination of these (`price * quantity`).
+- An **operator** combines or compares the values in an expression:
+  - arithmetic: `+`, `-`, `*`, `/`, `%`
+  - comparison: `=`, `<>`, `!=`, `<`, `>`, `<=`, `>=`, `BETWEEN`, `LIKE`, `IN`, `IS NULL`
+  - logical: `AND`, `OR`, `NOT`
+  - set: `UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT`, which combine the results of whole queries
 
 ```sql
-SELECT * FROM users;
-INSERT INTO users (id, name) VALUES (1, 'Alice');
-UPDATE users SET name = 'Bob' WHERE id = 1;
-DELETE FROM users WHERE id = 1;
-```
-
-A **clause** is a building block of a statement.
-
-Think of clauses as keywords that define parts of the statement. A single statement is usually composed of multiple clauses.
-
-```sql
-SELECT – defines which columns to return
-FROM – defines which table(s) to use
-WHERE – filters rows
-GROUP BY – groups rows
-HAVING – filters groups
-ORDER BY – sorts rows
-LIMIT – restricts number of results
-```
-
-An **expression** is a combination of symbols that evaluates to a value.
-
-Expressions can appear inside clauses.
-
-```sql
-Literal: 42, 'Alice'
-Column reference: users.name
-Arithmetic expression: price * quantity
-Logical expression: age > 18 AND active = 1
-Function call: COUNT(*), LOWER(name)
-Case expression: CASE WHEN score >= 60 THEN 'Pass' ELSE 'Fail' END
-```
-
-Example inside a statement:
-
-```sql
+-- one statement with three clauses
 SELECT
   name,
-  price * quantity AS total
+  price * quantity AS total -- an expression with the operator *
 FROM orders
 WHERE
   quantity > 10
   AND status = 'shipped';
 ```
 
-An **operator** in SQL is a symbol or keyword that tells the database how to combine, compare, or manipulate values in an expression.
+**[⬆ SQL](#sql)**
 
-They are the "glue" inside expressions, and they always work on operands (which can be column references, literals, or results of other expressions).
+---
 
-Arithmetic Operators
+## Database Naming
+
+#### Name databases, tables, and columns with nouns.
+
+> Why? A database stores things, and nouns name things.
+
+#### Name databases and tables in lowercase snake_case.
+
+> Why? In MySQL, whether a table name is case-sensitive depends on the server's operating system. Lowercase names behave the same everywhere, and snake_case is the common convention for SQL names.
+
+#### Name a table with a plural noun.
+
+> Why? A table holds many rows, and a plural reads naturally in a query: `FROM users`.
+
+#### Name a join table after the tables it joins, such as `channels_users`.
+
+#### Name columns in lowerCamelCase and follow the JavaScript [naming rules](#naming), such as `userID` and `createdMS`.
+
+> Why? A row maps onto its [entity type](#map-database-schema-to-types-defined-in-jsdoc-such-types-are-entity-types) without renaming, so a column has one name in SQL and in JavaScript.
+
+#### Name a single-column primary key `id`. Name a column that references another table's `id` with that table's singular noun plus `ID`, such as `userID` for `users.id`.
+
+> Why? A reference names its table, so `users.id = comments.userID` reads without a lookup.
+
+#### Name an index `idx_` followed by its columns, in index order. Start the name of a unique index with `uq_` instead.
+
+Write each column in snake_case, shortened to the word that identifies it, such as `user` for `userID`. Leave out the table name, since an index name only has to be unique within its table.
 
 ```sql
-+, -, *, /, %
+-- good
+ALTER TABLE stars_user_history
+  ADD INDEX idx_user_created (userID, createdMS);
+
+ALTER TABLE users
+  ADD UNIQUE INDEX uq_site_email (siteID, email);
 ```
 
-Comparison Operators – compare values (return true/false/unknown)
+**[⬆ SQL](#sql)**
 
-```sql
-=, <>, !=, > , < , >= , <=, BETWEEN, AND, LIKE, IN, IS NULL
+---
+
+## Queries
+
+#### Pass values to a query through `?` placeholders. Never insert a value into the query string.
+
+> Why? The driver treats each placeholder value as data, so a value cannot change the query. A value inserted into the string can, which is SQL injection.
+
+Text written in the code itself, such as an enum value or a condition chosen by an `if`, can be inserted.
+
+```javascript
+// avoid
+await query(`SELECT * FROM users WHERE email = '${email}'`);
+
+// good
+await query("SELECT * FROM users WHERE email = ?", [email]);
+
+// acceptable - the inserted text is a constant in the code
+await query(`SELECT * FROM users WHERE type = '${UserTypes.ADMIN}'`);
 ```
 
-Logical Operators – combine boolean results
+#### Write string literals in single quotes.
+
+> Why? Single quotes are standard SQL. With MySQL's `ANSI_QUOTES` mode on, double quotes name an identifier, so `"shipped"` becomes a column.
 
 ```sql
-AND, OR, NOT
+-- avoid
+WHERE status = "shipped"
+
+-- good
+WHERE status = 'shipped'
 ```
 
-Set Operators – work between result sets (apply between queries, not columns)
+#### Write `AS` before every alias.
+
+> Why? Without `AS`, an alias looks like a missing comma, and a missing comma looks like an alias: `SELECT id name` returns `id` under the name `name`.
 
 ```sql
-UNION, UNION ALL, INTERSECT, EXCEPT
+-- avoid
+SELECT COUNT(*) total
+FROM milestones_user_history milestone
+
+-- good
+SELECT COUNT(*) AS total
+FROM milestones_user_history AS milestone
+```
+
+#### Avoid reserved words as names. When one is already in use, quote it with backticks.
+
+> Why? An unquoted reserved word is a syntax error, and a quote is easy to forget.
+
+In a JavaScript template literal, escape each backtick: `` \`key\` ``.
+
+```sql
+-- good
+SELECT `key`, value
+FROM settings
 ```
 
 **[⬆ SQL](#sql)**
@@ -7317,62 +7236,86 @@ UNION, UNION ALL, INTERSECT, EXCEPT
 
 ## SQL Formatting
 
-#### Use an 80-character column width.
+#### Use an 80-character line width.
 
-#### SQL keywords are capitalized in queries.
+In JavaScript, count the indentation of the query string.
 
-> Why? This creates strong contrast with the lowercase table and column names.
+> Why? 80 is Prettier's default width, which the rest of the code follows. Prettier does not format SQL, so the width is kept by hand.
+
+#### Capitalize keywords and built-in function names.
+
+> Why? Capitals contrast with the lowercase and lowerCamelCase names of tables and columns.
 
 ```sql
-# avoid
-select *
-from table;
+-- avoid
+select count(*) as total
+from users
 
-# good
-SELECT *
-FROM table;
+-- good
+SELECT COUNT(*) AS total
+FROM users
 ```
+
+#### Write comments with `--` and a space.
+
+> Why? `--` is standard SQL, while `#` works only in MySQL. MySQL also needs the space after `--`.
+
+```sql
+-- avoid
+# active users only
+
+-- good
+-- active users only
+```
+
+#### End a statement with a semicolon in a `.sql` file. Leave the semicolon off a query string in JavaScript.
+
+> Why? A `.sql` file can hold many statements, and the semicolon ends each one. A query string holds one statement, so a semicolon there adds nothing.
 
 #### Prefer left-alignment at the same syntactic level.
 
-> Why? Left alignment is much easier to maintain than right-alignment. Especially for SQL written in raw strings.
+> Why? Left-alignment is much easier to maintain than right-alignment, especially for SQL written in raw strings.
 
 ```sql
-# discouraged
+-- discouraged
 SELECT *
   FROM channels
+ WHERE id > 10
 
-# preferred
+-- preferred
 SELECT *
 FROM channels
+WHERE id > 10
 ```
 
 #### Prefer to place clauses on their own line.
 
-> Why? This technique makes it easy to see the keywords, the instructions and simplifies line-wrapping.
+A clause's continuation, such as a join's `ON` condition, goes on indented lines below it.
+
+> Why? The keywords stand out at the left edge, and line-wrapping stays simple.
 
 ```sql
-# discouraged
+-- discouraged
 SELECT * FROM channels
-JOIN channels_users ON channels.id = channels_users.channel_id AND channels.date = channels_users.date
+JOIN channels_users ON channels.id = channels_users.channelID AND channels.siteID = channels_users.siteID
 GROUP BY
   channels.id
 
-# preferred
+-- preferred
 SELECT *
 FROM channels
 JOIN channels_users
-  ON channels.id = channels_users.channel_id # another clause
-  AND channels.date = channels_users.date
+  ON channels.id = channels_users.channelID
+  AND channels.siteID = channels_users.siteID
 GROUP BY channels.id
 ```
 
 #### Prefer to place solitary expressions on the same line as the clause and place multiple expressions on indented separate lines.
 
-Functions can be placed on a single line if they fit in the column width. Otherwise, place the arguments on separate lines.
+A function call can stay on one line if it fits within the line width. Otherwise, place its arguments on separate lines, as the [parentheses rule](#when-parentheses-span-lines-prefer-to-end-the-first-line-with-the-opening-parenthesis-indent-the-contents-and-put-the-closing-parenthesis-on-a-line-of-its-own) describes.
 
 ```sql
-# discouraged
+-- discouraged
 SELECT id, userName, userLocation,
   GREATEST(
     minMoney,
@@ -7380,97 +7323,129 @@ SELECT id, userName, userLocation,
   ) AS greatest
 FROM
   channels
-WHERE id > 10 AND userName = "Jake"
+WHERE id > 10 AND userName = 'Ada'
 
-# preferred
+-- preferred
 SELECT
   id,
   userName,
   userLocation,
-  GREATEST (minMoney, maxMoney) AS greatest
+  GREATEST(minMoney, maxMoney) AS greatest
 FROM channels
 WHERE
   id > 10
-  AND userName = "Jake"
+  AND userName = 'Ada'
 
-# discouraged
+-- discouraged
 SELECT
   id
 FROM
   users
 
-# preferred
+-- preferred
 SELECT id
 FROM users
 ```
 
-#### When multi-line parenthesis are used, prefer to place the leading parenthesis above the text it encloses and the trailing parenthesis on a new line.
+#### Put a space between a keyword and its opening parenthesis, but none between a function name or data type and its opening parenthesis.
 
-Place a space between adjacent keywords and the parenthesis.
+> Why? Unless the `IGNORE_SPACE` mode is on, MySQL rejects a space after many built-in function names, so `COUNT (*)` is a syntax error. The space also tells a keyword from a call at a glance.
 
 ```sql
-# discouraged
-SELECT
-  GREATEST (aReallyLongName, anotherEvenLongerName, wowTheseNamesAreGettingRidiculous) AS greatest
+-- avoid
+SELECT COUNT (*) AS total
+FROM users
+WHERE type IN('admin', 'owner')
 
-# discouraged
+-- good
+SELECT COUNT(*) AS total
+FROM users
+WHERE type IN ('admin', 'owner')
+```
+
+#### When parentheses span lines, prefer to end the first line with the opening parenthesis, indent the contents, and put the closing parenthesis on a line of its own.
+
+```sql
+-- discouraged
 SELECT
-  GREATEST (aReallyLongName,
+  GREATEST(aReallyLongName, anotherEvenLongerName, wowTheseNamesAreGettingRidiculous) AS greatest
+
+-- discouraged
+SELECT
+  GREATEST(aReallyLongName,
     anotherEvenLongerName, wowTheseNamesAreGettingRidiculous) AS greatest
 
-# preferred
+-- preferred
 SELECT
-  GREATEST (
+  GREATEST(
     aReallyLongName,
     anotherEvenLongerName,
     wowTheseNamesAreGettingRidiculous
   ) AS greatest
+
+-- preferred
+WITH recent AS (
+  SELECT userID
+  FROM stars_user_history
+  WHERE createdMS >= ?
+)
+SELECT COUNT(DISTINCT userID) AS total
+FROM recent
+
+-- preferred
+CREATE TABLE prompts (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  slug VARCHAR(100) NOT NULL,
+  createdMS BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_slug (slug)
+)
 ```
 
-#### Operators are inline. However, if either operand is multi-line then the operator should be placed alone on a newline with the operands left-aligned above and below.
-
-Prefer to place logical operators at the start of the line.
+#### Keep an operator inline unless an operand spans lines. Then place the operator on a line of its own, with its operands left-aligned above and below.
 
 ```sql
-# good - UNION is multi-line
+-- good - the operands of LIKE fit on one line
 SELECT *
 FROM users
-UNION
-SELECT*
+WHERE userName LIKE '%j%'
+
+-- good - the operands of UNION ALL span lines
+SELECT id
+FROM users
+
+UNION ALL
+
+SELECT id
 FROM clients
-
-# good - LIKE is single line
-SELECT *
-FROM users
-WHERE userName LIKE "%j%"
 ```
 
-#### Place trailing keywords on the same line.
+Prefer a blank line above and below a set operator, and prefer to place a logical operator at the start of its line.
 
 ```sql
-# discouraged
-ORDER BY jingle
+-- discouraged
+WHERE
+  id > 10 AND
+  userName = 'Ada'
+
+-- preferred
+WHERE
+  id > 10
+  AND userName = 'Ada'
+```
+
+#### Keep a trailing keyword, such as `DESC`, on the line of the expression it modifies.
+
+```sql
+-- avoid
+ORDER BY createdMS
   DESC
 
-#preferred
-ORDER BY jingle DESC
+-- good
+ORDER BY createdMS DESC
 ```
 
 **[⬆ SQL](#sql)**
-
----
-
-# Epilogue
-
-Perhaps the single most crucial point to take from any style guide is to be consistent. When an abrupt style change occurs, it can cause a cognitive break that throws a developer out of their groove. Try to be consistent!
-
-I hope you found this manual to be helpful. Even if you do not agree with a single statement contained herein, I am willing to bet it got the juices flowing.
-
-Thanks for reading!
-
-\- Jake Knerr
-
-**[⬆ Table of Contents](#toc)**
 
 ---
 
@@ -7486,13 +7461,19 @@ Thanks for reading!
 
 ## Structure
 
-Term definitions are grouped by the first letter in the term, just like in a standard dictionary.
+Term definitions are grouped by the first letter in the term, just like in a standard dictionary. Within a letter, terms sort word by word, ignoring a leading "The".
 
 The first sentence of the definition is the _summary_. The summary has an implied subject that is the term being defined and concisely answers the question, "What does [insert term here] mean?" Also, the summary may be a sentence fragment. Any further sentences in the definition are complete sentences.
 
+**[⬆ Dictionary](#dictionary)**
+
+---
+
 ## Good Sources
 
-- See the [The Jargon File](http://www.catb.org/~esr/jargon/html/go01.html) for definitions of many terms in hacker culture.
+- See [The Jargon File](http://www.catb.org/~esr/jargon/html/go01.html) for definitions of many terms in hacker culture.
+
+**[⬆ Dictionary](#dictionary)**
 
 ---
 
@@ -7572,12 +7553,6 @@ a variable used to store intermediate results — for example, a variable in a l
 for (let i = 0; i < 10; i++) {} // i is the accumulator
 ```
 
-#### Architecture vs. Design
-
-architecture is concerned with the design of software in the broadest sense. Think layers and high-level modules and how they interact with one another. Changes to architecture generally cause changes to the entire codebase.
-
-Design is more localized and affects a smaller and more specific part of the application. Changes to design may not trigger application-wide changes.
-
 #### Action Comment
 
 a type of comment that signals the need for some action to be taken.
@@ -7604,10 +7579,6 @@ considered by many to be the world's first software programmer.
 
 Born 1815 in London, Ada was the daughter of the famous poet Lord Byron.
 
-#### API Gateway
-
-a program that functions as the entry point into a collection of backend services, often providing authentication, security, and request routing services.
-
 #### Agile Software Development
 
 very generally, an iterative approach to software delivery that builds software incrementally from the start of the project instead of trying to deliver it all at once near the end.
@@ -7615,6 +7586,8 @@ very generally, an iterative approach to software delivery that builds software 
 The "Agile Manifesto" introduced the term in 2001 after a conference of 17 developers. Scrum & Extreme Programming are two typical examples.
 
 #### Algebra Laws: Associative, Commutative, Distributive, Identity
+
+the laws that govern how an operation combines values.
 
 - Associative.
   - Addition and multiplication only.
@@ -7680,6 +7653,10 @@ a scripting tool for creating automated build processes for your project.
 
 Ant is typically used to automate the build process, create documentation, etc. Ant is an abbreviation for _another neat tool_.
 
+#### API Gateway
+
+a program that functions as the entry point into a collection of backend services, often providing authentication, security, and request routing services.
+
 #### Application Framework
 
 a framework that contains libraries that provide functionality for many types of applications.
@@ -7700,7 +7677,9 @@ Often, the `ap` method is used by a functor that wraps a function to get argumen
 // getJSON :: String -> Task
 
 // each getJSON Task monad will deliver an argument to the curry(x, y) function
-Task.of(curry((x, y) => {})).ap(getJSON(./a.js)).ap(getJSON(./b.js));
+Task.of(curry((x, y) => {}))
+  .ap(getJSON("./a.js"))
+  .ap(getJSON("./b.js"));
 ```
 
 #### Architectural Frameworks
@@ -7716,6 +7695,12 @@ These patterns generally refer to a broad description rather than a concrete imp
 #### Architecture Astronauts
 
 developers who spend their energy on architecture instead of writing code.
+
+#### Architecture vs. Design
+
+architecture is concerned with the design of software in the broadest sense. Think layers and high-level modules and how they interact with one another. Changes to architecture generally cause changes to the entire codebase.
+
+Design is more localized and affects a smaller and more specific part of the application. Changes to design may not trigger application-wide changes.
 
 #### Arguments
 
@@ -7747,15 +7732,15 @@ a strict subset of JavaScript that improves performance by limiting the language
 
 asm.js is compiled to, not handwritten. Much of the performance gain is due to strict type consistency and no garbage collection.
 
+#### Aspect-Oriented Programming (AOP)
+
+aspect-oriented programming provides techniques to compose aspects.
+
 #### Aspects
 
 a modularized cross-cutting concern is called an _aspect_.
 
 See [aspect-oriented programming](#aspect-oriented-programming-aop)
-
-#### Aspect-Oriented Programming (AOP)
-
-aspect-oriented programming provides techniques to compose aspects.
 
 #### Assembly Language (ASM), Assembler Language, Symbolic Machine Code
 
@@ -7829,7 +7814,7 @@ making a quick, rough estimate.
 
 Originates from the idea of making a quick calculation on the back of an envelope due to not having ideal circumstances and time to do so.
 
-#### Backpressure, Backpressure routing
+#### Backpressure, Backpressure Routing
 
 a technique to help direct traffic in a message queue to limit the queue size and improve performance.
 
@@ -7989,7 +7974,7 @@ Think of a detective case board where different detectives add evidence and conc
 
 a collection of statements treated as a single statement for purposes of control flow.
 
-#### Block storage, Block-Level Storage
+#### Block Storage, Block-Level Storage
 
 storage technique that divides data into blocks and stores each block with a unique identifier for retrieval.
 
@@ -8013,8 +7998,9 @@ a variable used within a function, which is either a parameter to the function o
 See [free variables](#free-variables).
 
 ```javascript
-function (x) { // x is the bound variable
-   return x + y;
+function fn(x) {
+  // x is the bound variable
+  return x + y;
 }
 ```
 
@@ -8052,6 +8038,10 @@ A bubble sort starts on the left of an array and switches elements that are next
 
 memory used to store data temporarily while the data is transported.
 
+#### Bus Factor, Truck Factor, Bus Problem, Bus Number, Truck Number
+
+the number of developers that have to suddenly disappear (get hit by a truck/bus) before a project stalls due to a lack of competent people.
+
 #### Business Process
 
 a collection of related business rules that serve a particular purpose.
@@ -8088,23 +8078,29 @@ a compiled and statically typed high-level language.
 
 Dennis Ritchie developed C between 1969 and 1973 at Bell Labs.
 
-#### C++, C with Classes
-
-a language that is similar to C with stronger OOP features.
-
-It was developed at Bell Labs starting in 1979.
-
 #### C#, C Sharp
 
 a compiled language developed by Microsoft that generally follows C/C++ syntax and is commonly known as a Java alternative.
 
 It is less verbose than Java.
 
+#### C++, C with Classes
+
+a language that is similar to C with stronger OOP features.
+
+It was developed at Bell Labs starting in 1979.
+
 #### Cache Stampede, Dog-Piling, Dog Piling
 
 the result of multiple server instances rebooting and each hitting the central database simultaneously to rebuilt their cache.
 
 This can cause a severe slowdown in performance.
+
+#### Call Stack, Execution Stack, Program Stack, Control Stack
+
+an abstraction that represents a vertical stack of called functions.
+
+Called functions are added to the stack, and when the function completes, it is popped off the stack; last in first out. In JavaScript, the call stack is often named the Execution Stack or Execution Context Stack.
 
 #### Callback
 
@@ -8113,12 +8109,6 @@ a reference to a function passed as an argument to other functions.
 ```javascript
 addEventListener("click", callback);
 ```
-
-#### Call Stack, Execution Stack, Program Stack, Control Stack
-
-an abstraction that represents a vertical stack of called functions.
-
-Called functions are added to the stack, and when the function completes, it is popped off the stack; last in first out. In JavaScript, the call stack is often named the Execution Stack or Execution Context Stack.
 
 #### Callback Hell, Pyramid of Doom
 
@@ -8174,20 +8164,6 @@ branch of mathematics that is used extensively in the functional programming (FP
 
 The terms category, functor, monoid, monad, and many others that appear in FP originally come from category theory.
 
-#### Child Process
-
-a process that is created by another process.
-
-See [Thread](#thread) and [Process](#process).
-
-#### Content Delivery Network (CDN)
-
-a system of geographically distributed servers designed to quickly satisfy internet requests.
-
-CDNs use both origin and edge servers.
-
-See [Origin Server](#origin-server) and [Edge Server](#edge-server).
-
 #### Charity Code Jam
 
 events where developers produce an app for charity in a quick time frame.
@@ -8195,6 +8171,12 @@ events where developers produce an app for charity in a quick time frame.
 #### Checked Exceptions
 
 in Java, exceptions that must be explicitly handled by being caught or thrown.
+
+#### Child Process
+
+a process that is created by another process.
+
+See [Thread](#thread) and [Process](#process).
 
 #### Cipher
 
@@ -8421,7 +8403,9 @@ functions that create objects when invoked.
 
 #### Constructor Overloading
 
-Java and other languages support creating multiple constructors with different signatures, and the constructor invoked with `new` will be the one matching the passed arguments' types.
+defining several constructors with different signatures, so that `new` invokes the one whose parameters match the arguments' types.
+
+Java and other languages support it. JavaScript does not.
 
 #### Container Class
 
@@ -8438,6 +8422,14 @@ Containers are similar to traditional virtual machines. The difference is that c
 a type of object composition that stores several instances of the composited data type.
 
 An array is a containment.
+
+#### Content Delivery Network (CDN)
+
+a system of geographically distributed servers designed to quickly satisfy internet requests.
+
+CDNs use both origin and edge servers.
+
+See [Origin Server](#origin-server) and [Edge Server](#edge-server).
 
 #### Content Negotiation
 
@@ -8500,12 +8492,6 @@ Typically, it is data that is not meaningful to the recipient. The name derives 
 #### Corner Case
 
 a problem that occurs outside of normal operation.
-
-#### Cross-Origin Resource Sharing (CORS) Preflight Request
-
-a CORS request that checks to see if the CORS protocol is understood.
-
-See [CORS](#cross-origin-resource-sharing-cors).
 
 #### Coupling
 
@@ -8576,6 +8562,12 @@ Requests made to different subdomains of the same domain are considered cross-or
 Note, `slack.com` makes all API requests to `api.slack.com` using `content-type: multipart/form-data` to keep the CORS requests simple. Responses can be of any content type.
 
 See [Preflight Request](#cross-origin-resource-sharing-cors-preflight-request), [Same Site](#same-site-same-site-cross-site-cross-site), and [Same Origin](#same-origin-same-origin-cross-origin-cross-origin).
+
+#### Cross-Origin Resource Sharing (CORS) Preflight Request
+
+a CORS request that checks to see if the CORS protocol is understood.
+
+See [CORS](#cross-origin-resource-sharing-cors).
 
 #### Cryptographically Secure Pseudo-Random Number Generator (CSPRNG)
 
@@ -8841,6 +8833,8 @@ let car = new Car(new Goodyear());
 
 #### Dependency Inversion Principle
 
+the SOLID principle that high-level and low-level modules both depend on abstractions:
+
 - High-level modules should not depend on low-level modules. Both should depend on abstractions, such as interfaces.
 - Abstractions should not depend on details. Details, such as concrete implementations, should depend on abstractions.
 
@@ -8890,7 +8884,9 @@ In other words, determinism is predictable behavior.
 
 #### Deterministic Finite Automaton (DFA)
 
-A finite state machine where the state to which the machine moves is deterministic. See Non-Deterministic Finite Automaton.
+a finite state machine where the state to which the machine moves is deterministic.
+
+See [Non-Deterministic Finite Automaton (NFA)](#non-deterministic-finite-automaton-nfa).
 
 #### DevOps, Dev Ops
 
@@ -9000,11 +8996,17 @@ a software development approach where the structure and language of the code mat
 
 In other words, the names and structure of the code match the language of the purpose of the application. e.g., for a driving simulator, a class could be `DriveAtNight` etc.
 
+#### Domain Logic, Business Logic
+
+a general term referring to program code for business rules.
+
+Domain logic is specific to the _domain_ of the application.
+
 #### Domain Name Structure, Generic Top-Level Domain (gTLD), Country Code Top-Level Domain (ccTLD), Effective TLDs (eTLDs), Second-Level Domain (SLD), Third-Level Domain, Subdomain, eTLD+1
 
 a domain name is a human-readable name that is used to identify a website. Domain names are organized in a hierarchy, with the right-most label representing the top-level domain (TLD). The TLD is followed by the second-level domain (SLD) and then any further domain names. For example, `www.example.com` has a gTLD of `com`, an SLD of `example`, and a third-level domain of `www`. `www.example.co.uk` has a ccTLD of `uk`, an SLD of `co`, a third-level domain of `example`, and a fourth-level domain of `www`.
 
-Effective TLDs are used to identify the actual top-level domain in a given domain name, taking into account country code top-level domains (ccTLDs) and generic top-level domains (gTLDs). For example, `www.example.co.uk` has an eTLD of `co.uk` and `youtube.com` has a eTLD of `com`. eTLDs are useful to get the actual "site" address.
+Effective TLDs are used to identify the actual top-level domain in a given domain name, taking into account country code top-level domains (ccTLDs) and generic top-level domains (gTLDs). For example, `www.example.co.uk` has an eTLD of `co.uk` and `youtube.com` has an eTLD of `com`. eTLDs are useful to get the actual "site" address.
 
 The actual "site" name is the label that follows the eTLD. Often, the eTLD plus the next label is known as the eTLD+1. The `eTLD+1` is the registerable domain name. Any further labels are subdomains.
 
@@ -9015,12 +9017,6 @@ See [Same-Site](#same-site-same-site-cross-site-cross-site) and [Same-Origin](#s
 #### Domain Name System (DNS)
 
 a hierarchical and decentralized naming system used to map domain names to other information, chiefly IP addresses.
-
-#### Domain Logic, Business Logic
-
-a general term referring to program code for business rules.
-
-Domain logic is specific to the _domain_ of the application.
 
 #### Domain Objects, Business Objects
 
@@ -9126,15 +9122,9 @@ Imagine the source of truth server replicating itself to many edge servers acros
 
 #### Edge Server
 
-Edge servers are the servers on a CDN that store cached/replicated versions of content and deliver content to users based on geographical proximity.
+a server on a CDN that stores cached copies of content and delivers them to users based on geographic proximity.
 
 See [Origin Server](#origin-server).
-
-#### Eiffel
-
-a compiled, object-oriented language created to increase the reliability of commercial software development.
-
-Eiffel was designed in 1985 by Betrand Meyer.
 
 #### Egyptian Brackets, K & R Style
 
@@ -9144,9 +9134,15 @@ Egyptian brackets are named after the hand positions from the famous Bangles son
 
 ```javascript
 if (true) {
- ...
+  // ...
 }
 ```
+
+#### Eiffel
+
+a compiled, object-oriented language created to increase the reliability of commercial software development.
+
+Eiffel was designed in 1985 by Betrand Meyer.
 
 #### Elm
 
@@ -9170,7 +9166,7 @@ For example, locations can be encoded into GPS coordinates.
 
 comments that can be inserted anywhere on a line and start with double slashes //.
 
-#### Endianess
+#### Endianness
 
 the sequential order used to interpret bytes as words in computer memory.
 
@@ -9265,7 +9261,7 @@ Typically, the use of `try {} catch {} finally{}` blocks are used to handle exce
 
 #### Exceptions
 
-`Error` objects that carry messages data.
+`Error` objects that carry message data.
 
 Exceptions is shorthand for "exceptional event."
 
@@ -9333,7 +9329,7 @@ a disinformation strategy to influence perception by disseminating negative, dub
 
 #### Feature Envy
 
-When one object uses (envies) the members of another object enough to create a code smell.
+a code smell where one object uses (envies) the members of another object more than its own.
 
 #### First Class Objects, First Class Functions, First-Class
 
@@ -9355,7 +9351,7 @@ Fizz Buzz is a counting game for children. Counting from 1, numbers divisible by
 
 #### Flyweight
 
-a object that minimizes memory use by sharing as much data as possible with other similar objects.
+an object that minimizes memory use by sharing as much data as possible with other similar objects.
 
 #### Footgun
 
@@ -9383,17 +9379,17 @@ a compiled, general-purpose, non-OOP language that is especially suited to numer
 
 Fortran is the oldest high-level programming language in use today. It was designed in the 1950s by IBM. The name is derived from _formula translation_.
 
-#### Forward Proxy
-
-a server used to grab data from the internet and forward it to the client.
-
-See [reverse proxy](#reverse-proxy).
-
 #### Forward Compatibility, Forward Compatible
 
 when a new feature would not break an older version of the program.
 
 For example, JavaScript is not forwards compatible because if you use a feature from ES2019 in a browser from 2005, it breaks the old browser. CSS, on the other hand, is forwards compatible because if you included a new CSS directive in a browser from 2005, it would not break the page but would instead be skipped. The ancient browser is forwards compatible with regard to CSS.
+
+#### Forward Proxy
+
+a server used to grab data from the internet and forward it to the client.
+
+See [reverse proxy](#reverse-proxy).
 
 #### Forwarding
 
@@ -9435,11 +9431,11 @@ getting a free puppy is great, but puppies also come with responsibilities.
 
 #### Free Theorems and Parametricity
 
-Parametricity is the idea that a polymorphic function will act on all types in a uniform manner.
+properties of a polymorphic function that follow from its type alone.
 
-For example, `// sum :: a -> a`. Since `a` is not a specific type, the function will act on all passed types uniformly.
+Parametricity is the idea that a polymorphic function acts on all types in a uniform manner. For example, a function of type `a -> a` knows nothing about `a`, so all it can do is return its argument.
 
-Knowing this provides us with _free theorems_ about the behavior of the function. They are _free_ because you do not need to look at the function's code to derive them.
+That conclusion is a _free theorem_. It is _free_ because you do not need to look at the function's code to derive it.
 
 #### Free Variables
 
@@ -9465,10 +9461,6 @@ a function that returns a value.
 #### Full Semantics
 
 defining the purpose of a program.
-
-#### Function, Method
-
-a type of procedure that accepts arguments and returns data.
 
 #### Function Body, Method Body
 
@@ -9499,6 +9491,10 @@ either an unnamed function, a function assigned to a variable as an expression, 
 ```javascript
 const fn = function () {};
 ```
+
+#### Function, Method
+
+a type of procedure that accepts arguments and returns data.
 
 #### Function Overloading
 
@@ -9577,7 +9573,7 @@ a function declared with generic types.
 
 Generic functions are not supported in JavaScript.
 
-```javascript
+```typescript
 // generic function
 function ducky<T>(arg: T): T {
   return arg;
@@ -9590,9 +9586,9 @@ when a programming language allows users to define a placeholder for the type in
 
 When using generic types, users pass in the explicit types when the method is called. In other words, the specification of one or more types is deferred until the class or method is instantiated or called by client code.
 
-Not supported in JavaScript, but they are supported in Typescript.
+Not supported in JavaScript, but they are supported in TypeScript.
 
-```javascript
+```typescript
 // T below is the generic type
 function ducky<T>(arg: T): T {
   return arg;
@@ -9641,17 +9637,17 @@ a NoSQL database that stores data in nodes with edges (graphs) expressing the re
 
 Since data is stored without a pre-defined model, storage and usage of the data are very flexible.
 
-#### Graphs
-
-a data structure consisting of nodes (also known as vertices) and edges (also known as lines or arcs).
-
-In such a structure, nodes are data, and the edges represent a linkage between nodes. A Facebook network could be abstracted as a graph, with each person being a node and their friends being connected to them via an edge.
-
 #### GraphQL
 
 a data query language developed by Facebook that has been publicly released.
 
 GraphQL provides an alternative to REST and other architectures.
+
+#### Graphs
+
+a data structure consisting of nodes (also known as vertices) and edges (also known as lines or arcs).
+
+In such a structure, nodes are data, and the edges represent a linkage between nodes. A Facebook network could be abstracted as a graph, with each person being a node and their friends being connected to them via an edge.
 
 #### Greedy Algorithm
 
@@ -9741,7 +9737,7 @@ a bug predicted to exist based on vague reports.
 
 Such bugs are difficult to reproduce, and their existence is debatable.
 
-#### High-cardinality Columns
+#### High-Cardinality Columns
 
 a column in a database that has many unique values. Common examples are user IDs.
 
@@ -10142,11 +10138,11 @@ Standard JSON wraps an entire dataset inside one massive outer array ([...]) sep
 
 JSONL is useful because you can read one record at a time instead of loading an entire JSON array into memory.
 
-```js
+```
 // json
 [
   {"id": 1, "event": "login", "status": "success"},
-  {"id": 2, "event": "upload", "status": "failed"},
+  {"id": 2, "event": "upload", "status": "failed"}
 ]
 
 // jsonl - each line is parsed individually
@@ -10193,15 +10189,15 @@ continuously improving one's applications and work.
 
 Kaizen is Japanese for "improvement." Pronounced KAI-ZN.
 
+#### Keep It Simple Stupid (KISS)
+
+the principle that simplicity is the ultimate sophistication.
+
 #### Keywords
 
 reserved words used by the programming language that have special meaning.
 
 For example, `class`, `for`, `if`, etc.
-
-#### Keep It Simple Stupid (KISS)
-
-The principle that simplicity is the ultimate sophistication.
 
 #### Kleene Star
 
@@ -10364,13 +10360,13 @@ They are used to abstract the process of interacting with complex data objects. 
 ```javascript
 const person = { name: "Jake", type: "human" };
 
-const lens = (getter, setter) => { get: getter, set: setter };
+const lens = (getter, setter) => ({ get: getter, set: setter });
 const getName = (obj) => obj.name;
-const setName = (obj) => (part) => ({...obj, name: part});
+const setName = (obj) => (part) => ({ ...obj, name: part });
 const nameLens = lens(getName, setName);
 
-nameLens.get(user)); // Jake
-nameLens.set(user)("Jacque")); // { name: "Jacque", type: "human" }
+nameLens.get(person); // Jake
+nameLens.set(person)("Jacque"); // { name: "Jacque", type: "human" }
 ```
 
 #### LePUS3
@@ -10463,7 +10459,7 @@ a bug that has only been seen by a single person.
 
 enforcing limits on access to a resource to prevent deadlock and racing.
 
-#### Long polling
+#### Long Polling
 
 when a server receives a client request and keeps the connection open until the server needs to send the client a new message or until the connection time outs.
 
@@ -10475,17 +10471,17 @@ See [WebSockets](#websockets).
 
 a sequence of database transactions where the completion of a transaction triggers the next transaction to run, and when a transaction fails the saga will execute steps to undo any changes made by earlier transactions in the sequence.
 
-#### Loose Currying
-
-type of currying where more than one argument may be passed per function call.
-
-Loose currying is loose because strict currying only allows one argument per call.
-
 #### Long-Term Support (LTS)
 
 software that is supported for an extended period.
 
 Typically this type of support is offered over standard support.
+
+#### Loose Currying
+
+type of currying where more than one argument may be passed per function call.
+
+Loose currying is loose because strict currying only allows one argument per call.
 
 **[⬆ back to index](#index)**
 
@@ -10577,6 +10573,12 @@ Roughly described, a merge sort is splitting an array until it consists of many 
 
 a program that translates messages from a sender's messaging protocol to the messaging protocol of the receiver, thus enabling communication between software that would otherwise not be able to communicate.
 
+#### Message Queue, Queue
+
+stores the order of the functions that are waiting to be placed on the call stack by the event loop.
+
+JavaScript has two message queues: the macrotask queue and the microtask queue.
+
 #### Message Queues, Mailboxes
 
 software that facilitates asynchronous communication between different software components.
@@ -10584,12 +10586,6 @@ software that facilitates asynchronous communication between different software 
 Message queues are similar to the pub/sub pattern and are designed to help manage requests in large distributed systems.
 
 See [Backpressure](#backpressure-backpressure-routing).
-
-#### Message Queue, Queue
-
-stores the order of the functions that are waiting to be placed on the call stack by the event loop.
-
-JavaScript has two message queues: the macrotask queue and the microtask queue.
 
 #### Metaprogramming
 
@@ -10720,14 +10716,16 @@ testing that generates random user input: clicks, swipes, keystrokes, with the s
 
 #### Monoid
 
+a type with an associative operation and an identity value:
+
 - Some type A.
-  - e.g. `String`
+  - e.g., `String`
 - An operation that takes two values of type A and combines them into one value of type A. The operation must satisfy associativity.
-  - e.g. (operation) `concat("x", "y") = "xy"`
-  - e.g. (associativity) `concat(concat("x", "y"), "z") === concat("x", concat("y", 'z")) === "xyz"`
+  - e.g., (operation) `concat("x", "y") = "xy"`
+  - e.g., (associativity) `concat(concat("x", "y"), "z") === concat("x", concat("y", "z")) === "xyz"`
 - A value that is an identity for the operation.
-  - e.g. (identity value) `""`
-  - e.g. `concat("x", "") === "x";`
+  - e.g., (identity value) `""`
+  - e.g., `concat("x", "") === "x"`
 
 Note that type A is not the monoid. The monoid is the type, the operation over the type satisfying associativity, and the existence of an identity element for the operation.
 
@@ -10739,7 +10737,7 @@ a self-contained and single-tiered application where a single program resides on
 
 a computational algorithm that relies on repeated random sampling to compute the results.
 
-#### Multi-model database
+#### Multi-Model Database
 
 a database that combines multiple database types into a single backend system.
 
@@ -10761,17 +10759,17 @@ when multiple functions recursively call each other.
 
 ## N <!-- omit in toc -->
 
+#### N-Tier Architecture, Multitier Architecture
+
+divides an application into logical layers and physical tiers, with each layer possessing a different responsibility.
+
+See [Three-Tier Architecture](#three-tier-architecture-3-tier-architecture) and [Two-Tier Architecture](#two-tier-architecture-2-tier-architecture).
+
 #### N+1 Query Problem, N+1 Selects Problem
 
 a performance anti-pattern for data retrieval (database or otherwise) that refers to retrieving a set of data and then needing to run a query for each result of the previous query.
 
 Thus, N+1 total queries are necessary.
-
-#### N-Tier Architecture, Multitier Architecture
-
-divides an application into logical layers and physical tiers, with each layer possessing a different responsibility.
-
-See [3-Tier Architecture](#3-tier-architecture) and [2-Tier Architecture](#2-tier-architecture).
 
 #### Namespaces
 
@@ -10792,6 +10790,12 @@ in languages that support the class pattern, the `new` operator triggers the cre
 an asynchronous reverse proxy web server.
 
 NGINX is similar to Apache, but Apache is synchronous.
+
+#### The Nine's of Availability
+
+a measure of availability expressed as how many nines are present in the uptime percentage.
+
+For example, two nines are 99.0%, three nines are 99.9%, and so on.
 
 #### Ninja Comments
 
@@ -10914,12 +10918,6 @@ tokens in a proprietary format.
 
 Typically, only the issuing server can validate opaque tokens. This type of token contrasts with open standard tokens like JWTs.
 
-#### Open Systems Interconnection (OSI)
-
-a conceptual framework that describes the functions of a networking system by breaking up such a system into seven abstraction layers.
-
-OSI was created in 1984.
-
 #### Open/Closed Principle
 
 this principle states that "software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification."
@@ -10927,6 +10925,12 @@ this principle states that "software entities (classes, modules, functions, etc.
 In other words, one should be able to alter the functionality of an entity without modifying its source code. Think of inheritance as an example.
 
 See [SOLID](#solid-solid).
+
+#### Open Systems Interconnection (OSI)
+
+a conceptual framework that describes the functions of a networking system by breaking up such a system into seven abstraction layers.
+
+OSI was created in 1984.
 
 #### OpenGL (Open Graphics Library)
 
@@ -10952,6 +10956,26 @@ If two people edit the same file in optimistic locking, the first committer wins
 
 See [pessimistic locking](#pessimistic-locking).
 
+#### Oracle
+
+the code in a test that determines if the test passed.
+
+#### Ordinal
+
+relating to an item's position in a series.
+
+#### Origin Server
+
+the server on a CDN that stores the original version of the content.
+
+See [Edge Server](#edge-server).
+
+#### Orthogonality
+
+the degree to which changes to code in one place triggers changes in other places.
+
+Higher orthogonality means changes are more isolated and trigger fewer changes elsewhere — basically, the degree of coupling in your code. In general, higher orthogonality is preferred.
+
 #### OSI Model
 
 a conceptual model for communications between different parts of a computing system created by splitting the system into seven layers.
@@ -10963,26 +10987,6 @@ a conceptual model for communications between different parts of a computing sys
 - Session Layer
 - Presentation Layer
 - Application Layer
-
-#### Oracle
-
-the code in a test that determines if the test passed.
-
-#### Ordinal
-
-relating to an item's position in a series.
-
-#### Orthogonality
-
-the degree to which changes to code in one place triggers changes in other places.
-
-Higher orthogonality means changes are more isolated and trigger fewer changes elsewhere — basically, the degree of coupling in your code. In general, higher orthogonality is preferred.
-
-#### Origin Server
-
-Origin servers are the servers on a CDN that store the original version of the content.
-
-See [Edge Server](#edge-server).
 
 #### Overflow
 
@@ -11239,6 +11243,12 @@ Languages can be multi-paradigm. Some common examples are:
   - Logic.
   - Mathematical.
 
+#### Prompt Engineering
+
+the process of designing prompts that can be interpreted and understood effectively by a generative AI model.
+
+See [Prompts](#prompts-ai-prompts-mega-prompts).
+
 #### Prompts, AI Prompts, Mega-Prompts
 
 natural language that describes a task or question directed at an AI. The AI is typically a generative text AI.
@@ -11246,12 +11256,6 @@ natural language that describes a task or question directed at an AI. The AI is 
 Mega prompts are prompts that are longer than 2048 tokens.
 
 For example, "Write a poem about a dog."
-
-#### Prompt Engineering
-
-the process of designing prompts that can be interpreted and understood effectively by a generative AI model.
-
-See [Prompts](#prompts-ai-prompts-mega-prompts).
 
 #### Prop Drilling
 
@@ -11361,7 +11365,7 @@ function notPure() {
 }
 
 function notPure2() {
-  io.write(buffer); // side-effect
+  io.write(buffer); // side effect
 }
 
 // i have seen some debate on whether the function below is pure; it depends on
@@ -11580,7 +11584,7 @@ a typed language that compiles to human-readable JavaScript.
 
 Bucklescript was renamed to Reason, which was again renamed to ReScript. ReScript started as a fork of OCaml.
 
-#### Rest parameters
+#### Rest Parameters
 
 the rest parameter syntax in JavaScript allows for representing an indefinite number of arguments as an array.
 
@@ -11731,7 +11735,7 @@ a popular software versioning system used in most open-source projects.
 
 Broadly, the versioning system is `major.minor.patch`. `Major` changes are for incompatible API changes. `Minor` changes add functionality in a backwards-compatible manner. `Patch` changes are for backwards-compatible bug fixes.
 
-Versions can also inlcude an optional pre-release label following a `-` after the patch number and a build number following a `+` after the pre-release label. For example, `1.1.1-unstable+1` indicates that this is a pre-release buld labeled `unstable` with a build number of `1`.
+Versions can also include an optional pre-release label following a `-` after the patch number and a build number following a `+` after the pre-release label. For example, `1.1.1-unstable+1` indicates that this is a pre-release buld labeled `unstable` with a build number of `1`.
 
 The Node.js implementation of semver also introduces shorthand ranges `~` and `^`. The `~` character defines a range of acceptable versions for patches. `~1.2.3` can be interpreted as `>=1.2.3 & <1.3.0`. The `^` character defines a range of acceptable versions for patches and minor versions. So `^1.2.3` can be interpreted as `>=1.2.3 & <2.0.0`.
 
@@ -11797,13 +11801,13 @@ SLOs are a means to measure compliance with the SLA. For example, availability o
 
 See [SLA](#service-level-agreement-sla).
 
-#### Service Registry
-
-a database with the network locations of available services.
-
 #### Service-Oriented Architecture (SOA)
 
 an architectural style that focuses on tightly-defined, discrete services rather than monolithic design.
+
+#### Service Registry
+
+a database with the network locations of available services.
 
 #### Set
 
@@ -11921,6 +11925,14 @@ one_two_three
 
 a server configuration that is difficult to reproduce.
 
+#### Software Accretion
+
+incremental software development.
+
+#### Software Rot, Code Rot
+
+increasing disorder and degradation in software.
+
 #### SOLID, S.O.L.I.D.
 
 a famous mnemonic acronym for design principles intended to make better software.
@@ -11930,18 +11942,6 @@ a famous mnemonic acronym for design principles intended to make better software
 - [Liskov substitution principle](#liskovs-substitution-principle).
 - [Interface segregation principle](#interface-segregation-principle).
 - [Dependency inversion principle](#dependency-inversion-principle).
-
-#### Software Accretion
-
-incremental software development.
-
-#### SWE
-
-a software engineer.
-
-#### Software Rot, Code Rot
-
-increasing disorder and degradation in software.
 
 #### Solution Domain
 
@@ -12027,7 +12027,7 @@ all the stored information to which a program can access at a given instant in t
 
 a legal command that the programming language can understand.
 
-A statement is a command to do something. Typically, it does not return a value in contrast to expressions. Also, unlike expressions, statements can have side-effects.
+A statement is a command to do something. Typically, it does not return a value in contrast to expressions. Also, unlike expressions, statements can have side effects.
 
 #### Statement Completion Value
 
@@ -12057,14 +12057,6 @@ a process that has random elements in it.
 
 a flow of data over time.
 
-#### Strong Reference
-
-a strong reference to data prevents data from being removed by the garbage collector.
-
-In JavaScript, references are strong by default.
-
-See [weak reference](#weak-reference).
-
 #### Strict Equality
 
 a comparison where no type conversion on the values is performed before the comparison is made.
@@ -12076,6 +12068,14 @@ In JavaScript, the `===` operator performs strict quality comparisons.
 using an implementation that relies on strings when better options are available.
 
 Stringly typed is a derogatory term.
+
+#### Strong Reference
+
+a strong reference to data prevents data from being removed by the garbage collector.
+
+In JavaScript, references are strong by default.
+
+See [weak reference](#weak-reference).
 
 #### Structured Query Language (SQL), SQL Statements or Commands, SQL Clauses
 
@@ -12094,6 +12094,10 @@ Designed in 1974 by Donald D. Chamberlin and Raymond F. Boyce at IBM.
 mixed case with no semantic significance with regards to capitalization.
 
 The name derives from the sarcastic implication that it was used by the writer to be cool. For example, "thaTDuDEisCoOL".
+
+#### SWE
+
+a software engineer.
 
 #### Symmetric Key Algorithms, Symmetric Cryptography
 
@@ -12129,6 +12133,12 @@ refers to a system that is being tested for correct operation.
 
 knowledge that is difficult to transfer to another person.
 
+#### Tail Call Optimization (TCO)
+
+JavaScript can optimize code that uses a proper tail call to limit the growth of the call stack.
+
+See [proper tail call](#proper-tail-calls-ptc).
+
 #### Tail Call, Tail Recursion
 
 when a function returns a functional call.
@@ -12143,12 +12153,6 @@ function bar() {
   return foo();
 }
 ```
-
-#### Tail Call Optimization (TCO)
-
-JavaScript can optimize code that uses a proper tail call to limit the growth of the call stack.
-
-See [proper tail call](#proper-tail-calls-ptc).
 
 #### Technical Debt, Design Debt
 
@@ -12204,17 +12208,19 @@ a collection of test cases used to analyze the behavior of a program.
 
 connecting electronic devices.
 
-#### The Nine's of Availability
-
-a measure of availability expressed as how many nines are present in the uptime percentage.
-
-For example, two nines are 99.0%, three nines are 99.9%, and so on.
-
 #### Thin Client
 
 a computer that connects to another computer and depends heavily on the other computer to function.
 
 The classic client-server model.
+
+#### Third Party Cookie, 3rd Party Cookie
+
+when a site that is not the currently visited site adds a browser cookie.
+
+Third-party cookies are never set by a script included on the page.
+
+For example, when you visit `site.com` but a banner ad for `ads.com` pushes a tracking cookie to you, `ads.com` has pushed a third party cookie to you.
 
 #### this, self, me
 
@@ -12232,7 +12238,7 @@ Thrashing slows down a computer's operation.
 
 the smallest unit of processing that can be scheduled by the operating system.
 
-#### 3-Tier Architecture
+#### Three-Tier Architecture, 3-Tier Architecture
 
 the most common n-tier architecture:
 
@@ -12240,15 +12246,7 @@ the most common n-tier architecture:
 - Application/Business Tier/Layer: processes data per application business rules.
 - Data Tier/Layer: exposes data and persistence mechanisms.
 
-See [2-Tier Architecture](#2-tier-architecture).
-
-#### Third Party Cookie, 3rd Party Cookie
-
-when a site that is not the currently visited site adds a browser cookie.
-
-Third-party cookies are never set by a script included on the page.
-
-For example, when you visit `site.com` but a banner ad for `ads.com` pushes a tracking cookie to you, `ads.com` has pushed a third party cookie to you.
+See [Two-Tier Architecture](#two-tier-architecture-2-tier-architecture).
 
 #### Throttling
 
@@ -12304,6 +12302,10 @@ specialized use of logging to record information about a program's execution.
 
 Tracing is logging information for debugging purposes.
 
+#### Train-Case, Kebab-Case, Spinal-Case
+
+writing with hyphens separating words.
+
 #### Train Wrecks
 
 when a series of method calls are chained together.
@@ -12311,10 +12313,6 @@ when a series of method calls are chained together.
 Train wrecks may violate the law of demeter and are seen by some as an anti-pattern.
 
 For example, `obj.a().b().c()`
-
-#### Train-Case, Kebab-Case, Spinal-Case
-
-writing with hyphens separating words.
 
 #### Tramp Data
 
@@ -12345,14 +12343,14 @@ a pattern that involves functions that accept a reducer as input and return a di
 Unlike reducers, which cannot be composed because they have an arity of > 1, transducers can be composed because they have an arity of one. The composition of transducers can be useful to only iterate over an iterable once instead of creating intermediate step iterables when, for example, performing multiple mappings or reduce operations.
 
 ```javascript
-const transducer => reducer => {
+const transducer = (reducer) => {
   return (accumulator, value) => {
-
-  }
-}
+    // ...
+  };
+};
 ```
 
-#### Transferable objects
+#### Transferable Objects
 
 objects that can be transferred from one context to another, but they are available to only a single context at any time.
 
@@ -12382,21 +12380,17 @@ Trees have a root value and subtrees of children and are represented as a series
 
 a document processing system that has been supplanted by LaTeX.
 
-#### Bus factor, Truck Factor, Bus Problem, Bus Number, Truck Number
-
-the number of developers that have to suddenly disappear (get hit by a truck/bus) before a project stalls due to a lack of competent people.
-
 #### Tuple, Tuple Data Type
 
 an ordered sequence of elements.
 
 A tuple is similar to an array with ordered indices. In Python, they are also immutable. JavaScript does not have tuples.
 
-#### 2-Tier Architecture
+#### Two-Tier Architecture, 2-Tier Architecture
 
 an n-tier architecture with only a presentation layer and a data layer.
 
-See [3-Tier Architecture](#3-tier-architecture).
+See [Three-Tier Architecture](#three-tier-architecture-3-tier-architecture).
 
 #### TypeError
 
@@ -12404,17 +12398,17 @@ in JavaScript, the TypeError object represents an error when an operation could 
 
 Usually, a TypeError is thrown because a value was not of the expected type.
 
+#### TypeScript
+
+a programming language that is a superset of JavaScript that adds static typing and compiles to JavaScript.
+
+TypeScript was developed and is maintained by Microsoft.
+
 #### Typographic Ligatures
 
 when multiple characters combine into a single character.
 
 The ampersand "&" character developed from a Latin ligature in which e and t were combined.
-
-#### Typescript
-
-a programming language that is a superset of JavaScript that adds static typing and compiles to JavaScript.
-
-Typescript was developed and is maintained by Microsoft.
 
 **[⬆ back to index](#index)**
 
@@ -12496,7 +12490,7 @@ UTF-8 is a variable-length encoding that uses one to four bytes per character. A
 
 #### Utility Functions, Utilities
 
-functions that handle common, often reused tasks and usually do not have side-effects.
+functions that handle common, often reused tasks and usually do not have side effects.
 
 Generally speaking, utility functions are more generalized and less specific than other functions.
 
@@ -12538,12 +12532,6 @@ Since it is a single server that is vertically scaled, there is a practical maxi
 
 See [horizontal scaling](#horizontal-scaling).
 
-#### Visual Basic, Visual Basic .NET (VB.NET)
-
-a compiled and object-oriented language that supports Microsoft's Component Object Model.
-
-Visual Basic first appeared in 1991 and was designed by Microsoft.
-
 #### Virtual Functions, Virtual Methods
 
 a function or method whose behavior is intended to be redefined in derived classes.
@@ -12556,7 +12544,13 @@ software that emulates a computer environment.
 
 breaking up a physical node from a consistent hashing scheme into several additional nodes.
 
-See [Consistent Hasing](#consistent-hashing);
+See [Consistent Hashing](#consistent-hashing).
+
+#### Visual Basic, Visual Basic .NET (VB.NET)
+
+a compiled and object-oriented language that supports Microsoft's Component Object Model.
+
+Visual Basic first appeared in 1991 and was designed by Microsoft.
 
 #### Void, Void Type
 
@@ -12582,7 +12576,7 @@ Weak references are not counted by the garbage collector.
 
 #### Web NFC
 
-provides a low-level API that gives web sites the ability to read and write to nearby near-field communication (NFC) devices.
+provides a low-level API that gives websites the ability to read and write to nearby near-field communication (NFC) devices.
 
 #### Web Services
 
@@ -12605,6 +12599,10 @@ For example, server B asks server A to send a message to `http://serverB.com` wh
 a full-duplex TCP persistent connection between a client and server.
 
 WebSockets allows the server and client to send data to each other at any time.
+
+#### What You See Is What You Mean (WYSIWYM)
+
+an editor where users edit structured data rather than the visual presentation.
 
 #### White Box Testing
 
@@ -12645,10 +12643,6 @@ useful acrostic to effectively communicate ideas to an audience:
 
 a tongue-in-cheek way to describe the result of not being DRY.
 
-#### What You See Is What You Mean (WYSIWYM)
-
-an editor where users edit structured data rather than the visual presentation.
-
 **[⬆ back to index](#index)**
 
 ## X <!-- omit in toc -->
@@ -12656,6 +12650,12 @@ an editor where users edit structured data rather than the visual presentation.
 **[⬆ back to index](#index)**
 
 ## Y <!-- omit in toc -->
+
+#### Yak Shaving
+
+performing necessary tasks before a project can progress.
+
+Also, yak shaving is used to denote finishing a simple task.
 
 #### YAML (YAML Ain't Markup Language)
 
@@ -12668,18 +12668,6 @@ data: 12345
 names:
   name: John Doe
 ```
-
-#### You Aren't Gonna Need It (YAGNI)
-
-principle that states that functionality should not be added until necessary.
-
-Adding functionality before it is needed runs a high risk of wasted time and money.
-
-#### Yak Shaving
-
-performing necessary tasks before a project can progress.
-
-Also, yak shaving is used to denote finishing a simple task.
 
 #### Yoda Conditions
 
@@ -12694,6 +12682,12 @@ if (foo === 10) {
 if (10 === foo) {
 }
 ```
+
+#### You Aren't Gonna Need It (YAGNI)
+
+principle that states that functionality should not be added until necessary.
+
+Adding functionality before it is needed runs a high risk of wasted time and money.
 
 **[⬆ back to index](#index)**
 
