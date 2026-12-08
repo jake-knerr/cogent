@@ -837,7 +837,7 @@ const saladHasRanch;
 
 This is the only place in identifier names that an action verb appears.
 
-Common examples are: "get", "set", "fetch", "remove", "add", "delete", "handle", etc.
+Common examples are: "get", "set", "fetch", "remove", "add", "delete", etc. _handle_ is reserved for [middleware](#name-middleware-by-what-it-does-with-the-request), and _on_ for [event handlers](#name-event-handler-functions-on--the-event-name-the-entire-name-should-use-the-standard-lowercamelcase-convention).
 
 > Why an action verb? Functions are actions and behavior, just like verbs.
 
@@ -854,6 +854,18 @@ const obj = {
 };
 const createCar = function () {};
 function testUserData() {}
+```
+
+#### The leading word names an action in the domain. It does not have to be a strict English verb.
+
+> Why? The name exists to say what the function does to the data. A word the domain already uses for that action says it more clearly than a grammatically correct substitute.
+
+```javascript
+// good - "on" and "off" are what a switch does, as in "power on"
+const lamp = {
+  on() {},
+  off() {},
+};
 ```
 
 #### Prefer to name constructor functions like data. They are nounal and do not start with a verb.
@@ -988,6 +1000,8 @@ function foo() {
 
 When a function has multiple call sites, place the function definition as close as possible to the first call site.
 
+At a module's top level, exported functions come first, so a helper goes below all of them rather than directly below its caller. See [Order a module's top level](#order-a-modules-top-level-as-follows).
+
 This concept applies to functions defined on an object literal, class methods, function expressions, and function declarations across a module.
 
 > Why? When using this technique, function calls are typically encountered in the code before the function is defined. Therefore, the reader may be able to determine the purpose of the function from the name alone. This way, if the reader encounters the function definition below they have the option of skipping peering into the implementation; thus saving time and brainpower.<br><br>When this technique is coupled with declaring module exports where they are defined, the module presents itself in an auto-documenting manner.
@@ -1056,7 +1070,7 @@ function bar() {}
 function goo() {}
 ```
 
-Example - module code; notice how a reader can scan and see the exports and their dependencies very clearly; organizes itself very nicely:
+Example - module code; notice how a reader can scan the exports first, then the helpers they depend on, in the order they are called:
 
 ```javascript
 export function foo() {
@@ -1064,15 +1078,15 @@ export function foo() {
   b();
 }
 
-function a() {}
-
-function b() {}
-
 export class Bar {
   constructor() {
     c();
   }
 }
+
+function a() {}
+
+function b() {}
 
 function c() {}
 ```
@@ -1827,7 +1841,9 @@ const BigCarCompanies = {
 };
 ```
 
-#### Files that export constants or enums go in `/types`, with an `-enums` postfix on the filename.
+#### Define constants and enums in the file where they are used. Promote them to `/types` when code across domains shares them.
+
+A promoted file takes an `-enums` postfix on the filename. This is the same placement as [types](#define-types-where-they-are-implemented-promote-a-type-to-types-when-a-consumer-would-benefit-from-an-easy-place-to-find-it).
 
 ```
 /* good */
@@ -2351,12 +2367,37 @@ foo(1, null, 3);
 
 // good
 function foo(reqA, { optA, optB } = {}) {}
-foo(1, { optC: 3 });
+foo(1, { optB: 3 });
 ```
 
 #### For functions where the number of arguments may change in the future, or when required versus optional arguments varies, prefer a single object parameter.
 
 > Why? Simplicity.
+
+#### When a function takes an object parameter, put the optional properties in that object rather than in a second, optional object.
+
+> Why? One object is one thing to build at the call site and one place to look in the signature. Square brackets in the JSDoc already mark which properties are optional.
+
+```javascript
+// avoid
+/**
+ * @param {Object} arg
+ * @param {number} arg.siteID
+ * @param {Object} [optArg]
+ * @param {number} [optArg.subjectID]
+ * @param {string} [optArg.subjectName]
+ */
+function getFilters({ siteID }, { subjectID, subjectName } = {}) {}
+
+// good
+/**
+ * @param {Object} arg
+ * @param {number} arg.siteID
+ * @param {number} [arg.subjectID]
+ * @param {string} [arg.subjectName]
+ */
+function getFilters({ siteID, subjectID, subjectName }) {}
+```
 
 #### Parameters do not use default value initializers that create side effects.
 
@@ -2379,16 +2420,18 @@ function foo(bar = val) {}
 foo(++val);
 ```
 
-#### When using rest syntax in a destructuring assignment for arguments, prefer to name the rest properties "props" for required properties and "optProps" for optional rest properties.
+#### When using rest syntax in a destructuring assignment for arguments, prefer to name the rest properties "props". In an object that holds only optional parameters, name them "optProps".
 
 > Why? This convention is clear and frees the developer from having to invent a name.
 
 ```javascript
 // discouraged
-function({ a, b, c, ...args }, { optA, optB, ...options }) {}
+function foo({ a, b, optA, ...args }) {}
+function bar(a, { optA, optB, ...options } = {}) {}
 
 // preferred
-function({ a, b, c, ...props }, { optA, optB, ...optProps }) {}
+function foo({ a, b, optA, ...props }) {}
+function bar(a, { optA, optB, ...optProps } = {}) {}
 ```
 
 #### For objects with required object parameters, prefer to define the required props before the optional properties in the function signature.
@@ -2846,6 +2889,30 @@ class Foo {
   #internal = 10;
 
   #privSetter() {}
+}
+```
+
+#### A value that only one method uses is a local variable in that method, not a private property.
+
+A property is still right when the value has to survive between calls.
+
+> Why? A property tells the reader to look for other uses across the class. A local variable says the value starts and ends in one method.
+
+```javascript
+// avoid - #count is never used outside of bar
+class Foo {
+  #count;
+
+  bar() {
+    this.#count = 10;
+  }
+}
+
+// good
+class Foo {
+  bar() {
+    let count = 10;
+  }
 }
 ```
 
@@ -3595,6 +3662,9 @@ The siblings can be surfaces or domains.
   - Prefer the following top-down order for exported functions: `read, create, update, delete`.
 - /lib - Third-party libraries that are not available on npm, imported through the `#lib/*` subpath import.
 - /logs
+- /managers
+  - Client infrastructure, state, and UI, such as tooltips or routing.
+  - Data and business logic belong in `/services`.
 - /public
 - /routers
 - /scripts - scripts that are used to build, test, or run tasks for the application.
@@ -3602,6 +3672,7 @@ The siblings can be surfaces or domains.
   - The business logic of the application. They are the gateway to the data model. Services are "smart" and data models are "dumb", and they provide the data to the controllers.
   - When deciding which service a function belongs to, consider the data. What data is being mutated, created, or read? What service does this data fit into the best?
   - Prefer CRUD functions using the following prefixes: `get`, `add`, `set`, `remove`, defined in this same top-down order.
+  - On a client, services are the data services and business logic. Infrastructure, state, and UI belong in `/managers`.
 - /static
 - /styles
 - /src
@@ -3612,7 +3683,7 @@ The siblings can be surfaces or domains.
 - /types
   - Global types, including types promoted here so consumers have an easy place to find them.
   - Entity types, e.g. `UserEntity`.
-  - Files that export constants or enums, with an `-enums` postfix.
+  - Constants and enums shared across domains, in files with an `-enums` postfix.
 - /utils
   - Pure (purish...) functions and classes that are not specific to your application's business logic.
   - Code that is cross-domain or could become cross-domain.
@@ -4073,40 +4144,48 @@ const anotherFoo;
  */
 ```
 
-#### Document the interface for a file. For modules, document all exports. Exported functions and data should have intellisense support.
+#### Trust the type checker. Document an export only where the checker cannot infer what a caller needs, or where the name leaves its purpose unclear.
 
-This includes types that are indirectly exported.
+Parameter types are the usual case, since the checker cannot infer them. An export whose name and inferred types already say everything needs no documentation comment.
 
-> Why? This serves the primary purpose of documentation, which is to illustrate how to use the interface.
+> Why? Documentation that repeats what the checker knows is more to maintain, and it can drift from the code.
 
 ```javascript
+// discouraged - the checker infers the type
 /**
- * A class named Foo.
+ * The maximum number of menu items.
  *
- * @extends Bar
+ * @type {number}
  */
-export class Foo extends Bar() {
-  /**
-   * Creates Foo(s).
-   *
-   * @param {number} x - The first number.
-   * @param {number} y - The second number.
-   */
-  constructor(x, y) {}
+export const MENU_LIMIT = 10;
+
+// preferred
+export const MENU_LIMIT = 10;
+```
+
+#### Omit `@returns` when the type checker infers the return type.
+
+Add it when the inferred type is too loose, or when the return type is novel or confusing.
+
+```javascript
+// discouraged
+/**
+ * @param {number} x
+ * @param {number} y
+ * @returns {number}
+ */
+export function add(x, y) {
+  return x + y;
 }
 
-// indirect export of the bar function
+// preferred
 /**
- * @returns {bar}
+ * @param {number} x
+ * @param {number} y
  */
-export function foo() {
-  return bar;
+export function add(x, y) {
+  return x + y;
 }
-
-/**
- * This is the bar function. I am documented because I am indirectly exported.
- */
-function bar() {}
 ```
 
 #### Documentation comments state the contract: what a member does, what it takes and returns, and what a caller must know to use it.
