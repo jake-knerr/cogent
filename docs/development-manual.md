@@ -115,6 +115,8 @@ Jake Knerr ©
   - [Component Lifetime](#component-lifetime)
   - [Shared Managers](#shared-managers)
   - [Host Contract](#host-contract)
+  - [Type Checking](#type-checking)
+  - [Claude Setup](#claude-setup)
 - [SQL](#sql)
   - [Database Naming](#database-naming)
   - [SQL Definitions](#sql-definitions)
@@ -124,6 +126,7 @@ Jake Knerr ©
   - [Structure](#structure)
   - [Good Sources](#good-sources)
   - [Index](#index)
+    - [Slug](#slug)
 
 # General
 
@@ -7069,6 +7072,47 @@ Three things Cogent needs from whatever project embeds it. None can be enforced,
 
 ---
 
+## Type Checking
+
+#### Set jsconfig.json's `moduleResolution` to one that reads the `imports` field.
+
+The default, `classic`, does not read it. `bundler`, `node16`, and `nodenext` all do; `bundler` is the laxest of the three.
+
+#### Make sure the type checker includes Cogent's files.
+
+When Cogent is vendored into `/lib`, `**/*` already includes it. When it is installed in `/node_modules`, include it explicitly and exclude the rest of `node_modules`.
+
+```json
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "moduleResolution": "bundler"
+  },
+  "include": ["**/*", "node_modules/cogent/**/*"],
+  "exclude": ["node_modules/!(cogent)"]
+}
+```
+
+**[⬆ Table of Contents](#toc)**
+
+---
+
+## Claude Setup
+
+#### Import Cogent's CLAUDE.md from the project's root CLAUDE.md, using the path where Cogent lives.
+
+```
+// cogent in /node_modules
+@node_modules/cogent/CLAUDE.md
+
+// cogent in /lib
+@lib/cogent/CLAUDE.md
+```
+
+**[⬆ Table of Contents](#toc)**
+
+---
+
 # SQL
 
 ## Database Naming
@@ -7490,6 +7534,18 @@ assigning multiple variables to the same value in memory.
 
 process by which a computer allocates memory for a program.
 
+#### Ambient Context
+
+a pattern where data is implicitly passed down an execution chain without manually passing it.
+
+Unlike global state, ambient state is scoped.
+
+#### Ambient Declarations
+
+when the declaration is implicitly assumed to exist.
+
+They can be global or scoped to a file.
+
 #### Anemic Objects, Anemic Domain Model
 
 domain objects that have little or no behavior.
@@ -7706,6 +7762,10 @@ without getting too specific, a simplified type of class in the Java language.
 testing that requires that tests are specified in terms of how the software should behave.
 
 BDD is a more specific version of test-driven development.
+
+#### Belt and Suspenders, Belt and Braces
+
+a defensive coding strategy where you implement two or more independent safeguards to prevent the same failure.
 
 #### Bezier Curves, Bézier Curves
 
@@ -9008,6 +9068,10 @@ the sequential order used to interpret bytes as words in computer memory.
 
 The big-endian format is when the most significant byte is stored first, and the following bytes are stored in order of decreasing significance. The little-endian format flips the order.
 
+#### Enshittification, Platform Decay
+
+when online platforms start out great and useful, then gradually get worse as companies squeeze more money out of users and businesses.
+
 #### Enterprise Service Bus (ESB)
 
 a service architecture where a centralized program manages the high-level communications between applications.
@@ -9961,6 +10025,26 @@ programs that collapse after you alter a block of code.
 #### Jimmy
 
 an inexperienced developer.
+
+#### JSON Lines, JSONL, NDJSON
+
+when each line is a complete JSON value.
+
+Standard JSON wraps an entire dataset inside one massive outer array ([...]) separated by commas. JSONL removes the outer brackets and trailing commas.
+
+JSONL is useful because you can read one record at a time instead of loading an entire JSON array into memory.
+
+```js
+// json
+[
+  {"id": 1, "event": "login", "status": "success"},
+  {"id": 2, "event": "upload", "status": "failed"},
+]
+
+// jsonl - each line is parsed individually
+{"id": 1, "event": "login", "status": "success"}
+{"id": 2, "event": "upload", "status": "failed"}
+```
 
 #### JSON with Padding, JSONP
 
@@ -11144,6 +11228,12 @@ See [Push CDN](#push-cdn).
 
 asking a repository author to incorporate changes you have made to a forked version of their repository.
 
+#### Punycode
+
+an encoding syntax that translates non-ASCII Unicode characters into ASCII used by domain names.
+
+E.G. `münchen.de → xn--mnchen-3ya.de`
+
 #### Pure Function
 
 a function that returns a value that is only determined by its input values and has no observable side effects.
@@ -11691,6 +11781,10 @@ the default operation mode of JavaScript as opposed to strict mode.
 
 Sloppy mode is an official designation.
 
+### Slug
+
+a human-readable, unique identifier that identifies a specific resource.
+
 #### Smalltalk
 
 a compiled, object-oriented, dynamically typed, reflective programming language.
@@ -11763,6 +11857,16 @@ This type of index consumes less storage than a dense index but is slower.
 
 See [Dense Index](#dense-index).
 
+#### Spec vs Schema
+
+a schema defines the structure and rules of data, while a specification (spec) defines the broader behavior, rules, and interfaces of an entire system, feature, or API.
+
+A schema usually acts as a component inside a larger specification. So for an API, the payload would follow a schema and the overall API would follow a spec.
+
+#### Speech Synthesis Markup Language (SSML)
+
+an XML markup language for text to speech creation.
+
 #### Spooler
 
 the part of the operating system that keeps track of pages as they are waiting to be printed and sends them to the printer when the printer is available.
@@ -11784,10 +11888,6 @@ let newObj = { ...obj, d: 4 }; // spread properties
 
 console.log(newObj); // { a: 1, b: 2, c: 3, d: 4 }
 ```
-
-#### Speech Synthesis Markup Language (SSML)
-
-an XML markup language for text to speech creation.
 
 #### Stack
 
