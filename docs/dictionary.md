@@ -1,17 +1,3 @@
-# Jake's Dictionary
-
-**[Searchable Version](https://jake-knerr.github.io/jakes-dictionary/)**
-
-This dictionary grew out of an effort to define any terms I did not understand. Some of the terms herein are pretty basic, but as they say, one has to start somewhere.
-
-Feel free to create an issue or open a pull request if a term is incorrect or you want to add more.
-
-Also, please star this repository if you find it useful. Thanks!
-
-## Author & Copyright
-
-Jake Knerr ©
-
 ## Structure
 
 Term definitions are grouped by the first letter in the term, just like in a standard dictionary.
