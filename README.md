@@ -1,6 +1,6 @@
 # Cogent <!-- omit in toc -->
 
-_Cogent_ is a development system for web-based JavaScript SPA development: a library of components, managers, and utilities, plus the [Development Manual](docs/development-manual.md), which holds the rules for everything from naming and code order to CSS and SQL.
+_Cogent_ is a system for web-based JavaScript SPA development: a library of components, managers, and utilities, plus the [Development Manual](docs/development-manual.md), which holds the rules for everything from naming and code order to CSS and SQL.
 
 ---
 
