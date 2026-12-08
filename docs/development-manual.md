@@ -4,8 +4,6 @@ One reference for creating software. General rules come first, then the rules fo
 
 Software terms are defined in the companion [Dictionary](dictionary.md).
 
-Each `####` heading states a rule. The text beneath it explains or illustrates the rule.
-
 ## Copyright <!-- omit in toc -->
 
 Jake Knerr ©
@@ -44,8 +42,6 @@ Jake Knerr ©
 ---
 
 ## Architecture vs. Style
-
-This manual focuses on more than simply aesthetic/styling issues like formatting. It also provides architectural guidance.
 
 When is a rule a style rule? When is a rule an architectural rule? Like most decisions in artistic endeavors, the difference is a matter of judgment.
 
@@ -100,7 +96,7 @@ For example, choosing to put a blank line before a _return_ statement does not t
 
 #### When choosing a national variety of English, prefer American English.
 
-> Why? I am American.
+> Why? American English pervades the spelling of fundamental API methods. E.G. CSS's `color`.
 
 These rules also settle grammar and spelling in comments and documentation.
 
@@ -345,7 +341,7 @@ These rules apply in every language. [CSS and HTML Comments](#css-and-html-comme
 ```javascript
 // avoid
 function fn() {
-  // forEach(element => ...)?
+  // forEach(element => ...) ?
   for (let i = 0; i < 10; i++) {}
 }
 
@@ -547,7 +543,7 @@ Some criteria for a functional-lite approach:
 - Prefer idempotent functions.
 - When triggering side effects, try to isolate them and make them obvious.
 - Use a point-free style if convenient, but do not get carried away.
-- If using complex functors/monads, consider an explanatory comment because many developers are not familiar with this programming style.
+- Avoid complex functors/monads because most developers are not familiar with this programming style. At the minimum, add an explanatory comment on how the code works.
 
 #### Avoid becoming an architectural astronaut.
 
